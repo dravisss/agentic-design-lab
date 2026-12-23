@@ -30,6 +30,6 @@ Se a criação for interrompida, confira o registro e os logs antes de retomar p
 - Para validar uma versão em um único projeto ativo, use `python3 scripts/metanoia.py sync --only ID`. Durante esse ensaio, `status` pode indicar divergência nas outras instâncias até a próxima sincronização geral.
 - Use `python3 scripts/metanoia.py status` para conferir os identificadores. Uma divergência ativa retorna erro. A rota `/version` em cada origem mostra o ID e a versão carregada. Uma instância desligada recebe a versão vigente ao iniciar.
 - Para verificar todos os projetos iniciados, use `node scripts/metanoia-check.mjs`. O teste abre sessões locais, compara os arquivos servidos, navega pela interface e testa a recusa de cookies e documentos cruzados. Não edita o conteúdo. Confira também a visão em `/#p/visao` e o registro correspondente depois de escrever.
-- Não usar os antigos prepare.py, provision.mjs ou prepare-backend.sh para criar instâncias. O histórico do Projeto é uma fonte de acervo específica. Não importar dados de demonstração para outros projetos.
+- Não usar os antigos prepare.py, provision.mjs ou prepare-backend.sh para criar instâncias. Não importar dados de demonstração para outros projetos.
 
-A interface atual ainda é o shell do Design Lab com o editor e o servidor do fork. O mapa do Projeto depende dos percursos vinculados daquele projeto. Um projeto novo deve começar sem exemplos do Projeto.
+A interface atual ainda é o shell do Design Lab com o editor e o servidor do fork. Cada projeto começa sem exemplos de outras bases. Verifique os percursos do próprio projeto no canvas do Story Map e de Camadas.

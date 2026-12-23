@@ -42,7 +42,7 @@ Ao criar fichas em um lote de objetos, use `source` igual a `steps` ou `stories`
 
 ## Confira o Story Map e Camadas
 
-Abra as duas vistas no Design Lab. Selecione a Jornada, localize seus Passos e confira se as Stories aparecem sob os Passos ligados. O **recorte mínimo** deve estar visível nas duas vistas, com as Stories complementares distinguíveis. Se houver uma Story compartilhada, abra-a em cada jornada que a usa e confira que leva à mesma ficha.
+Abra os links do Story Map e de Camadas devolvidos pelo projeto. Ambos usam o canvas, inclusive em janela estreita. Não acrescente parâmetros de leitura. Selecione a Jornada, localize seus Passos e confira se as Stories aparecem sob os Passos ligados. O **recorte mínimo** deve estar visível nas duas vistas, com as Stories complementares distinguíveis. Se houver uma Story compartilhada, abra-a em cada jornada que a usa e confira que leva à mesma ficha.
 
 Abra uma Story para conferir regra e aceite. Confira o desvio, a volta ao percurso e o caminho da Story ao Passo, à Jornada e ao Job. Entregue os links das vistas e aponte as lacunas encontradas na revisão.
 

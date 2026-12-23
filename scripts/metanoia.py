@@ -132,9 +132,22 @@ def db(c):
     if not re.fullmatch('[a-z][a-z0-9-]{0,38}',ident): sys.exit('ID inválido')
     return 'adl_pilot9_audit' if ident=='legacyDemo' else 'adl_'+ident.replace('-','_')
 
+def socket_dir(c):
+    run = data(c)/'run'
+    # macOS allows 103 bytes for the complete Unix socket path.
+    if len(os.fsencode(run/('.s.PGSQL.'+str(c['pg'])))) <= 103:
+        return run
+    key = hashlib.sha256(os.fsencode(data(c).resolve())).hexdigest()[:32]
+    short = Path('/tmp')/f'adl-pg-{os.getuid()}-{key}'
+    short.mkdir(mode=0o700, exist_ok=True)
+    st = short.lstat()
+    if short.is_symlink() or st.st_uid != os.getuid() or st.st_mode & 0o077:
+        sys.exit('Diretório de socket não é privado: '+str(short))
+    return short
+
 def database(c):
     d = data(c)
-    run, pg = d/'run', d/'pg'
+    run, pg = socket_dir(c), d/'pg'
     run.mkdir(parents=True,exist_ok=True)
     port = str(c['pg'])
     if not (pg/'PG_VERSION').exists():
@@ -300,7 +313,7 @@ def add(ident, name, folder, plan):
     return register(c)
 
 def pg_args(c):
-    return ['-h',data(c)/'run','-p',str(c['pg']),'-d',db(c)]
+    return ['-h',socket_dir(c),'-p',str(c['pg']),'-d',db(c)]
 
 def inspect_database(c):
     query = """SELECT json_build_object(
