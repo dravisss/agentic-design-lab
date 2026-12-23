@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.env
+.env.*
+work/
+.adl-*
+.agentic-design-lab/
+.design-lab/
+Abrir ADL.command
+*.log
+*.zip
+*.tgz
+__pycache__/

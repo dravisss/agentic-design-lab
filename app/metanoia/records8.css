@@ -1,0 +1,553 @@
+#rDrawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  z-index: 310;
+  display: flex;
+  flex-direction: column;
+  width: min(524px, 100vw);
+  background: #faf9f4;
+  color: #173c32;
+  box-shadow: -12px 0 40px #142d2417;
+  border-left: 1px solid #d8ddd1;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.rTop,
+.rHead,
+.rActions,
+.rSave,
+.rParent,
+.rLink,
+.rCanvas > button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.rTop {
+  padding: 18px 24px;
+  border-bottom: 1px solid #dce0d5;
+}
+#rDrawer[data-plan] { width: 100%; }
+.rPlanContext {
+  flex: none;
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+  padding: 9px 16px;
+  border-bottom: 1px solid #dce4d8;
+  background: #f1f4ed;
+}
+.rPlanHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  color: #345747;
+  font-size: 13px;
+  font-weight: 680;
+}
+.rPlanHeading small { flex: none; font-size: 11px; }
+.rPlanSteps {
+  position: static;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 2px;
+  transform: none;
+}
+.rPlanSteps a {
+  display: flex;
+  flex: 0 0 138px;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #d8e1d6;
+  border-radius: 7px;
+  background: #fffefa;
+  color: #375649;
+  font: 600 11px/1.35 Sans, sans-serif;
+  text-decoration: none;
+}
+.rPlanSteps a:is(:hover, [aria-current="step"]) {
+  background: #dceae0;
+  border-color: #658d77;
+}
+.rPlanSteps span { color: #4a6d5a; font-variant-numeric: tabular-nums; }
+#rDrawer.rStoryDrawer:has(.rPlanSteps [aria-current="step"]) .rParent {
+  display: none;
+}
+@media (min-width: 1040px) {
+  #rDrawer[data-plan] { width: var(--plan-drawer-width); }
+  .rPlanContext { display: none; }
+  #rDrawer.rStoryDrawer:has(.rPlanSteps [aria-current="step"]) .rParent { display: flex; }
+}
+.rTop .eyebrow,
+.rHead .eyebrow,
+.rSave small {
+  margin-right: auto;
+}
+.rTop button,
+.rActions button,
+.rHead button,
+.rJourney,
+.rCanvas > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+.rTop button:hover,
+.rActions button:hover,
+.rHead button:hover,
+.rLink:hover,
+.rParent:hover,
+.rJourney:hover {
+  background: #e7ecdf;
+}
+.rScroll {
+  min-height: 0;
+  padding: 26px clamp(18px, 3vw, 38px) 100px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.rScroll section {
+  padding: 24px 0;
+  border-top: 1px solid #d5ddcf;
+  margin-top: 20px;
+}
+.rParent {
+  font-size: 14px;
+  padding: 5px 9px;
+  margin: 0 0 16px -8px;
+  color: #526960;
+}
+#rForm {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+#rForm label, .rProperties label:has([form="rForm"]) {
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 8px;
+  color: #5c7066;
+  font-size: 13px;
+  font-weight: 500;
+}
+#rForm label:has([name="summary"]) {
+  display: block;
+  margin: 0 0 18px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid #e0e4db;
+  font-size: 0;
+}
+#rForm :is(textarea, input, select), .rProperties :is(textarea, input, select)[form="rForm"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  font:
+    400 15px/1.45 "DM Sans",
+    sans-serif;
+  letter-spacing: -0.01em;
+  border: none;
+  resize: none;
+  overflow: hidden;
+  border-radius: 5px;
+  background: transparent;
+  color: #183931;
+  outline: none;
+  padding: 7px 9px;
+  transition: background-color 0.15s;
+}
+#rForm textarea[name="title"],
+#rForm textarea[name="summary"] {
+  margin-left: -8px;
+  width: calc(100% + 16px);
+}
+#rForm textarea[name="title"] {
+  font:
+    500 40px/1.08 Newsreader,
+    serif;
+  letter-spacing: -0.04em;
+  padding-bottom: 0;
+}
+#rForm textarea[name="summary"] {
+  font-size: 17px;
+  line-height: 1.47;
+  color: #415c52;
+}
+#rForm :is(textarea, input, select):hover, .rProperties :is(textarea, input, select)[form="rForm"]:hover {
+  background: #eeefe7;
+}
+#rForm :is(textarea, input, select):focus, .rProperties :is(textarea, input, select)[form="rForm"]:focus {
+  background: #fffefa;
+  box-shadow: 0 0 0 1px #c2d0c3;
+}
+#rForm select, .rProperties select[form="rForm"] {
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+.rStoryDrawer #rForm label:has([name="summary"]) {
+  margin-bottom: 6px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.rStoryDrawer #rForm .rStoryCore {
+  display: grid;
+  gap: 12px;
+  margin: 8px 0 18px;
+  padding: 12px;
+  border: 1px solid #d8e3d7;
+  border-radius: 12px;
+  background: #eef3ec;
+}
+#rForm .rStoryCore label {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3px;
+  padding: 8px;
+  color: #345747;
+  font-weight: 700;
+}
+#rForm .rStoryCore label + label {
+  border-top: 1px solid #d8e3d7;
+  border-radius: 0;
+}
+#rForm .rStoryCore textarea {
+  padding: 5px 0;
+  line-height: 1.5;
+}
+.rStoryDrawer .rProperties {
+  border: 1px solid #dce3d8;
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.rStoryDrawer .rProperties > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #345747;
+}
+.rStoryProperties {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(144px, 100%), 1fr));
+  gap: 10px;
+  padding: 10px 0;
+}
+.rStoryDrawer .rProperties .rStoryProperties label,
+.rStoryDrawer .rProperties > label {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+}
+.rStoryDrawer .rProperties > label {
+  padding-top: 7px;
+}
+.rStoryDrawer .rProperties textarea[form="rForm"] {
+  min-height: 0;
+  max-height: none;
+}
+.rStoryProperties select[form="rForm"],
+.rStepPath {
+  width: 100%;
+  border: 1px solid #d9e1d6;
+  background: #fffefa;
+  border-radius: 8px;
+}
+.rStepProperty {
+  position: relative;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.rStepProperty label {
+  line-height: 18px;
+}
+.rProperties .rStepProperty select[form="rForm"] {
+  position: absolute;
+  inset: 22px 0 0;
+  height: calc(100% - 22px);
+  z-index: 1;
+  opacity: 0;
+}
+.rStepPath {
+  display: block;
+  margin-top: 4px;
+  padding: 8px 32px 8px 10px;
+  overflow-wrap: anywhere;
+}
+.rStepProperty > svg {
+  position: absolute;
+  right: 10px;
+  bottom: 13px;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+.rStepProperty:focus-within .rStepPath {
+  outline: 2px solid #9c522b;
+  outline-offset: 2px;
+}
+.rSync {
+  color: #61766a;
+  font-size: 12px;
+}
+.rDraft {
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  background: #f6ecdc;
+  font-size: 14px;
+}
+.rDraft button {
+  font-weight: 600;
+}
+#rDrawer .rScroll > section {
+  padding: 21px 0 0;
+}
+.rScroll .rLinks:empty {
+  display: none;
+}
+.rScroll .rActions {
+  margin-top: 17px;
+}
+@media (max-width: 500px) {
+  #rForm label, .rProperties label:has([form="rForm"]) {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+  #rForm textarea[name="title"] {
+    font-size: 34px;
+  }
+}
+.rActions {
+  margin: 10px 0 18px;
+  flex-wrap: wrap;
+}
+.rActions button {
+  padding: 9px 11px;
+  font-size: 13px;
+}
+.rActions button:first-child,
+.rCanvas > button {
+  background: #e4ebdf;
+}
+.rActions button:first-child:hover,
+.rCanvas > button:hover {
+  background: #d4dfce;
+}
+.rLinks {
+  max-height: 290px;
+  overflow: auto;
+}
+.rLink {
+  padding: 12px 9px;
+  width: 100%;
+  text-align: left;
+  font-size: 15px;
+  border-bottom: 1px solid #e1e4da;
+}
+.rLink span {
+  flex: 1;
+  display: grid;
+  gap: 2px;
+  font-weight: 600;
+}
+.rLink small {
+  font-size: 12px;
+  color: #5a7066;
+  font-weight: 400;
+}
+.rScroll iframe {
+  min-height: 275px;
+  width: 100%;
+  border: 0;
+}
+.rCanvas {
+  position: relative;
+}
+.rCanvas > button {
+  margin: 6px 0 12px;
+  font-size: 13px;
+  padding: 9px 13px;
+}
+.rCanvas iframe {
+  width: 100%;
+  height: 480px;
+  border: 1px solid #d7dbd0;
+  border-radius: 12px;
+}
+.embedded8 header {
+  display: none !important;
+}
+.embedded8 #vLab {
+  height: 100vh !important;
+  top: 0 !important;
+}
+#kbHits,
+#rHits {
+  max-height: 48vh;
+  overflow: auto;
+}
+#rQ {
+  padding: 12px;
+  width: 100%;
+  background: #fffefa;
+  border: 1px solid #d9ded3;
+  border-radius: 7px;
+}
+.kbHandle {
+  flex-wrap: wrap;
+}
+.rEmbedded {
+  width: 100%;
+  height: 350px;
+  border: 1px solid #e0e5da;
+  border-radius: 0 0 10px 10px;
+}
+.rChoice {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 12px 0;
+}
+.rChoice input {
+  width: 17px;
+  height: 17px;
+  accent-color: #214f40;
+}
+.rRelation {
+  position: relative;
+}
+.rRelation:has(.rRemove) {
+  padding-right: 32px;
+}
+.rRemove {
+  position: absolute;
+  right: 1px;
+  top: 16px;
+  padding: 6px;
+}
+.rRemove:hover {
+  background: #eaece4;
+}
+.rLink svg {
+  flex-shrink: 0;
+}
+.vCard:is(:hover, :focus-within, .vChosen) {
+  background: color-mix(in srgb, var(--card) 6%, #fffefa);
+}
+.vCard .vRead:is(:hover, :focus, :active) {
+  background: transparent;
+}
+#rForm textarea {
+  min-height: 0 !important;
+  max-height: none;
+  align-self: start;
+}
+.rStoryGroup summary {
+  cursor: pointer;
+  line-height: 1.45;
+  padding: 12px 7px;
+  font-weight: 600;
+  font-size: 15px;
+  border-bottom: 1px solid #dfe5dc;
+}
+.rStoryGroup summary small {
+  float: right;
+  color: #64796e;
+  font-size: 13px;
+  font-weight: 500;
+}
+.rStoryGroup .rLink {
+  padding: 8px 10px 8px 28px;
+  font-size: 14px;
+}
+.rStoryGroup .rLink small {
+  display: none;
+}
+.rLinks:has(.rStoryGroup) {
+  max-height: none;
+}
+
+.rDelegate {
+  margin-top: 16px;
+  font-size: 14px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.rDelegate summary {
+  cursor: pointer;
+  padding: 8px 0;
+  color: #345747;
+  font-weight: 650;
+}
+.rDelegate p, .rDelegate small {
+  color: #516b5c;
+  font-size: 13px;
+  margin: 5px 0 10px;
+}
+.rDelegate [role=status]:empty { display: none; }
+.rDelegate [role=status] { color: #673c19; }
+.rDelegate :is(section, .rDelegateSetup, .rDelegateGrant) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding: 10px 0;
+}
+.rDelegate section {
+  border-top: 1px solid #dce3d8;
+}
+.rDelegate section small { margin: 0; }
+.rDelegate label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  font-size: 13px;
+}
+.rDelegate :is(input:not([type=checkbox]), select) {
+  box-sizing: border-box;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid #c8d4c6;
+  border-radius: 7px;
+  padding: 8px;
+  background: #fffefa;
+  color: inherit;
+  font: inherit;
+}
+.rDelegate fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rDelegate legend { font-size: 13px; padding: 0; }
+.rDelegate fieldset label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 5px 0;
+}
+.rDelegate input[type=checkbox] { accent-color: #345747; flex: none; }
+.rDelegate .rDelegateGrant label {
+  grid-template-columns: auto 70px;
+  align-items: center;
+}
+.rDelegateActions {
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+}
+.rDelegate button {
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: #345747;
+  padding: 6px 0;
+  white-space: normal;
+}
+.rDelegate button:is([data-delegate=grant], [data-delegate=create]) {
+  justify-self: start;
+  padding: 8px 10px;
+  background: #e4ebdf;
+  border-radius: 7px;
+}
+.rDelegate button[data-delegate=revoke] { color: #8c3c28; }
+.rDelegate button:hover { text-decoration: underline; }
+.rDelegate[aria-busy] button { cursor: progress; opacity: .65; }

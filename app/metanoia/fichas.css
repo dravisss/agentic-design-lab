@@ -1,0 +1,226 @@
+#inspect:has(.fiContent) {
+  width: min(440px, 95%);
+  padding: 21px;
+  z-index: 8;
+}
+#inspect:has(.fiContent) h2,
+.fiPage h1 {
+  margin: 12px 0 6px;
+  line-height: 1.08;
+}
+#inspect:has(.fiContent) > p,
+.fiPage > p {
+  margin: 0 0 16px;
+  color: var(--mut);
+  line-height: 1.45;
+}
+.fiPage h1 {
+  font-size: clamp(36px, 4vw, 56px);
+}
+.fiLine,
+.fiLine > div:not(.eyebrow),
+.fiTabs,
+.fiFoot,
+.fiActs,
+.fiHint {
+  display: flex;
+  align-items: center;
+}
+.fiLine,
+.fiHint {
+  justify-content: space-between;
+  gap: 6px;
+}
+.fiLine > div:not(.eyebrow) {
+  flex-shrink: 0;
+}
+.fiLine button {
+  font-size: 13px;
+  padding: 8px;
+}
+.fiLine button.fiCaption {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--mut);
+  justify-content: flex-start;
+  padding-left: 2px;
+  min-width: 0;
+}
+.fiCaption svg {
+  flex-shrink: 0;
+}
+.fiLine small {
+  font-variant-numeric: tabular-nums;
+  color: var(--mut);
+}
+.fiTabs {
+  gap: 4px;
+  flex-wrap: wrap;
+  margin: 6px 0 14px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 7px;
+}
+.fiTabs button,
+.fiActs button,
+.fiHint button {
+  font-size: 13px;
+  padding: 8px 10px;
+}
+.fiTabs button.fiOn,
+.fiActs button.fiOn {
+  background: #e6ede4;
+  color: var(--ink);
+}
+.fiHero {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: #eceee8;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.fiHero img {
+  display: block;
+  width: 100%;
+  max-height: 59vh;
+  object-fit: contain;
+}
+#inspect .fiHero img {
+  max-height: 34vh;
+}
+.fiHero span {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  background: #fffef9ed;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.fiHero:hover span {
+  color: white;
+  background: var(--ink);
+}
+.fiEmpty {
+  padding: 32px 16px;
+  color: var(--mut);
+  background: #f0f1e9;
+  border-radius: 10px;
+  text-align: center;
+}
+.fiFoot {
+  gap: 12px;
+  margin: 12px 0;
+}
+.fiPrimary {
+  flex: 1;
+  background: var(--ink);
+  color: white;
+  padding: 12px 16px;
+}
+.fiPrimary:hover {
+  background: #315949;
+  color: white;
+}
+.fiStrip {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  margin: 10px 0;
+}
+.fiStrip button {
+  display: block;
+  flex: 0 0 166px;
+  padding: 6px;
+  border: 1px solid var(--line);
+}
+.fiStrip button.fiCurrent {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px inset;
+}
+.fiStrip img {
+  height: 84px;
+  width: 100%;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 5px;
+}
+.fiStrip small {
+  display: block;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  width: 150px;
+  padding-top: 4px;
+}
+.fiRounds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(258px, 100%), 1fr));
+  gap: 20px;
+  margin-bottom: 18px;
+}
+.fiRounds > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.fiRounds button.fiVersion {
+  display: grid;
+  gap: 9px;
+  padding: 7px;
+  width: 100%;
+  min-width: 0;
+  justify-content: stretch;
+}
+.fiRounds button.fiVersion img.thumbnail {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+}
+.fiVersion .eyebrow {
+  font-size: 10px;
+  margin: 5px 0 0;
+  color: var(--rust);
+}
+.fiActs {
+  gap: 2px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+.fiActs button:first-child {
+  margin-right: auto;
+}
+.fiHint {
+  background: #e7eee4;
+  padding: 10px 16px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.fiHint p {
+  margin: 0;
+}
+.fiContent {
+  scroll-margin-top: 90px;
+}
+@media (max-width: 540px) {
+  .fiTabs button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .fiLine button {
+    padding: 5px;
+  }
+  .fiPage > .fiLine {
+    flex-wrap: wrap;
+  }
+}

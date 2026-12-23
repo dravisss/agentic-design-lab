@@ -1,0 +1,224 @@
+#talk8 {
+  position: fixed;
+  inset: 80px 16px 16px auto;
+  z-index: 10000;
+  width: min(390px, calc(100vw - 24px));
+  height: auto;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #d8ddd0;
+  border-radius: 18px;
+  background: #faf9f4;
+  color: #183d34;
+  font:
+    14px/1.48 Sans,
+    sans-serif;
+  box-shadow:
+    0 18px 60px #102e2125,
+    0 4px 9px #20372d0a;
+  text-align: left;
+}
+#talk8 :is(button, textarea) {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  min-height: 0;
+  width: auto;
+  box-shadow: none;
+  line-height: 1.45;
+  padding: 5px 7px;
+  border-radius: 6px;
+  font-weight: 550;
+}
+#talk8 button:hover {
+  background: #e8eddf;
+}
+#talk8 :is(.tHead, .tTabs, .tBy, .tLinks, .tFooter, .tContext) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#talk8 .tHead {
+  justify-content: space-between;
+  padding: 23px 20px 15px;
+  align-items: start;
+}
+#talk8 .tHead strong {
+  font:
+    28px/1.12 Serif,
+    serif;
+  letter-spacing: -1px;
+}
+#talk8 .tPage {
+  margin-top: 7px;
+  line-height: 1.35;
+  color: #57685f;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+#talk8 svg {
+  width: 17px;
+  height: 17px;
+}
+#talk8 .tTabs {
+  border-bottom: 1px solid #dbdfd7;
+  padding: 0 20px;
+  gap: 17px;
+}
+#talk8 .tTabs button {
+  color: #657269;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  padding: 6px 0 10px;
+}
+#talk8 .tTabs button[aria-pressed="true"] {
+  color: #193c32;
+  border-bottom-color: #193c32;
+  font-weight: 650;
+}
+#talk8 .tList {
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#talk8 .tEmpty {
+  padding: 32px 21px;
+  color: #66766c;
+}
+#talk8 article {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid #e0e5dc;
+  padding: 20px 21px;
+  border-radius: 0;
+  margin: 0;
+  display: block;
+}
+#talk8 .tBy {
+  font-size: 13px;
+}
+#talk8 .tBy i {
+  border-radius: 50%;
+  background: #e1e9db;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  font: 600 12px Sans;
+}
+#talk8 time {
+  margin-left: auto;
+  font-size: 11px;
+  color: #667269;
+}
+#talk8 .tAnswer {
+  border-left: 1px solid #c9d3c6;
+  padding-left: 16px;
+  margin: 17px 0 0 11px;
+}
+#talk8 p {
+  font:
+    14px/1.52 Sans,
+    sans-serif;
+  color: #233e36;
+  margin: 9px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#talk8 .tLinks {
+  font-size: 12px;
+  margin: 10px 0 -5px -7px;
+}
+#talk8 .tQuote,
+#talk8 .tContext:not(:empty) {
+  border-left: 2px solid #b65631;
+  background: #f3efe6;
+  color: #664231;
+  font-size: 13px;
+  margin-top: 11px;
+  padding: 8px 10px;
+  border-radius: 0 6px 6px 0;
+  white-space: normal;
+  max-height: 95px;
+  overflow: auto;
+  display: block;
+  width: 100%;
+}
+#talk8 .tContext:not(:empty) {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  margin: 0 0 11px;
+}
+#talk8 .tContext button {
+  padding: 0 4px;
+  font-size: 16px;
+}
+#talk8 form {
+  display: block;
+  margin: 12px;
+  padding: 12px;
+  background: #fffefa;
+  border: 1px solid #d3dbcd;
+  border-radius: 11px;
+}
+#talk8 form:focus-within {
+  border-color: #8caa98;
+}
+#talk8 textarea {
+  font-weight: 400;
+  cursor: text;
+  resize: vertical;
+  padding: 2px;
+  width: 100%;
+  height: 70px;
+  max-height: 22vh;
+  outline: none;
+  display: block;
+}
+#talk8 .tFooter {
+  margin-top: 6px;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #687469;
+}
+#talk8 button[type="submit"] {
+  background: #193d34;
+  color: #fff;
+  padding: 8px 15px;
+  font-size: 13px;
+}
+#talk8 .tFlash {
+  animation: tFlash8 1.7s;
+}
+@keyframes tFlash8 {
+  from {
+    background: #e4eddb;
+  }
+  to {
+    background: transparent;
+  }
+}
+@media (max-width: 600px), (max-height: 540px) {
+  #talk8 {
+    inset: 8px 8px 8px auto;
+    width: min(380px, calc(100vw - 16px));
+  }
+  #talk8 textarea {
+    height: 48px;
+  }
+  #talk8 .tHead {
+    padding: 13px 17px 8px;
+  }
+}

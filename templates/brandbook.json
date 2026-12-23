@@ -1,0 +1,25 @@
+{
+  "brandbook": [
+    {
+      "id": "posicao",
+      "title": "Proposta da marca",
+      "text": "Um acervo para quem reconhece a imagem antes de lembrar o título. Dar espaço à observação e deixar a ficha a um gesto de distância."
+    },
+    {
+      "id": "voz",
+      "title": "Voz e escrita",
+      "text": "Nomear ações concretas e deixar a interpretação com quem observa. Preferir “Guardar na seleção” e “Voltar às gravuras”. Evitar adjetivos promocionais e elogios automáticos."
+    },
+    {
+      "id": "sinal",
+      "title": "Assinatura em estudo",
+      "text": "O círculo e a abertura remetem ao recorte de uma matriz. Manter o respiro de uma letra ao redor do conjunto. Proposta para avaliação no acervo fictício.",
+      "html": "<body style=\"margin:0;background:#f6f2e9;display:grid;place-items:center\"><div style=\"font: bold 8vw Georgia;color:#1d282b;display:flex;align-items:center;gap:3vw\"><svg width=\"14vw\" viewBox=\"0 0 100 100\"><path fill=\"#bc4226\" d=\"M50 0A50 50 0 1 0 100 50H50Z\"/></svg>Forma Aberta</div></body>"
+    },
+    {
+      "id": "aplicar",
+      "title": "Direção de arte",
+      "text": "Usar papel marfim, tinta escura e uma cor de destaque para as ações. Preservar a proporção das gravuras e testar a passagem da grade para a ficha em uma tela estreita."
+    }
+  ]
+}

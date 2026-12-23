@@ -1,0 +1,127 @@
+dialog:has(#askLab) {
+  width: min(94vw, 670px);
+  padding: 26px 30px;
+  max-height: 86dvh;
+  background: #fffefa;
+}
+#askLab #askForm,
+.askFlex,
+.askFoot,
+.askWhy {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#askLab #askForm {
+  background: #f2f3eb;
+  border: 1px solid #ced7c9;
+  flex-wrap: nowrap;
+  padding: 6px 10px 6px 16px;
+  border-radius: 12px;
+  margin: 16px 0 12px;
+}
+#askForm input {
+  background: transparent;
+  border: 0;
+  outline: none;
+  margin: 0;
+  padding: 8px;
+  min-width: 0;
+}
+#askLab #askForm:focus-within {
+  border-color: var(--ink);
+}
+#askLab .eyebrow {
+  margin: 20px 0 8px;
+}
+#askLab .askExample,
+#askLab .askMain {
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 8px;
+  border-radius: 4px;
+  font-size: 15px;
+}
+#askLab .askMain {
+  flex: 1;
+  justify-content: flex-start;
+}
+#askLab > small {
+  display: block;
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 12px;
+}
+#askLab .askFlex button,
+#askLab .askFoot button,
+#askLab .link {
+  font-size: 13px;
+}
+.askFlex strong {
+  margin-right: auto;
+  font-size: 14px;
+}
+.askWhy {
+  margin: 10px 0 16px;
+}
+.askWhy span,
+#askMsg {
+  font-size: 13px;
+  color: var(--rust);
+}
+.askWhy span {
+  border-radius: 5px;
+  padding: 5px 9px;
+  background: #f6ece4;
+}
+.askDiff {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin: 12px 0;
+}
+.askDiff section,
+#askLab aside {
+  background: #eef1e8;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+#askLab aside {
+  margin-top: 12px;
+}
+#askLab aside .eyebrow {
+  margin-top: 0;
+}
+#askLab aside h2 {
+  font-size: 25px;
+}
+#askLab aside p,
+.askDiff p {
+  font-size: 14px;
+  margin: 6px 0;
+}
+#askLab aside .link {
+  margin-right: 18px;
+}
+#askLab .askHits .row {
+  padding: 11px 5px;
+}
+#askLab .askHits .row b {
+  font-size: 15px;
+}
+.askFoot {
+  margin-top: 10px;
+}
+@media (max-width: 600px) {
+  dialog:has(#askLab) {
+    padding: 18px 14px;
+  }
+  #askLab #askForm {
+    padding: 3px 5px;
+  }
+  #askForm input {
+    font-size: 14px;
+  }
+}

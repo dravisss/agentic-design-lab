@@ -1,0 +1,347 @@
+.coBadge,
+.coOpen,
+.coText,
+.coLine,
+.coRel,
+.coBack,
+.coMeta,
+.coSuggest,
+.coCrumbs,
+.coEntry,
+.coEmbed button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.coBadge {
+  font-size: 13px;
+  font-weight: 650;
+  padding: 8px 10px;
+}
+.coBadge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 100%;
+  background: #228360;
+  box-shadow: 0 0 0 3px #d9eade;
+}
+.coBadge.off i {
+  background: #ae6345;
+}
+#inspect .coOpen {
+  width: 100%;
+  background: #183f35;
+  color: #fffefa;
+  padding: 13px 16px;
+  border-radius: 9px;
+  justify-content: start;
+  font-size: 14px;
+  font-weight: 580;
+  margin: 0 0 18px;
+}
+.coOpen span,
+.coLine span,
+.coRel strong {
+  flex: 1;
+  text-align: left;
+}
+#inspect .coOpen:hover {
+  background: #276152;
+}
+.coOpen svg,
+.coText svg,
+.coLine svg,
+.coRel svg,
+.coEmbed svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+.vCard[data-story="story-0-2-1"] .vRead strong:after {
+  content: "";
+  display: inline-block;
+  height: 7px;
+  width: 7px;
+  border-radius: 50%;
+  background: #168666;
+  margin-left: 8px;
+}
+main.detail:has(#coDoc) {
+  max-width: 1210px;
+  padding: 26px clamp(26px, 4vw, 68px) 90px;
+  margin: auto;
+  width: 100%;
+}
+.coCrumbs {
+  font-size: 13px;
+  gap: 12px;
+  color: #65776e;
+  margin: 0 0 34px;
+}
+.coCrumbs span {
+  opacity: 0.45;
+}
+.coText {
+  color: #285446;
+  font-size: 13px;
+  font-weight: 630;
+  padding: 5px 0;
+  line-height: 1.25;
+  text-align: left;
+}
+.coText:hover,
+.coLine:hover,
+.coEmbed button:hover {
+  color: #b04625;
+  background: transparent;
+}
+.coGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 274px;
+  gap: clamp(36px, 5vw, 80px);
+}
+#coDoc article {
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+.coMeta,
+.coSuggest {
+  justify-content: space-between;
+}
+#coDoc .eyebrow,
+.coEmbed .eyebrow,
+#coLinks .eyebrow {
+  margin: 0;
+  color: #9d4325;
+  font: 700 11px Sans;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+#coHead h1,
+.coEmbed button span {
+  font: 510 clamp(38px, 4vw, 60px)/1.04 Serif;
+  letter-spacing: -0.048em;
+  margin: 13px 0 10px;
+  text-wrap: balance;
+}
+#coHead p {
+  font: 400 19px/1.47 Sans;
+  color: #4c655a;
+  margin: 0 0 25px;
+}
+#coRule {
+  border-block: 1px solid #d3dcd2;
+  padding: 21px 0 12px;
+}
+.coCriteria {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 30px;
+}
+#coRule p,
+.coEmbed p {
+  font: 450 15px/1.5 Sans;
+  margin: 8px 0;
+  color: #27473c;
+}
+#coRule .eyebrow,
+#coSide .eyebrow {
+  color: #60756c;
+}
+.coReview {
+  padding: 17px;
+  background: #e7eee1;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+.coReview button {
+  display: inline-flex;
+  margin-right: 12px;
+}
+.coSuggest {
+  margin: 8px 0 0;
+  justify-content: start;
+  gap: 14px;
+}
+#coDoc small {
+  font: 450 12px Sans;
+  color: #65786e;
+}
+.coWrite {
+  margin: 25px 0 12px;
+}
+#coEditor {
+  width: 100%;
+  height: 460px;
+  border: 1px solid #dce2d8;
+  border-radius: 12px;
+  background: #fffefa;
+}
+#coSide {
+  border-left: 1px solid #dce2d8;
+  padding: 4px 0 0 28px;
+}
+#coSide section {
+  padding: 0 0 18px;
+  margin: 0 0 20px;
+  border-bottom: 1px solid #dce2d8;
+}
+#coSide section:last-child {
+  border: 0;
+}
+#coSide .eyebrow {
+  margin-bottom: 14px;
+}
+.coRel {
+  border-radius: 8px;
+  background: #e6eee3;
+  padding: 10px;
+  width: 100%;
+  margin-bottom: 10px;
+}
+.coRel .stBadge {
+  color: var(--badge);
+  font-weight: 700;
+}
+.coRel strong,
+.coLine {
+  font: 600 14px/1.4 Sans;
+}
+.coLine {
+  width: 100%;
+  padding: 9px 0;
+}
+.coLine svg {
+  color: #637e70;
+}
+.coEntry {
+  flex-wrap: wrap;
+  gap: 3px;
+  margin: 16px 0;
+  font-size: 13px;
+}
+.coEntry strong {
+  flex: 1;
+}
+.coEntry span {
+  width: 100%;
+  color: #556c61;
+}
+.coEmbed {
+  padding: 26px 30px;
+  background: #e5eddf;
+  border-radius: 14px;
+  margin: 16px 0 25px;
+}
+.coEmbed button span {
+  font-size: 32px;
+  text-align: left;
+}
+.coEmbed button {
+  padding: 0;
+}
+.coBack {
+  margin: 14px 0 15px;
+}
+.coPartner {
+  display: block;
+  background: #184638;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 16px 0;
+}
+#coLinks label,
+#coForm label {
+  font-size: 14px;
+  font-weight: 570;
+  display: block;
+  margin: 12px 0;
+}
+#coLinks label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  cursor: pointer;
+}
+#coLinks input {
+  width: 16px;
+  height: 16px;
+  accent-color: #1c543e;
+  flex: none;
+}
+#coLinks .eyebrow {
+  margin-top: 16px;
+}
+#coLinks > div:last-child {
+  position: sticky;
+  bottom: 0;
+  background: #fffefa;
+  padding: 8px 0;
+}
+#coError {
+  color: #af4224;
+  font-size: 14px;
+}
+#coForm textarea {
+  display: block;
+  font: 400 15px/1.35 Sans;
+  width: 100%;
+  border: 1px solid #ccd6cc;
+  border-radius: 8px;
+  margin-top: 5px;
+  padding: 10px;
+  resize: vertical;
+  min-height: 44px;
+}
+@media (max-width: 850px) {
+  .coGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  #coSide {
+    border: 0;
+    padding: 0;
+  }
+  .coCrumbs {
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+  .coCriteria {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  #coHead p {
+    font-size: 16px;
+  }
+  #coEditor {
+    height: 320px;
+  }
+  .coBadge {
+    font-size: 0;
+    gap: 0;
+  }
+  .coSuggest {
+    flex-wrap: wrap;
+  }
+}
+.coPair {
+  font: 600 14px Sans;
+  display: flex;
+  gap: 8px;
+  color: #245442;
+  align-items: center;
+  text-decoration: none;
+  padding: 10px 0;
+}
+#coHead h1 {
+  font-weight: 460;
+  font-size: clamp(37px, 3.9vw, 58px);
+}
+#coHead h1,
+.coEmbed button span {
+  font-family: Serif, serif;
+}

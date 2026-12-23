@@ -1,0 +1,1 @@
+Leia [AGENTS.md](AGENTS.md) e as instruções do projeto hospedeiro. Confirme a instância com [agentic-design-lab](skills/agentic-design-lab/SKILL.md) e escolha a skill pelo [índice do workflow](docs/workflow.md).

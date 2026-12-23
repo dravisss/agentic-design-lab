@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><link rel="icon" href="data:," /><title>Design Lab</title
+  ><link rel="stylesheet" href="common.css" /><link
+    rel="stylesheet"
+    href="ui.css"
+  />
+  <link rel="stylesheet" href="lab.css" />
+  <link rel="stylesheet" href="arch.css" />
+  <link rel="stylesheet" href="collection.css" />
+  <link rel="stylesheet" href="fichas.css" />
+  <link rel="stylesheet" href="views.css" />
+  <link rel="stylesheet" href="board.css" />
+  <link rel="stylesheet" href="flows.css" />
+  <link rel="stylesheet" href="interface-versions.css" />
+  <link rel="stylesheet" href="interface-workspace.css" />
+  <link rel="stylesheet" href="stories.css" />
+  <link rel="stylesheet" href="planes.css" />
+  <link rel="stylesheet" href="areas.css" />
+  <link rel="stylesheet" href="release.css" />
+  <link rel="stylesheet" href="vista.css" />
+  <link rel="stylesheet" href="ask.css" />
+  <link rel="stylesheet" href="/live.css" /><link
+    rel="stylesheet"
+    href="/collections7.css"
+  /><link rel="stylesheet" href="/kb.css" />
+  <link rel="stylesheet" href="sidebar8.css" /><link
+    rel="stylesheet"
+    href="records8.css"
+  /><link rel="stylesheet" href="comments8.css" />
+  <link rel="stylesheet" href="objects9.css" />
+  <link rel="stylesheet" href="audit.css" />
+  <body>
+    <header></header>
+    <main>Carregando o projeto…</main>
+    <section id="studio" hidden>
+      <div id="tools"></div>
+      <div id="frames"></div>
+    </section>
+    <dialog></dialog>
+    <div id="toast" role="status"></div>
+    <script src="workspace-storage.js"></script>
+    <script>
+      // An older running shell may still be serving the updated static files.
+      if (typeof labStorage === "undefined") window.labStorage = new MapStorage();
+      function MapStorage() {
+        const values = new Map();
+        this.getItem = key => values.get(key) ?? null;
+        this.setItem = (key, value) => values.set(key, value);
+      }
+    </script>
+    <script src="model.js"></script>
+    <script src="atlas.js"></script>
+    <script src="pages.js"></script>
+    <script src="studio.js"></script>
+    <script src="arch.js"></script>
+    <script src="collection.js"></script>
+    <script src="fichas.js"></script>
+    <script src="views.js"></script>
+    <script src="board.js"></script>
+    <script src="flows.js"></script>
+    <script src="interface-versions.js"></script>
+    <script src="interface-zoom.js"></script>
+    <script src="interface-workspace.js"></script>
+    <script src="stories.js"></script>
+    <script src="planes.js"></script>
+    <script src="areas.js"></script>
+    <script src="story-status.js"></script>
+    <script src="release.js"></script>
+    <script src="scale.js"></script>
+    <script src="vista.js"></script>
+    <script src="ask.js"></script>
+    <script src="live.js"></script>
+    <script src="/seed.js"></script>
+    <script src="/collections7.js"></script>
+    <script src="/kb.js"></script>
+    <script src="audit.js"></script>
+    <script src="canvas.js"></script>
+    <script src="app.js"></script>
+    <script src="records8.js"></script>
+    <script src="sidebar8.js"></script>
+    <script src="comments8.js"></script>
+    <script src="objects9.js"></script>
+  </body>
+</html>

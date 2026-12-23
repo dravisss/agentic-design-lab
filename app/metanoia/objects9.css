@@ -1,0 +1,468 @@
+#vLab #vHead {
+  height: auto;
+  min-height: 84px;
+  gap: 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  padding-block: 10px;
+}
+#vLab #vHead .vPath {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 7px;
+  min-width: 0;
+  align-content: center;
+}
+#vLab #vHead .vJump {
+  max-width: calc(100% - 42px);
+}
+#vLab #vHead .vViews {
+  position: static;
+  transform: none;
+}
+#vLab #vHead .vOptions {
+  justify-self: end;
+}
+#vLab #vHead .vBrief {
+  width: 100%;
+  color: #566e63;
+  font-size: 13px;
+  line-height: 1.35;
+  margin: 0;
+  text-wrap: pretty;
+}
+#vLab #vHead .rJourney {
+  padding: 6px;
+}
+#vLab #vHead .vPath small {
+  display: none;
+}
+@media (max-width: 940px) {
+  #vLab #vHead,
+  #vLab.asideOpen #vHead {
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+  }
+  #vLab #vHead .vPath {
+    grid-column: 1/-1;
+  }
+  #vLab .vJump span {
+    max-width: 68vw;
+  }
+  #vLab .vViews {
+    justify-self: start;
+  }
+}
+@media (min-width: 941px) and (max-width: 1260px) {
+  #vLab.asideOpen #vHead {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  #vLab.asideOpen .vPath {
+    grid-column: 1/-1;
+  }
+  #vLab.asideOpen .vViews {
+    justify-self: start;
+  }
+}
+@media (max-width: 550px) {
+  #vLab #vHead {
+    padding: 8px 12px;
+    gap: 6px;
+  }
+  #vLab #vHead button {
+    padding: 6px;
+    font-size: 12px;
+  }
+  #vLab #vHead .vJump {
+    font-size: 23px;
+    padding-left: 0;
+  }
+  #vLab #vHead .vOptions {
+    gap: 0;
+  }
+  #vLab .vBrief {
+    font-size: 12px;
+  }
+}
+#vLab.vQuiet #vHead {
+  display: none;
+}
+dialog.sideMenu9[open],
+#invoke9 {
+  position: fixed;
+  inset: 70px 21px auto auto;
+  margin: 0;
+  max-height: calc(100dvh - 90px);
+  width: min(438px, calc(100vw - 30px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fffef9;
+  color: #173b31;
+  border: 1px solid #dce1d6;
+  border-radius: 14px;
+  box-shadow:
+    0 15px 54px #132b2220,
+    0 3px 8px #152b210b;
+  padding: 22px;
+  z-index: 650;
+  font: inherit;
+}
+body:has(#rDrawer) #invoke9 {
+  right: min(536px, calc(100vw - 476px));
+}
+@media (max-width: 1020px) {
+  body:has(#rDrawer) #invoke9,
+  #invoke9,
+  dialog.sideMenu9[open] {
+    right: 12px;
+    top: 54px;
+    max-height: calc(100dvh - 66px);
+    padding: 16px;
+  }
+}
+.o9title,
+.o9tabs,
+.o9query,
+.o9foot,
+.o9db > div:first-child,
+.o9pick,
+.o9pill,
+.o9items button,
+.o9foot button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.o9title {
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+.o9title .eyebrow {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 90%;
+}
+.o9tabs {
+  border-bottom: 1px solid #e1e5db;
+  gap: 12px;
+  margin-bottom: 15px;
+  overflow: auto;
+}
+.o9tabs button {
+  font-size: 13px;
+  white-space: nowrap;
+  font-weight: 550;
+  padding: 7px 0 10px;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  color: #68766c;
+}
+.o9tabs .active {
+  border-color: #193d32;
+  color: #193d32;
+}
+#invoke9 label {
+  display: block;
+  font-size: 12px;
+  color: #52685d;
+  font-weight: 600;
+  margin: 12px 0;
+}
+#invoke9 :is(input, select),
+.o9db input {
+  width: 100%;
+  border-radius: 7px;
+  border: 1px solid #dce2d6;
+  background: #fffefa;
+  padding: 9px;
+  font:
+    400 14px/1.3 "DM Sans",
+    sans-serif;
+  color: #17382e;
+  min-width: 0;
+  margin: 5px 0 0;
+}
+#invoke9 .solid {
+  margin-top: 7px;
+}
+.o9query select {
+  max-width: 38%;
+}
+.o9hits,
+.o9items {
+  max-height: min(42vh, 385px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-top: 12px;
+}
+.o9hits button[data-o9^="open"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid #eef0e9;
+  border-radius: 0;
+  padding: 11px 6px;
+  font-size: 14px;
+}
+:is(.o9hits, .o9items) button[data-o9] span {
+  flex: 1;
+  font-weight: 540;
+}
+.o9hits button svg,
+.o9items svg,
+.o9foot svg,
+.o9pill svg,
+.o9del svg,
+.o9plus svg,
+.o9db svg {
+  height: 15px;
+  width: 15px;
+  flex: none;
+}
+.o9hits small,
+.o9items small,
+.o9db small {
+  font-size: 12px;
+  color: #6e7f74;
+  max-width: 35%;
+}
+.o9hits button[data-o9]:hover,
+.o9items button:hover,
+.o9foot button:hover,
+.o9pill:hover,
+.o9del:hover,
+.o9plus:hover,
+.o9pick:hover {
+  background: #e9eee4;
+  color: #12392e;
+}
+.o9pick {
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 5px;
+}
+.o9foot {
+  gap: 3px;
+  flex-wrap: wrap;
+  margin: 3px 0 12px;
+}
+.o9foot button,
+.o9del,
+.o9plus {
+  font-size: 12.5px;
+  color: #63756c;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 6px;
+}
+.o9row {
+  display: grid;
+  grid-template-columns: minmax(88px, 27%) 1fr;
+  gap: 9px;
+  align-items: start;
+  font-size: 14px;
+  line-height: 1.4;
+  padding: 4px 0;
+}
+.o9row > span {
+  color: #65766b;
+  padding: 7px 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.o9values,
+.o9valueList,
+.o9item,
+.o9itemValue {
+  min-width: 0;
+}
+.o9values,
+.o9valueList,
+.o9itemValue {
+  display: flex;
+}
+.o9valueList {
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 5px 8px;
+}
+.o9item {
+  max-width: 100%;
+}
+.o9itemFull {
+  flex-basis: 100%;
+}
+.o9itemValue {
+  align-items: center;
+}
+.o9plus {
+  flex: none;
+  align-self: flex-start;
+  opacity: 0.55;
+}
+.o9row input {
+  border: none;
+  background: transparent;
+  padding: 6px;
+  min-width: 0;
+  flex: 1;
+  color: inherit;
+  font: inherit;
+}
+.o9row input:is(:hover, :focus) {
+  background: #f0f1e9;
+}
+.o9pill {
+  font-weight: 550;
+  text-align: left;
+  font-size: 14px;
+  padding: 6px 8px;
+  min-width: 0;
+  border-radius: 6px;
+  background: #eaf0e6;
+  overflow-wrap: anywhere;
+}
+.o9del {
+  margin-left: auto;
+  flex: none;
+  opacity: 0.35;
+}
+.o9row:hover .o9del,
+.o9row:focus-within .o9del,
+.o9row:hover .o9plus,
+.o9row:focus-within .o9plus {
+  opacity: 1;
+}
+.o9field blockquote {
+  margin: 5px 0 13px;
+  border-left: 2px solid #a9b99c;
+  color: #395749;
+  padding: 7px 15px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.o9from {
+  display: block;
+  padding: 2px 0 0 6px;
+  font-size: 12px;
+  opacity: 0.75;
+}
+.o9db {
+  margin: 16px 0;
+  padding: 13px;
+  border: 1px solid #dfe4d9;
+  border-radius: 10px;
+  background: #fffef9;
+}
+.o9db > .o9items {
+  margin: 6px 0 0;
+  max-height: 270px;
+}
+.o9db strong {
+  flex: 1;
+  font-size: 16px;
+}
+.o9db input {
+  margin: 12px 0 0;
+}
+.o9items button {
+  font-size: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 4px;
+  border-bottom: 1px solid #eaede5;
+}
+.o9colors {
+  display: flex;
+  gap: 3px;
+  margin: 8px 0;
+}
+.o9colors span {
+  height: 32px;
+  flex: 1;
+  border-radius: 5px;
+}
+.o9image {
+  max-width: 100%;
+  max-height: 310px;
+}
+.o9back {
+  padding: 5px 12px;
+  margin-bottom: 10px;
+  background: #f4f5ed;
+  border-radius: 8px;
+}
+.o9db select {
+  width: 100%;
+  margin-top: 6px;
+  padding: 7px 9px;
+  background: #f1f3eb;
+  color: #244639;
+  font-size: 13px;
+  border: 0;
+  border-radius: 6px;
+}
+@media (min-width: 1020px) {
+  body:has(#rDrawer) #vLab {
+    right: 524px;
+  }
+  body:has(#rDrawer) #vLab #vHead {
+    padding-inline: 16px;
+  }
+  body:has(#rDrawer) #inspect {
+    visibility: hidden;
+  }
+}
+@media (min-width: 1020px) and (max-width: 1320px) {
+  body:has(#rDrawer) #vLab #vHead {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+  }
+  body:has(#rDrawer) #vLab .vPath {
+    grid-column: 1/-1;
+  }
+  body:has(#rDrawer) #vLab .vViews {
+    justify-self: start;
+  }
+}
+.o9cover {
+  font-size: 13px;
+  padding: 12px 0;
+  color: #4a6557;
+}
+.o9cover summary {
+  cursor: pointer;
+}
+.o9cover label {
+  display: block;
+  margin-top: 12px;
+}
+.o9cover input {
+  margin: 6px;
+}
+#rDrawer .o9image {
+  display: block;
+  border-radius: 8px;
+  margin: 8px 0 14px;
+}
+.o9row input.o9label {
+  font-size: 13px;
+  color: #607467;
+  width: 100%;
+  text-overflow: ellipsis;
+  padding: 7px 0;
+}
+.o9items button {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 38px;
+}
+.o9items small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

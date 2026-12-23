@@ -1,0 +1,55 @@
+.adl-archive {
+  overflow-wrap: anywhere;
+}
+.adl-archive h1 {
+  margin: 24px 0 12px;
+}
+.adl-archive img {
+  width: 100%;
+  border: 1px solid #deded6;
+  border-radius: 9px;
+}
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+  margin: 22px 0;
+}
+.archive-grid button {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: start;
+  text-align: left;
+  padding: 12px;
+  background: white;
+  border: 1px solid #deded6;
+  white-space: normal;
+}
+.archive-grid button:hover {
+  border-color: #c54928;
+}
+.archive-grid img,
+.archive-grid span {
+  aspect-ratio: 1.8;
+  object-fit: contain;
+  background: #eeede6;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.adl-archive input,
+.adl-archive select {
+  font: inherit;
+  padding: 10px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid #d4d5cc;
+  border-radius: 8px;
+}
+.adl-archive input {
+  flex: 1 1 230px;
+}
+.adl-archive .flex {
+  flex-wrap: wrap;
+}

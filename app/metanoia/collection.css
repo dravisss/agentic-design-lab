@@ -1,0 +1,399 @@
+main.detail:has(.acShelf) {
+  width: 93%;
+  max-width: 1740px;
+}
+.acShelf {
+  font-size: 14px;
+}
+.acTop,
+.acTop label,
+.acLine,
+.acChips,
+.acModes,
+.acButtons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.acTop,
+.acLine,
+.acChips {
+  flex-wrap: wrap;
+}
+.acTop {
+  gap: 16px;
+  padding: 4px 0 25px;
+  border-bottom: 1px solid var(--line);
+}
+.acTop h1 {
+  font-size: 52px;
+  margin-right: auto;
+}
+.acTop label {
+  width: clamp(250px, 33vw, 520px);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fffefa;
+  padding: 0 14px;
+}
+.acTop input {
+  background: none;
+  box-shadow: none;
+  border: none;
+  width: 100%;
+  padding: 12px 0;
+  font-size: 14px;
+}
+.acTop label:focus-within {
+  border-color: var(--rust);
+}
+.acTop input:focus {
+  outline: none;
+}
+.acPrimary {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+}
+.acPrimary:hover {
+  background: #315449;
+}
+#acBody {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: clamp(22px, 3vw, 58px);
+}
+.acLine {
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 13px 0;
+}
+.acShelf aside {
+  padding-bottom: 20px;
+}
+.acShelf aside > .acLine {
+  min-height: 64px;
+}
+.acShelf aside button {
+  font-size: 13px;
+  padding: 7px;
+}
+.acShelf aside > .acLine button {
+  color: var(--rust);
+}
+.acShelf aside > button {
+  margin-bottom: 14px;
+}
+.acShelf aside summary {
+  font-size: 14px;
+}
+.acShelf aside details[open] summary {
+  margin-bottom: 10px;
+}
+.acShelf aside details {
+  padding: 14px 0;
+}
+.acShelf aside details > div {
+  max-height: 425px;
+  overflow: auto;
+}
+.acShelf aside details button {
+  display: flex;
+  width: 100%;
+  justify-content: start;
+  margin: 1px 0;
+  font-weight: 450;
+  overflow-wrap: anywhere;
+}
+.acShelf aside i {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1px solid #adb7ab;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.acShelf aside i svg {
+  width: 12px;
+  height: 12px;
+  color: white;
+}
+.acShelf .picked i,
+.acShelf .acButtons .picked svg {
+  background: var(--ink);
+  color: white;
+  border-color: var(--ink);
+}
+.acShelf .picked,
+.acchip {
+  background: #e2eade;
+  color: var(--ink);
+}
+.acShelf small,
+.acShelf aside small {
+  font-size: 12px;
+  color: var(--mut);
+  font-weight: 450;
+}
+.acShelf aside small {
+  margin-left: auto;
+}
+.acchip {
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 13px;
+}
+.acchip svg {
+  width: 14px;
+  height: 14px;
+}
+.acChips strong {
+  font-size: 13px;
+  margin-left: 5px;
+}
+.acModes {
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.acModes button {
+  padding: 8px;
+}
+.acModes select {
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: none;
+  padding: 6px 2px;
+  max-width: 145px;
+  cursor: pointer;
+  margin-right: 10px;
+}
+.acCards.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 268px), 1fr));
+  gap: 22px;
+}
+.acRecord {
+  position: relative;
+  min-width: 0;
+}
+.grade .acRecord {
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fffefa;
+  display: flex;
+  flex-direction: column;
+}
+.acOpen {
+  display: block;
+  width: 100%;
+  padding: 0 0 12px;
+  flex: 1;
+  min-width: 0;
+}
+.grade .acOpen {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: stretch;
+  gap: 6px;
+}
+.acArt {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  background: #eaece4;
+  color: var(--mut);
+  font-size: 13px;
+  overflow: hidden;
+}
+.grade .acArt {
+  aspect-ratio: 1.82;
+  width: 100%;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+}
+.acArt img,
+.acArt i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 0;
+  margin: 0;
+}
+.acArt code {
+  overflow-wrap: anywhere;
+  padding: 8px;
+}
+.grade .acArt:not(:has(img)) {
+  aspect-ratio: 3;
+}
+.grade .acTitle,
+.grade .acInfo,
+.grade .acMeta {
+  padding: 0 15px;
+}
+.acTitle strong,
+.acTitle small,
+.acInfo,
+.acMeta {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+.acTitle small {
+  font-size: 11px;
+  color: var(--rust);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  font-weight: 620;
+  margin-bottom: 4px;
+}
+.acTitle strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+.acInfo,
+.acMeta {
+  font-size: 13px;
+  font-weight: 430;
+  color: var(--mut);
+}
+.acMeta {
+  font-size: 12px;
+}
+.acButtons {
+  justify-content: flex-end;
+  gap: 3px;
+}
+.grade .acButtons {
+  padding: 0 8px 8px;
+}
+.acButtons button {
+  padding: 7px;
+}
+.acButtons svg {
+  width: 16px;
+  height: 16px;
+}
+.acButtons .acTest {
+  color: var(--rust);
+  margin-right: auto;
+}
+.acCards:not(.grade) .acRecord {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--line);
+}
+.acCards:not(.grade) .acOpen {
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.72fr);
+  gap: 16px;
+  padding: 12px 8px;
+}
+.acCards:not(.grade) .acArt {
+  height: 68px;
+  border-radius: 6px;
+}
+.acCards:not(.grade) .acArt span,
+.acCards.tabela .acArt {
+  display: none;
+}
+.acCards.tabela .acOpen {
+  grid-template-columns: 1.1fr 1fr 0.72fr;
+  padding: 8px;
+}
+.acCards.tabela .acTitle strong {
+  font-size: 14px;
+}
+.acCards:not(.grade) .acButtons {
+  width: 115px;
+}
+.acMore,
+.acVoid {
+  width: 100%;
+  text-align: center;
+  margin: 25px 0;
+  padding: 20px;
+  background: #eaece4;
+}
+#acName {
+  margin: 15px 10px 15px 0;
+  max-width: 70%;
+}
+@media (max-width: 1000px) {
+  #acBody {
+    grid-template-columns: 180px minmax(0, 1fr);
+  }
+  .acCards:not(.grade) .acOpen {
+    grid-template-columns: 76px 1fr 1fr;
+  }
+  .acCards:not(.grade) .acMeta {
+    display: none;
+  }
+  .acCards.tabela .acOpen {
+    grid-template-columns: 1fr 1fr;
+  }
+  .acCards:not(.grade) .acButtons {
+    flex-direction: column;
+    width: auto;
+  }
+}
+@media (max-width: 720px) {
+  #acBody {
+    display: block;
+  }
+  .acShelf aside {
+    max-height: 220px;
+    overflow: auto;
+    border-bottom: 1px solid var(--line);
+  }
+  .acTop {
+    gap: 5px;
+  }
+  .acTop label {
+    width: 100%;
+    order: 3;
+  }
+  .acTop h1 {
+    font-size: 38px;
+  }
+  .acTop button {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .acModes select {
+    max-width: 100px;
+  }
+  .acCards:not(.grade) .acOpen {
+    grid-template-columns: 1fr 1fr;
+    gap: 7px;
+  }
+  .acCards:not(.grade) .acArt {
+    display: none;
+  }
+  .acTitle strong {
+    font-size: 14px;
+  }
+}
+.acQuick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.acQuick button {
+  border: 1px solid var(--line);
+  font-size: 13px;
+}

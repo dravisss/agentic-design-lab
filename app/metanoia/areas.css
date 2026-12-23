@@ -1,0 +1,357 @@
+main.detail:has(.da) {
+  width: 92%;
+  max-width: 1470px;
+  padding: 40px 0 90px;
+}
+.da {
+  display: grid;
+  grid-template-columns: minmax(190px, 19%) minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+}
+.da aside {
+  position: sticky;
+  top: 90px;
+}
+.da aside h1 {
+  font-size: clamp(36px, 3.5vw, 60px);
+  margin: 5px 0 28px;
+}
+.da aside button {
+  width: 100%;
+  justify-content: flex-start;
+  font-size: 14px;
+  gap: 12px;
+  padding: 13px 12px;
+  color: #56665d;
+}
+.da aside small {
+  margin-left: auto;
+  font-size: 12px;
+}
+.da aside button.daSelected {
+  background: #e6ecdf;
+  color: var(--ink);
+}
+.da aside hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+.daMain {
+  min-width: 0;
+  padding-top: 8px;
+}
+.daMain > .eyebrow {
+  margin-bottom: 17px;
+}
+.daRow,
+.daSearch,
+.daHint {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.daRow {
+  margin: 37px 0 16px;
+}
+.daMain > .eyebrow + .daRow {
+  margin-top: 8px;
+}
+.daMain > .eyebrow + .daRow h2,
+.daReader h2 {
+  font-size: 44px;
+}
+.daHint {
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: nowrap;
+  margin: 12px 0 24px;
+  color: var(--mut);
+  font-size: 13px;
+}
+.daHint svg {
+  flex: none;
+}
+.daMain details {
+  padding: 17px 0;
+}
+.daBrand,
+.daArch {
+  background: #e7ecdc;
+  border-radius: 18px;
+  padding: 36px;
+  overflow: hidden;
+}
+.daBrand {
+  display: grid;
+  grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+  gap: 42px;
+  align-items: center;
+}
+.daBrand h2,
+.daArch h2 {
+  font-size: clamp(36px, 3.6vw, 60px);
+}
+.daBrand p,
+.daArch p {
+  margin: 12px 0 26px;
+}
+.daCover {
+  padding: 0;
+  display: block;
+  box-shadow: 0 10px 32px #22362225;
+  border-radius: 7px;
+  overflow: hidden;
+}
+.da .daCover img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.85;
+  object-position: top;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+.daPalette {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 7px;
+}
+.daPalette button {
+  flex-direction: column;
+  padding: 0 0 7px;
+  align-items: stretch;
+  font-size: 12px;
+}
+.daPalette i {
+  width: 100%;
+  height: 65px;
+  border-radius: 8px;
+  border: 1px solid #0001;
+}
+.daCards,
+.daSamples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px 17px;
+}
+.daCards > div {
+  position: relative;
+  min-width: 0;
+}
+.daCards button:first-child {
+  width: 100%;
+  display: block;
+  padding: 0 0 12px;
+  overflow: hidden;
+}
+.daCards button:first-child img {
+  width: 100%;
+  display: block;
+  aspect-ratio: 1.7;
+  object-fit: cover;
+  object-position: top;
+  height: auto;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  margin: 0 0 15px;
+}
+.daCards .eyebrow {
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.daCards .daPin {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 7px;
+}
+.daCards .daPin:hover {
+  background: var(--ink);
+  color: white;
+}
+.daSamples button {
+  background: #fffef9;
+  justify-content: flex-start;
+  border: 1px solid var(--line);
+  min-height: 80px;
+}
+.daSamples button:hover {
+  background: #e4ebdc;
+}
+.daSamples svg:last-child {
+  margin-left: auto;
+}
+.daSearch {
+  margin: 24px 0;
+}
+.daSearch input {
+  margin: 0;
+  flex: 1;
+  min-width: 150px;
+}
+.daSearch select,
+#daAdd select {
+  font: inherit;
+  color: var(--ink);
+  background: white;
+  border: 1px solid #bbc6b6;
+  border-radius: 8px;
+  padding: 13px;
+  max-width: 100%;
+}
+#daAdd select {
+  margin-bottom: 16px;
+}
+.daEmpty {
+  margin: 64px 0;
+}
+.daEmpty p {
+  margin: 18px 0;
+}
+.daReader {
+  max-width: 800px;
+  margin: auto;
+}
+.daReader > .eyebrow {
+  margin-top: 25px;
+}
+.daReader p {
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-bottom: 14px;
+}
+.daReader h2 {
+  margin-bottom: 20px;
+}
+.daReader pre {
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #e9ecdf;
+  padding: 18px;
+  border-radius: 9px;
+}
+.daReader code {
+  font-size: 14px;
+  color: var(--ink);
+}
+.daReader .daCards {
+  margin: 30px 0;
+}
+.daReader .daRow {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+}
+@media (max-width: 1000px) {
+  .daBrand {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 24px;
+  }
+  .daPalette {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .daCards,
+  .daSamples {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  main.detail:has(.da) {
+    padding: 20px 0;
+  }
+  .da {
+    display: block;
+  }
+  .da aside {
+    position: static;
+    overflow: auto;
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+  }
+  .da aside h1,
+  .da aside hr {
+    display: none;
+  }
+  .da aside button {
+    white-space: nowrap;
+    width: auto;
+    font-size: 13px;
+    padding: 10px;
+    gap: 7px;
+  }
+  .da aside button svg {
+    width: 15px;
+  }
+  .daMain > .eyebrow + .daRow h2,
+  .daReader h2 {
+    font-size: 34px;
+  }
+  .daRow {
+    margin-top: 25px;
+  }
+  .daPalette i {
+    height: 40px;
+  }
+  .daSearch select {
+    width: 100%;
+  }
+  .daSamples {
+    grid-template-columns: 1fr;
+  }
+  .daCards button:first-child {
+    font-size: 13px;
+  }
+  .daCards .daPin {
+    padding: 4px;
+  }
+  .daCards .daPin svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+.daTable {
+  overflow: auto;
+  max-height: 60vh;
+  margin: 22px 0;
+}
+.daTable table {
+  border-spacing: 0;
+  width: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.daTable td,
+.daTable th {
+  min-width: 125px;
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.daTable th {
+  background: #e5ebde;
+  position: sticky;
+  top: 0;
+}
+.daTable tr:hover td {
+  background: #fffef9;
+}
+.daTable code {
+  font-size: 13px;
+}
+.daReader p .link {
+  font-size: inherit;
+}

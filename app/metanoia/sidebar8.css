@@ -1,0 +1,253 @@
+@media (min-width: 821px) {
+  #kbDesk:not(.kbClosed) {
+    grid-template-columns: clamp(254px, 20.6vw, 310px) minmax(0, 1fr);
+  }
+}
+#kbSide {
+  padding: 22px 14px 18px;
+  background: #f4f4ed;
+  color: #25483e;
+  scrollbar-color: #cdd4c8 transparent;
+}
+#kbSide .kbSideHead {
+  margin: 0 2px 16px 3px;
+  gap: 3px;
+}
+#kbSide .kbSideHead h2 {
+  font-size: 34px;
+  margin-right: auto;
+}
+#kbSide button,
+#kbSide a {
+  -webkit-tap-highlight-color: transparent;
+}
+#kbSide .s8Search,
+#kbSide .s8GroupToggle,
+#kbSide .s8View,
+#kbSide .kbBottom button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  width: 100%;
+  justify-content: start;
+  text-decoration: none;
+  font: 540 13.5px/1.35 Sans;
+  border-radius: 7px;
+  color: inherit;
+}
+#kbSide .s8Search {
+  margin: 0 0 12px;
+  border: 1px solid #dfe3d8;
+  background: #fcfcf7;
+  color: #5d7066;
+  font-weight: 450;
+}
+#kbSide .s8Search kbd {
+  margin-left: auto;
+  letter-spacing: 0.02em;
+  font: 510 11.5px Sans;
+  color: #758478;
+}
+#kbSide .s8Search:hover,
+#kbSide .s8View:hover,
+#kbSide .s8GroupBar:hover,
+#kbSide .kbBottom button:hover {
+  background: #e8ece2;
+}
+#kbSide svg {
+  flex: none;
+}
+#kbSide .s8GroupToggle {
+  flex: 1;
+  min-width: 0;
+  background: none;
+}
+#kbSide .s8GroupToggle span {
+  flex: 1;
+}
+#kbSide .s8GroupBar {
+  display: flex;
+  align-items: center;
+  border-radius: 7px;
+}
+#kbSide .s8GroupBar > button + button {
+  margin-right: 4px;
+  padding: 4px;
+}
+#kbSide .s8GroupToggle svg:last-child,
+#kbSide .s8View svg:last-child {
+  margin-left: auto;
+  width: 13px;
+  height: 13px;
+  color: #6f8375;
+}
+#kbSide .s8Current .s8GroupToggle {
+  font-weight: 670;
+  color: #133b30;
+}
+#kbSide .s8Label {
+  margin: 15px 9px 7px;
+  padding-top: 16px;
+  border-top: 1px solid #dce0d5;
+  color: #708072;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font: 660 10.5px Sans;
+}
+#kbSide .s8Hint {
+  margin: 3px 8px 10px 36px;
+  font: 440 12.5px/1.45 Sans;
+  color: #617368;
+}
+#kbSide .kbLeaf {
+  min-height: 34px;
+  margin: 1px 0;
+  border-radius: 6px;
+  padding: 0 4px 0 calc(7px + var(--depth) * 12px);
+}
+#kbSide .kbLeaf.current,
+#kbSide .kbLeaf.current:hover {
+  background: #dee8dc;
+  color: #113b2e;
+}
+#kbSide .kbLeaf button:hover,
+#kbSide .kbLeaf button:active {
+  background: transparent;
+  color: #a14423;
+}
+#kbSide .kbLeaf .kbGo:hover {
+  color: inherit;
+}
+#kbSide .kbLeaf .kbGo {
+  padding: 7px 1px;
+  gap: 8px;
+  font: 490 13.25px/1.35 Sans;
+}
+#kbSide .kbLeaf.current .kbGo {
+  font-weight: 640;
+}
+#kbSide .kbLeaf .kbGo svg {
+  width: 15px;
+  height: 15px;
+}
+#kbSide .kbLeaf .kbGo small {
+  font-size: 11px;
+}
+#kbSide .kbLeaf .kbFold,
+#kbSide .kbLeaf > i {
+  flex: none;
+  width: 17px;
+}
+#kbSide .kbLeaf .kbLeafMore,
+#kbSide .kbLeaf .s8Star {
+  padding: 4px;
+}
+#kbSide .kbLeaf .s8Star {
+  display: none;
+}
+#kbSide .kbLeaf:is(:hover, :focus-within) .s8Star,
+#kbSide .kbLeaf .s8Star[aria-pressed="true"] {
+  display: inline-flex;
+}
+#kbSide .kbLeaf .s8Star svg {
+  width: 14px;
+  height: 14px;
+}
+#kbSide .s8Star {
+  color: #677e6c;
+}
+#kbSide .s8Star[aria-pressed="true"] svg {
+  color: #b76232;
+  fill: #eac395;
+}
+#kbSide .kbBottom {
+  margin: 16px 9px 0;
+  padding: 9px 0 0;
+}
+#kbSide .kbBottom button {
+  color: #62756b;
+  margin-left: -9px;
+}
+#kbSide .kbLeaf.kbInside {
+  background: #d6e5cf;
+}
+#kbDesk .kbResult,
+#kbDesk .kcItem {
+  transition:
+    background-color 0.14s,
+    border-color 0.14s;
+}
+#kbDesk .kbResult:is(:hover, :focus-within),
+#kbDesk .kcItem:is(:hover, :focus-within) {
+  background-color: #edf1e8;
+  border-color: #c6d4c5;
+}
+#kbDesk .kbResult:active,
+#kbDesk .kcItem:active {
+  background-color: #e1eadf;
+}
+#kbDesk .kbResult > button,
+#kbDesk .kcItem .kcOpen,
+#kbDesk .kbTitle,
+#kbDesk .kbHeroTitle {
+  background: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+#kbDesk .kbResult > button + button:hover {
+  color: #a14423;
+}
+#kbDesk .kcItem {
+  border-radius: 10px;
+}
+#kbDesk .kbResult .row {
+  align-self: stretch;
+}
+@media (max-width: 820px) {
+  #kbDesk.kbShow #kbSide {
+    z-index: 100;
+    padding-bottom: 60px;
+  }
+  #kbSide .kbLeaf {
+    min-height: 39px;
+  }
+  #kbSide .kbLeaf .kbLeafMore {
+    opacity: 0.74;
+  }
+  #kbSide .s8Search kbd {
+    display: none;
+  }
+}
+@media (min-width: 821px) and (max-height: 840px) {
+  #kbSide {
+    padding-top: 17px;
+  }
+  #kbSide .kbSideHead {
+    margin-bottom: 11px;
+  }
+  #kbSide .s8Search {
+    margin-bottom: 8px;
+  }
+  #kbSide .s8GroupToggle,
+  #kbSide .s8View {
+    padding-block: 6px;
+  }
+  #kbSide .s8Label {
+    margin-top: 11px;
+    padding-top: 11px;
+    margin-bottom: 4px;
+  }
+  #kbSide .kbLeaf {
+    min-height: 30px;
+  }
+  #kbSide .kbLeaf .kbGo {
+    padding-block: 6px;
+  }
+  #kbSide .kbBottom {
+    margin-top: 10px;
+    padding-top: 4px;
+  }
+}
+#kbSide .kbLeaf:is(:hover, :focus-within) small {
+  display: none;
+}

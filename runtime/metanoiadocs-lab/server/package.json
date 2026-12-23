@@ -1,0 +1,27 @@
+{
+  "name": "metanoiadocs-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@hocuspocus/extension-database": "^2.15.2",
+    "@hocuspocus/server": "^2.15.2",
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "bcryptjs": "^2.4.3",
+    "cookie": "^1.0.2",
+    "express": "^4.21.2",
+    "lib0": "^0.2.117",
+    "nodemailer": "^6.10.0",
+    "openai": "^7.3.0",
+    "pdfjs-dist": "^6.2.108",
+    "pg": "^8.13.1",
+    "web-push": "^3.6.7",
+    "ws": "^8.18.0",
+    "yjs": "^13.6.21",
+    "zod": "^3.23.0"
+  }
+}

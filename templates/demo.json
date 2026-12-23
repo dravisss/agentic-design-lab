@@ -1,0 +1,34 @@
+{
+  "name": "Forma Aberta",
+  "vision": "Explorar uma coleção de gravuras pelo que chama a atenção e voltar a uma obra sem perder o percurso.",
+  "problem": "Um catálogo cheio de títulos diz pouco sobre a textura, a cor e o gesto de cada obra.",
+  "principles": [
+    "A imagem vem primeiro",
+    "A ficha preserva a posição de leitura",
+    "A navegação funciona pelo teclado"
+  ],
+  "scope": "Estudo com três gravuras digitais fictícias.",
+  "questions": ["É mais fácil reencontrar uma obra pela cor ou pelo título?"],
+  "data": "Obra com número, título, ano, descrição e composição vetorial.",
+  "brand": "Cartazes de oficina. Papel marfim, tinta escura e cor chapada.",
+  "shell": "O cabeçalho alterna entre coleção completa e seleção pessoal.",
+  "tokens": {
+    "paper": "#f6f2e9",
+    "ink": "#1d282b",
+    "accent": "#bc4226",
+    "space": "24px"
+  },
+  "sections": [
+    {
+      "id": "acervo",
+      "title": "Acervo",
+      "task": "Abra uma gravura, salve-a e volte à coleção. Confira se a seleção permanece."
+    }
+  ],
+  "references": [
+    {
+      "path": "src/Works.tsx",
+      "note": "As três composições usam as mesmas formas em ambas as versões."
+    }
+  ]
+}

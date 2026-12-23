@@ -1,0 +1,218 @@
+.hub .portfolio-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.hub .portfolio-tools .tabs {
+  margin: 0;
+  gap: 3px;
+}
+.hub .portfolio-tools select {
+  font-size: 14px;
+  padding: 10px 12px;
+}
+.hub .portfolio-tools .tabs button {
+  padding: 11px;
+}
+.project-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--mute);
+  background: #fff;
+  cursor: text;
+  min-width: 0;
+  flex: 1;
+}
+.project-search input {
+  background: transparent;
+  min-width: 0;
+  width: 100%;
+  font: inherit;
+  color: var(--text, #262b27);
+  outline: none;
+  border: 0;
+  padding: 0;
+}
+.project-search:focus-within {
+  border-color: #347e87;
+  box-shadow: 0 0 0 1px #347e87;
+}
+.project-card {
+  position: relative;
+}
+.hub .favorite {
+  background: #fff;
+  color: var(--mute);
+  padding: 8px;
+  border-radius: 50%;
+  justify-content: center;
+}
+.hub .favorite:hover,
+.hub .favorite[aria-pressed='true'] {
+  color: var(--hot);
+  background: var(--soft);
+}
+.hub .project-card .favorite {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  z-index: 1;
+  box-shadow: 0 1px 7px #25261b20;
+}
+.hub .project-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 150px minmax(235px, 24%);
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+}
+.hub .project-row .project-copy {
+  padding: 0;
+}
+.hub .project-row .project-copy h2 {
+  font:
+    650 17px/1.4 DM,
+    system-ui,
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.hub .project-row .project-copy p {
+  font-size: 14px;
+  margin: 0;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hub .project-row .project-actions {
+  grid-column: 4;
+  grid-row: 1;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.hub .project-row .updated {
+  grid-column: 3;
+  grid-row: 1;
+}
+.hub .project-row .project-top,
+.hub .project-row > .project-copy {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+}
+.hub .project-row .section-hits {
+  grid-column: 2/-1;
+  grid-row: 2;
+}
+.hub .project-card .section-hits {
+  margin: 0 20px 12px;
+}
+.hub .section-hits a,
+.switcher .section-hits a {
+  display: flex;
+  align-items: center;
+  color: var(--hot);
+  font-size: 14px;
+  gap: 6px;
+  padding: 5px 0;
+}
+.hub .section-hits a:hover,
+.switcher .section-hits a:hover {
+  text-decoration: underline;
+}
+.section-hits details {
+  padding: 0 0 6px;
+  border: 0;
+  font-size: 14px;
+}
+.hub .pager {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 18px;
+}
+.switcher .project-menu .project-search {
+  margin: 5px 6px 8px;
+  position: sticky;
+  top: 0;
+}
+.switcher .project-menu .switch-option > a {
+  color: #252923;
+  font-weight: 550;
+}
+.switcher .project-menu .switch-option .section-hits {
+  padding: 0 14px 5px 23px;
+}
+.switcher .project-menu .switch-option .section-hits a {
+  color: var(--hot);
+}
+.switcher .project-menu .switch-option {
+  border-top: 1px solid var(--line);
+}
+.switcher .project-menu {
+  width: min(360px, 78vw);
+}
+@media (max-width: 850px) {
+  .hub .project-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 7px 10px;
+  }
+  .hub .project-row .project-actions {
+    grid-row: 2;
+    grid-column: 2/-1;
+  }
+  .hub .project-row .section-hits {
+    grid-row: 3;
+  }
+  .hub .portfolio-tools {
+    gap: 8px;
+  }
+  .hub .portfolio-tools .project-search {
+    flex-basis: 100%;
+  }
+  .hub .portfolio-tools select {
+    flex: 1;
+    min-width: 0;
+  }
+}
+@media (max-width: 720px) {
+  .hub .hub-intro .tabs {
+    gap: 2px;
+  }
+  .hub .hub-intro .tabs button {
+    gap: 4px;
+    padding: 7px 5px;
+    font-size: 12px;
+  }
+  .hub .hub-intro .tabs svg {
+    display: none;
+  }
+  .switcher .project-menu {
+    position: fixed;
+    top: 62px;
+    left: 4vw;
+    right: 4vw;
+    width: 92vw;
+  }
+}
+@media (max-width: 480px) {
+  .hub .project-row .updated {
+    display: none;
+  }
+  .hub .project-row {
+    grid-template-columns: 32px minmax(0, 1fr);
+  }
+  .hub .project-row .project-actions a {
+    font-size: 13px;
+  }
+  .hub .pager {
+    justify-content: center;
+  }
+}

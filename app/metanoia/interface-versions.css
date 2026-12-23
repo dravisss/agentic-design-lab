@@ -1,0 +1,56 @@
+.ivObserved {
+  align-self: center; display: inline-flex; gap: 6px; align-items: center;
+  font-size: 13px; color: #3f5c4f; white-space: nowrap;
+}
+.ivObserved input { accent-color: #245246; }
+.ivCardActions {
+  display: flex; flex-wrap: wrap; gap: 4px 8px; padding: 0 8px 8px;
+}
+.ivAction { display: inline-flex; align-items: center; gap: 6px; color: #2f5949; }
+.ivAction:hover { background: #e9efe3; }
+.ivCardActions .ivAction { padding: 5px 7px; font-size: 12px; border-radius: 6px; }
+.ivCardActions .ivAction svg { width: 14px; height: 14px; }
+.rProperties { padding: 10px 0; border-block: 1px solid #d9e0d4; margin: 12px 0; }
+.rProperties > summary {
+  padding: 7px 0; color: #355447; cursor: pointer; font-weight: 650;
+}
+.rProperties .o9cover { margin-top: 8px; }
+#rDrawer .ivDrawerPreview { margin: 12px 0 16px; padding: 0 0 5px; border: 0; }
+.ivDrawerPreview > a { display: block; margin: 7px 0; outline-offset: 2px; }
+.ivDrawerPreview img {
+  display: block; width: 100%; max-height: 390px; object-fit: contain;
+  background: #ecefe6; border-radius: 8px; border: 1px solid #cdd8c8;
+}
+.ivDrawerBar {
+  display: flex; gap: 5px 10px; flex-wrap: wrap; align-items: center;
+}
+.ivDrawerBar strong { font-size: 13px; color: #3f5c4f; }
+.ivDrawerBar button { font-size: 13px; min-height: 32px; }
+.ivLegend { display: flex; flex-wrap: wrap; gap: 7px 12px; font-size: 12px; color: #456252; margin: 8px 0 11px; }
+.ivLegend span { display: inline-flex; gap: 6px; align-items: center; }
+.ivLegend span::before { content: ""; width: 18px; border-top: 2px solid #698775; }
+.ivLegend span:nth-child(2)::before { border-top-style: dashed; }
+.ivTree { height: clamp(350px, calc(100dvh - 260px), 760px); }
+.ivTree .exZoom { top: auto; bottom: 12px; }
+.ivGraph { position: relative; }
+.ivGraph > svg { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.ivGraph > svg > path { stroke: #698775; stroke-width: 1.5; fill: none; marker-end: url(#ivArrow); }
+.ivGraph > svg > path.ivScreenEdge { stroke-dasharray: 4 4; opacity: .8; }
+.ivNode {
+  position: absolute; width: 248px; background: #fdfcf7; border: 1px solid #cdd8c8;
+  border-radius: 9px; overflow: hidden; box-shadow: 0 2px 8px #193c3213;
+}
+.ivNodeActive { border-color: #3d7260; box-shadow: 0 0 0 2px #a9c4ae; }
+.ivNode a { display: block; text-decoration: none; color: #193c32; }
+.ivNode a:hover strong { text-decoration: underline; }
+.ivNode a:focus-visible { outline-offset: -3px; }
+.ivNodeArt { height: 108px; display: grid; place-items: center; overflow: hidden; background: #e7eee3; }
+.ivNodeArt img { width: 100%; height: 108px; object-fit: contain; }
+.ivNodeArt svg { width: 28px; height: 28px; color: #4a7460; }
+.ivNodeTitle { display: grid; gap: 3px; padding: 8px 9px 5px; }
+.ivNodeTitle small, .ivNodeParents { font-size: 11px; color: #4b6857; }
+.ivNodeTitle strong { line-height: 1.2; font-size: 14px; }
+.ivNodeParents { padding: 0 9px 6px; }
+.kc .kcBar .ivObserved { flex: none; }
+.kc .ivCardActions { padding: 3px 7px 7px; }
+.kc .ivCardActions .ivAction { padding: 5px 7px; }

@@ -1,0 +1,414 @@
+.rlButton,
+.rlScope,
+.rlSegment,
+.rlStage,
+.rlActions,
+.rlMenu > div,
+.rlFoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.rlButton {
+  font-size: 13px;
+  background: #e6ecdf;
+  color: #214e3e;
+}
+.rlScope {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.rlScope small {
+  font-size: 12px;
+  margin-left: 6px;
+}
+.rlSegment,
+.rlStage {
+  background: #e9ece2;
+  border-radius: 9px;
+  padding: 3px;
+}
+.rlSegment .current,
+.rlStage .current {
+  background: white;
+  box-shadow: 0 1px 3px #203e251a;
+}
+.rlScope button,
+.rlStage button {
+  font-size: 12px;
+  padding: 7px 10px;
+}
+.rlDot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.rlContext {
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.rlContext .rlScope {
+  margin: 0;
+}
+.rlContext > p {
+  font-size: 14px;
+}
+.rlContext details {
+  margin: 0 0 0 auto;
+  max-width: 100%;
+}
+.rlContext details[open] {
+  flex-basis: 100%;
+  max-height: 300px;
+  overflow: auto;
+}
+.rlContext details summary {
+  padding: 5px 8px;
+  font: 550 13px Sans;
+  cursor: pointer;
+}
+.rlMenu p {
+  font-size: 14px;
+  margin: 8px 0 15px;
+}
+.rlMenu > div:not(.rlStage) > button:first-child,
+.rlMenu > button {
+  flex: 1;
+  justify-content: flex-start;
+  font-size: 14px;
+  padding: 11px;
+  width: 100%;
+}
+.rlMenu > button.current,
+.rlMenu > div:not(.rlStage) > button.current {
+  background: #e4ecdf;
+}
+.rlMenu button small {
+  margin-left: auto;
+}
+.rlMenu .eyebrow {
+  margin: 24px 0 10px;
+}
+.rlMenu .rlStage button {
+  flex: 1;
+}
+.rlMenu > div:last-child {
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.rlMenu > div:last-child > button:first-child {
+  flex: none;
+  width: auto;
+}
+.rlActions {
+  margin: 20px 0;
+}
+#rlForm label {
+  font-size: 14px;
+  font-weight: 600;
+}
+#rlForm input,
+#rlForm textarea,
+#rlForm select,
+.rlCompare select {
+  font: 400 14px Sans;
+  padding: 10px 12px;
+  color: inherit;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  width: 100%;
+  min-height: 42px;
+  margin: 6px 0 16px;
+}
+#rlForm textarea {
+  height: 66px;
+}
+dialog:has(.rlCompare) {
+  width: min(94vw, 1020px);
+  padding: 32px;
+}
+.rlCompare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+}
+.rlCompare button {
+  width: 100%;
+  font-size: 14px;
+  justify-content: flex-start;
+}
+.rlCompare h3 {
+  margin: 20px 0 8px;
+}
+.rlCompare .eyebrow {
+  margin: 8px 0;
+}
+.smRows {
+  row-gap: 12px;
+}
+.rlBand {
+  display: grid;
+  grid-column: 1/-1;
+  grid-template-columns: subgrid;
+  border-top: 1px solid color-mix(in srgb, var(--hue) 38%, transparent);
+  padding-top: 12px;
+}
+.rlLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  justify-content: flex-start;
+  font-size: 16px;
+  color: var(--hue);
+}
+.rlLabel button {
+  font-weight: 650;
+  padding: 4px 0;
+  white-space: nowrap;
+}
+.rlLabel button:last-child {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--mut);
+  gap: 3px;
+}
+.rlLabel strong {
+  font-weight: 550;
+  line-height: 1.2;
+}
+.rlDrop {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 35px;
+  border-radius: 10px;
+}
+.rlVoid {
+  display: grid;
+  place-items: center;
+  color: #afb9ad;
+  font-size: 24px;
+  height: 100%;
+  min-height: 30px;
+}
+.rlTicket {
+  display: flex;
+  align-items: flex-start;
+  border-radius: 10px;
+  border: 1px solid color-mix(in srgb, var(--hue) 24%, #fff);
+  border-left: 4px solid var(--hue);
+  background: color-mix(in srgb, var(--hue) 5%, white);
+  box-shadow: 0 2px 5px #163a2a05;
+}
+.rlTicket:hover,
+.rlTicket.rlChosen {
+  box-shadow: 0 0 0 1.5px var(--hue);
+}
+.rlRead {
+  display: block;
+  flex: 1;
+  padding: 15px 0 15px 16px;
+  cursor: grab;
+}
+.rlRead:hover {
+  background: none;
+}
+.rlRead strong {
+  font: 570 23px/1.05 Serif;
+  letter-spacing: -0.025em;
+  color: color-mix(in srgb, var(--hue) 75%, #17251d);
+}
+.rlRead p {
+  font-size: 15px;
+  line-height: 1.4;
+  margin: 8px 0 0;
+}
+.rlRead h3 {
+  font: 600 14px Sans;
+  margin-top: 12px;
+  letter-spacing: 0;
+}
+.rlRead small {
+  display: block;
+  margin-top: 7px;
+  font-size: 13px;
+}
+.rlMove {
+  padding: 13px 10px;
+  color: var(--hue);
+}
+.rlOld .rlTicket {
+  background: #f7f8f4;
+}
+.rlRead p,
+.rlRead h3 {
+  display: none;
+}
+.rlOpen .rlRead p,
+.rlOpen .rlRead h3,
+.smNear .rlRead p,
+.smList .rlRead p {
+  display: block;
+}
+.rlOver {
+  background: #dbe9d8;
+  outline: 2px dashed #4b8765;
+}
+.rlDragging .rlDrop {
+  outline: 1px dashed #8aa391;
+}
+.rlEvo {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+  color: #738479;
+}
+.rlEvo td,
+.rlEvo th {
+  min-width: 115px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 4px;
+}
+.rlEvo th:first-child {
+  width: 23%;
+  min-width: 225px;
+  text-align: left;
+}
+.rlEvo button {
+  font-size: 14px;
+  color: var(--ink);
+}
+.rlEvo td button {
+  padding: 5px;
+}
+.rlEvo td .rlDot {
+  width: 17px;
+  height: 17px;
+}
+.rlEvo td button:hover .rlDot {
+  transform: scale(1.25);
+}
+.rlEvo tfoot {
+  color: var(--ink);
+}
+.smList .rlLabel {
+  position: sticky;
+  left: 0;
+  background: #f6f6ef;
+  z-index: 1;
+}
+@media (max-width: 1230px) {
+  header {
+    padding: 0 1%;
+  }
+  header nav button {
+    padding: 8px 10px;
+  }
+  header nav span,
+  header kbd {
+    display: none;
+  }
+  .rlButton {
+    max-width: 165px;
+    font-size: 12px;
+  }
+}
+@media (max-width: 970px) {
+  header nav button {
+    padding: 8px 6px;
+    font-size: 12px;
+  }
+  .headleft .project,
+  .headleft i {
+    display: none;
+  }
+}
+@media (max-width: 820px) {
+  header nav {
+    max-width: 99%;
+    overflow: auto;
+  }
+  header nav button {
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+  .rlStage {
+    flex-wrap: wrap;
+  }
+  .rlCompare {
+    gap: 10px;
+  }
+  .rlCompare button {
+    padding: 5px;
+    font-size: 12px;
+  }
+  .rlContext .rlScope {
+    overflow: auto;
+  }
+  .smList .rlLabel {
+    position: static;
+  }
+  .rlButton {
+    max-width: 145px;
+  }
+  .rlLabel {
+    font-size: 14px;
+  }
+}
+.rlActions {
+  flex-wrap: wrap;
+}
+#rlForm textarea {
+  min-height: 64px;
+}
+#inspect .stCommands {
+  flex-wrap: wrap;
+}
+.rlScope .rlDot {
+  margin-right: 3px;
+}
+.rlDrop:has(.rlVoid) {
+  background: linear-gradient(120deg, #ffffff18, #fafafa12);
+}
+.smList .smStep {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+.smRoot:has(.smOverview) .rlBand {
+  display: none;
+}
+@media (max-width: 800px) {
+  .rlLabel strong {
+    font-size: 13px;
+  }
+  .rlButton {
+    padding: 7px;
+  }
+  .rlMenu .rlStage button {
+    font-size: 11px;
+    padding: 6px;
+  }
+  .rlMenu > div:last-child {
+    flex-wrap: wrap;
+  }
+  .rlActions button {
+    font-size: 13px;
+  }
+  .rlEvo th:first-child {
+    min-width: 145px;
+  }
+  .rlScope button {
+    padding: 7px 5px;
+  }
+}

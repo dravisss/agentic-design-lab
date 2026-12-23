@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Design Lab · v0.1 para macOS</title>
+  <meta name="description" content="Planeje produtos com agentes de IA. Explore um exemplo interativo de jornada, Stories e decisões no Agentic Design Lab para macOS.">
+  <link rel="stylesheet" href="estilo.css">
+  <script src="exemplo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 32 32"><path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2m0-21.2L5.4 26.6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2Zm6-2v16m6-14v16"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></symbol>
+</svg>
+<header id="inicio">
+  <div class="wrap bar">
+    <a href="#inicio" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>Agentic Design Lab</a>
+    <nav aria-label="Nesta página">
+      <a href="#exemplo">Exemplo</a>
+      <a href="#metodo">Método</a>
+      <a href="#instalar">Instalação <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
+</header>
+<main id="conteudo">
+  <div class="wrap intro">
+    <section class="lead">
+      <p class="kicker"><span class="dot"></span> v0.1 beta · macOS</p>
+      <h1>Desenhe o produto.<br>Guarde <em>o porquê.</em></h1>
+      <p>Planeje produtos digitais com agentes de IA. No Design Lab, cada tarefa fica ligada à necessidade que a motivou e às decisões que você tomou pelo caminho.</p>
+      <a class="action" href="#instalar">Começar no Mac <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </section>
+    <figure id="exemplo">
+      <div class="preview">
+        <div class="toolbar">
+          <span class="project"><svg aria-hidden="true"><use href="#map"/></svg>Biblioteca de ferramentas</span>
+          <span>Story Map</span>
+        </div>
+        <div class="canvas">
+          <p class="smallcaps">Jornada do morador</p>
+          <h2>Da busca à retirada</h2>
+          <div class="route" role="group" aria-label="Escolha um passo da jornada">
+            <button aria-pressed="false" aria-controls="ficha"><span>1</span>Encontrar</button>
+            <button aria-pressed="true" aria-controls="ficha"><span>2</span>Reservar</button>
+            <button aria-pressed="false" aria-controls="ficha"><span>3</span>Retirar</button>
+          </div>
+          <article id="ficha" aria-live="polite" aria-atomic="true">
+            <div class="summary">
+              <div>
+                <p class="smallcaps" id="number">Story 02</p>
+                <h3 id="title">Ver o prazo da reserva</h3>
+              </div>
+              <svg class="drill" aria-hidden="true" viewBox="0 0 164 110" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                <ellipse cx="97" cy="99" rx="52" ry="4" fill="#dce8d9" stroke="none"/>
+                <g transform="rotate(-8 78 55)">
+                  <path d="M9 36h25v4H9l-6-2z" fill="#a7b8aa"/>
+                  <path d="M32 31h9v14h-9l-3-3v-8zM39 27h20v22H39z" fill="#6a8c78"/>
+                  <path d="M44 29v18m5-18v18M95 49l-3 14-10-2 3-14" />
+                  <path d="M64 21h57q15 0 15 15v6q0 10-11 12l-17 1 2 22H88l8-23H64z" fill="#ecab78"/>
+                  <path d="M109 51l4 31H91l6-30z" fill="#2c564b"/>
+                  <path d="M79 82l9-6h27l8 7v10H79z" fill="#e57b45"/>
+                  <path d="M79 87h44v7H79zM82 28h19v16H82zM56 23h12v29H56z" fill="#f6f4e7"/>
+                  <path d="M114 29h13m-13 5h13m-13 5h13M62 25v25m25-15h9m-4.5-4.5v9" />
+                </g>
+              </svg>
+            </div>
+            <p id="example">Se reservo a furadeira às 14h, vejo que posso buscá-la no balcão até as 16h.</p>
+            <div class="why"><strong id="label">Por que duas horas?</strong><p id="reason">Uma reserva pelo dia inteiro impediria outros moradores de usar a ferramenta se ninguém viesse buscá-la.</p></div>
+          </article>
+        </div>
+      </div>
+      <figcaption>Exemplo fictício e interativo. Escolha um passo para ler a Story.</figcaption>
+    </figure>
+  </div>
+
+  <section class="method" id="metodo">
+    <div class="wrap split">
+      <div>
+        <p class="kicker">O método</p>
+        <h2>Por onde começar?</h2>
+        <p>Entre pela pergunta que você tem hoje. Quando uma descoberta mudar o plano, volte ao ponto que precisa rever.</p>
+        <a class="textlink" href="../docs/workflow.md">Explorar os métodos do kit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="questions">
+        <details open>
+          <summary>Quem precisa disso?</summary>
+          <p>Peça ao agente para registrar a visão do produto e mapear quem o usa. Na biblioteca do bairro, um morador precisa conseguir uma ferramenta a tempo de terminar um reparo. É esse o objetivo, ou <i>Job</i>, que orienta a jornada.</p>
+        </details>
+        <details>
+          <summary>O que entregar primeiro?</summary>
+          <p>No Story Map, acompanhe os passos da jornada. Em cada passo, uma Story descreve algo que a pessoa precisa conseguir fazer. Selecione o conjunto mínimo para testar o percurso e confira as conexões em Camadas.</p>
+        </details>
+        <details>
+          <summary>Como testar uma solução?</summary>
+          <p>Compare referências, experimente protótipos e registre a decisão junto das evidências. Na biblioteca, ainda falta testar se a furadeira volta a ficar disponível às 16h quando ninguém aparece.</p>
+        </details>
+        <details>
+          <summary>Como outro agente continua?</summary>
+          <p>Registre o resultado, os limites e o próximo teste na memória da Story. Em outro cliente conectado ao Lab, o agente usa o link para recuperar esse contexto. No modo delegado, você escolhe o que ele pode ler e autoriza a escrita por tempo limitado.</p>
+          <a class="textlink" href="../docs/delegacao.md">Configurar o acesso do agente <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap split install" id="instalar">
+    <div>
+      <p class="kicker">Instalação local · macOS</p>
+      <h2>Seu primeiro projeto</h2>
+      <p>Confira o <a href="../docs/instalar-mac.md">guia de instalação</a> para preparar Node.js, Python e PostgreSQL. Descompacte o ZIP e abra Instalar.command. Cada projeto tem uma base própria no Mac.</p>
+      <a class="action" href="https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.1/agentic-design-lab-0.1.0-beta.1.zip">Baixar para Mac · ZIP <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="prompt">
+      <h3>Depois de instalar</h3>
+      <p>Abra a pasta do kit no seu agente de código, com acesso ao terminal. Experimente este pedido.</p>
+      <blockquote id="pedido">Crie um projeto novo no ADL para uma biblioteca de ferramentas do bairro. Quero que um morador encontre uma furadeira disponível, reserve por duas horas e saiba onde buscar. Mostre o primeiro recorte no Story Map e destaque o que ainda precisamos testar.</blockquote>
+      <button id="copiar" hidden><svg aria-hidden="true"><use href="#copy"/></svg>Copiar pedido</button>
+      <span id="resposta" role="status"></span>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap bar"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>Agentic Design Lab</a><a href="../docs/recuperacao.md">Backup e recuperação</a></div></footer>
+</body>
+</html>

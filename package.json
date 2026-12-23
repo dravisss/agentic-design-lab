@@ -1,0 +1,66 @@
+{
+  "name": "agentic-design-lab",
+  "version": "0.1.0-beta.1",
+  "license": "MIT",
+  "type": "module",
+  "description": "Laboratório local de design e prototipagem para agentes e pessoas",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "bin": {
+    "adl": "bin/adl.mjs"
+  },
+  "files": [
+    "agentes",
+    "app/metanoia",
+    "bin",
+    "lib",
+    "dist",
+    "templates",
+    "skills",
+    "AGENTS.md",
+    "DESIGN.md",
+    "docs",
+    "NOTICE.md",
+    "LICENSE",
+    "README.md",
+    "adl.mjs",
+    "CLAUDE.md",
+    "GEMINI.md",
+    "scripts/metanoia.py",
+    "scripts/metanoia-seed.mjs",
+    "Instalar.command",
+    "Desinstalar.command",
+    "site"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "start": "node bin/adl.mjs serve",
+    "demo": "node scripts/demo.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs && node tests/scale-browser.mjs",
+    "check": "tsc --noEmit",
+    "release": "node scripts/release.mjs",
+    "install:mac": "bash ./Instalar.command",
+    "test:delegation": "node scripts/delegation-check.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
+    "esbuild-wasm": "0.28.2",
+    "jszip": "3.10.2",
+    "playwright-core": "1.66.0",
+    "prettier": "3.10.3",
+    "typescript": "7.0.2"
+  },
+  "private": true
+}
