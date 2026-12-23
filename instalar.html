@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia de instalação · Agentic Design Lab</title>
+<meta name="description" content="Prepare o ambiente, inicie o Agentic Design Lab e conecte seu agente ao primeiro projeto.">
+<link rel="canonical" href="https://dravisss.github.io/agentic-design-lab/instalar.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="estilo.css?v=produto5"></head>
+<body><main class="wrap setup">
+<a href="./#instalar">← Agentic Design Lab</a>
+<h1>Instalação do ADL</h1>
+<p>O Lab abre no navegador. Instale o kit no ambiente em que o seu agente tem acesso ao terminal e aos arquivos do projeto.</p>
+<h2>1. Confira o ambiente</h2>
+<p>Use Bash, Node.js 22.13 ou posterior, npm, Python 3, PostgreSQL e lsof. O instalador precisa de internet para baixar as dependências. Use uma conta comum, sem sudo.</p>
+<ul>
+<li><strong>Linux</strong> · No Debian, instale o servidor e o cliente PostgreSQL. O kit precisa das ferramentas initdb, pg_ctl, psql, createdb, pg_dump e pg_restore.</li>
+<li><strong>macOS</strong> · Você também pode usar o atalho Instalar.command. Os scripts da beta não são notarizados. Veja o <a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/instalar-mac.md">guia de dependências</a>.</li>
+<li><strong>Windows</strong> · A opção experimental é usar uma distribuição Linux no WSL 2, com kit, projeto e agente no ambiente Linux. Ainda não testamos essa configuração. Não há instalador nativo para Windows.</li>
+</ul>
+<h2>2. Inicie o Lab</h2>
+<p>Descompacte o <a href="./#instalar">kit do ADL</a> numa pasta permanente. Abra o terminal nessa pasta e execute</p>
+<pre><code>bash instalar.sh</code></pre>
+<p>Abra o endereço indicado no terminal. Para voltar, use <code>bash instalar.sh --abrir</code>. Se já usa o ADL, consulte o <a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/recuperacao.md">guia de atualização e backup</a> antes de trocar de versão.</p>
+<h2>3. Conecte o agente</h2>
+<p>Abra sua pasta de trabalho no agente e indique o caminho da pasta <code>agentes</code> mostrado pelo instalador. Você pode criar um projeto ou importar o <a href="studio-flora.zip" download>exemplo Studio Flora</a> seguindo o README do exemplo.</p>
+<p>Os dados ficam no ambiente de instalação. O agente pode enviar o que consultar ao provedor de IA que você escolheu. Confira <a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/delegacao.md">como definir o acesso por tarefa</a>.</p>
+<a class="action" href="./#instalar">Voltar aos downloads</a>
+</main></body></html>
