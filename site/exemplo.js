@@ -29,7 +29,7 @@ const resources = [
 const q=s=>document.querySelector(s)
 const extras={confirmado:'Versão revisada do protótipo.',inicial:'Recorte inicial do Story Map.'}
 function picture(el,key){
- el.src='flora/'+key+'.jpg?v=produto5'
+ el.src='flora/'+key+'.jpg?v=canvas5b'
  el.alt=extras[key]||resources.find(a=>a[0]===key)[5]
 }
 document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
@@ -68,6 +68,7 @@ document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
  dialog.showModal()
  dialog.querySelector('div').scrollTo(0,0)
 })
+q('.expand-view').onclick=()=>q('.showcase .shot').click()
 function zoomImage(){
  const large=dialog.querySelector('img').classList.toggle('native')
  q('#zoom').setAttribute('aria-pressed',String(large))

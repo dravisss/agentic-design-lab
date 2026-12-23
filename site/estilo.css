@@ -56,7 +56,10 @@ button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);
 
 .shot span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:white;width:35px;height:35px;line-height:35px;font-size:24px;border-radius:50%}
 figcaption{font-size:14px;color:var(--muted);margin-top:18px;text-align:center}
-#hint{min-height:3em;max-width:58ch;margin-inline:auto}
+.showcase figcaption{display:flex;align-items:baseline;gap:12px;text-align:left;margin-top:10px}
+#hint{flex:1;min-height:3em}
+.expand-view{flex:none;font-size:14px;font-weight:650;padding:10px 0;color:var(--ink)}
+.expand-view:hover{text-decoration:underline}
 .case,#equipe,.install{padding-block:clamp(60px,7vw,105px)}
 .case{background:var(--light);border-block:1px solid var(--rule)}
 .casehead,.split{grid-template-columns:41% 54%}
@@ -133,11 +136,7 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:900px){footer .bar{flex-direction:column;align-items:flex-start;gap:0}.switch button,.trail button{min-height:44px}}
 @media(max-width:400px){.switch{gap:1px}.switch button{padding-inline:6px}.hero{padding-top:30px}.lead p:not(.kicker){font-size:16px}.thread{margin-block:4px}.lead .action{margin-top:16px}}
 @media(max-width:360px){.hero{padding-top:20px}.lead .thread{width:45%}.lead p:not(.kicker){margin-top:10px}.lead .kicker{margin-bottom:13px}.bar .logo{font-size:15px}}
-.showcase .shot span{right:48%;bottom:6%}
-.showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{right:12px;bottom:12px}
 .shot:focus-visible span,.shot:hover span{background:#ae441d}
-.showcase .shot span{left:10px;bottom:10px;right:auto}
-.showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{left:10px;right:auto}
 #screen{background:var(--paper)}
 @media(min-width:901px){.scene .story{padding-bottom:16px}}
 .actions,.casefoot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:26px}
