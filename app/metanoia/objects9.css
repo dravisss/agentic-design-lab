@@ -3,7 +3,7 @@
   min-height: 84px;
   gap: 16px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto auto;
   padding-block: 10px;
 }
 #vLab #vHead .vPath {
@@ -22,7 +22,25 @@
 }
 #vLab #vHead .vOptions {
   justify-self: end;
+  min-width: 0;
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
 }
+#vHead .vOptions button { flex: none; }
+#vHead .vOptions button span {
+  max-width: clamp(110px, 13vw, 190px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#vHead .vOptions svg { flex-shrink: 0; }
+#vLab { container: map-space / inline-size; }
+@container map-space (max-width: 1150px) {
+  #vLab #vHead { grid-template-columns: auto minmax(0, 1fr); gap: 8px; }
+  #vLab #vHead .vPath { grid-column: 1 / -1; }
+  #vLab #vHead .vViews { justify-self: start; }
+}
+
 #vLab #vHead .vBrief {
   width: 100%;
   color: #566e63;
@@ -84,6 +102,16 @@
   #vLab .vBrief {
     font-size: 12px;
   }
+}
+@container map-space (max-width: 810px) {
+  #vLab #vHead, body:has(#rDrawer) #vLab #vHead {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 8px;
+  }
+  #vLab #vHead .vPath { flex-basis: 100%; }
+  #vLab #vHead .vOptions { display: contents; }
+  #vLab #vHead .vOptions button span { max-width: min(32vw, 155px); }
 }
 #vLab.vQuiet #vHead {
   display: none;
@@ -465,4 +493,13 @@ body:has(#rDrawer) #invoke9 {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+@container map-space (max-width: 660px) {
+  #vLab #vHead { column-gap: 2px; }
+  #vLab #vHead [data-a="v:minimum"] svg { display: none; }
+}
+@container map-space (max-width: 360px) {
+  #vLab #vHead .vOptions button { padding-inline: 4px; }
+  #vLab #vHead [data-a="v:status"] svg { display: none; }
+  #vLab #vHead [data-a="v:release"] span { max-width: 88px; }
 }

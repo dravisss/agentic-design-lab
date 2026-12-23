@@ -98,6 +98,39 @@ async function checkStoryDrawer(page, base, pages) {
   console.log('Ficha da Story · Story Map e Camadas em 1280 e 390 px');
 }
 
+async function checkReleaseFilter(page, base, pages) {
+  const releases = pages.filter(p => p.source === 'releases' && !p.archived && p.sourceKey !== 'none').slice(-2)
+  if (!releases.length) return
+  const original = page.viewportSize()
+  const journey = pages.find(p => p.source === 'journeys' && !p.archived).id
+  const trigger = page.locator('#vHead [data-a="v:release"]')
+  for (const layers of [true, false]) {
+    for (let count = 1; count <= releases.length; count++) {
+      const selected = releases.slice(0, count)
+      const recorte = {journey, layers, level: 2, group: 'release', releases: selected.map(p => p.sourceKey || p.id)}
+      await page.goto(base + '/#recorte=' + encodeURIComponent(JSON.stringify(recorte)))
+      const label = count === 1 ? selected[0].title : count + ' releases'
+      await page.waitForFunction(expected => document.querySelector('#vHead [data-a="v:release"]')?.textContent.trim() === expected, label)
+      for (const release of selected) assert.ok((await trigger.getAttribute('title')).includes(release.title))
+      for (const width of [320, 390, 615, 950, 1280]) {
+        await page.setViewportSize({width, height: 768})
+        const controls = await page.locator('#vHead .vViews, #vHead .vOptions button:visible').evaluateAll(items =>
+          items.map(el => el.getBoundingClientRect().toJSON()))
+        for (const [i, rect] of controls.entries()) {
+          assert.ok(rect.x >= 0 && rect.right <= width + 1, 'Controle fora da tela em ' + width)
+          for (const other of controls.slice(0, i))
+            assert.ok(rect.left >= other.right || other.left >= rect.right || rect.top >= other.bottom || other.top >= rect.bottom, 'Controles sobrepostos em ' + width)
+        }
+      }
+      await trigger.click()
+      for (const release of selected)
+        await page.locator('dialog[open] [data-a="v:toggle:' + (release.sourceKey || release.id) + '"]').getByText(release.title, {exact:true}).first().waitFor()
+      await page.keyboard.press('Escape')
+    }
+  }
+  await page.setViewportSize(original)
+}
+
 async function checkStoryStatus(page, base, pages) {
   const journey = pages.find(p => p.source === 'journeys' && !p.archived);
   if (!journey) return;
@@ -216,6 +249,7 @@ try {
     if (state.pages.some(x=>x.source==='journeys' && !x.archived)) {
       const counts = await checkPlan(p, base, state.pages)
       console.log(proj.id, 'Mapa e Camadas', counts)
+      await checkReleaseFilter(p, base, state.pages)
       await checkStoryStatus(p, base, state.pages)
       await checkStoryDrawer(p, base, state.pages)
     }

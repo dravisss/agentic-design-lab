@@ -625,10 +625,7 @@ body.vMode {
   .vMode #vHead .vJump {
     font-size: 23px;
   }
-  .vOptions button:first-child {
-    max-width: 148px;
-    overflow: hidden;
-  }
+
 }
 @media (max-width: 860px) {
   body.vMode {

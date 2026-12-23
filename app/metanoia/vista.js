@@ -56,7 +56,7 @@ const vStatusBand = (id) => "state-" + encodeURIComponent(id);
 function vApply(o) {
   if ($("dialog").open) $("dialog").close();
   vReset();
-  V.rs = Array.isArray(o.releases) ? o.releases.filter((x) => rlBy(x)) : [];
+  V.rs = Array.isArray(o.releases) ? [...new Set(o.releases.filter((x) => rlBy(x)))] : [];
   V.ids = Array.isArray(o.ids) ? o.ids : null;
   V.label = String(o.label || "").slice(0, 100);
   V.layers = !!o.layers;
@@ -173,8 +173,9 @@ function vPage() {
   const j = M.focus,
     p = paths[j],
     rows = ts.filter((t) => t.j === j);
+  const selectedReleases = V.rs.map(rlName);
   const filter = mapUsesSlices() ? (V.label==="Primeiro ensaio" ? "Ver todas" : "Primeiro ensaio") : V.rs.length
-    ? V.rs.map(rlName).join(" + ")
+    ? selectedReleases.join(", ")
     : rlCurrent()
       ? rlName(rlScope.id) + (rlScope.sum ? " · acumulado" : "")
       : nativePlanEnabled() || V.group === "release"
@@ -182,6 +183,9 @@ function vPage() {
         : V.group === "free"
           ? "Sem faixas"
           : "Estado";
+  const filterLabel = !mapUsesSlices() && V.rs.length > 1
+    ? (V.rs.includes("none") ? V.rs.length + " grupos" : V.rs.length + " releases")
+    : filter;
   return (
     '<div id="vLab"><div id="vHead"><div class="vPath">' +
     b(
@@ -210,15 +214,16 @@ function vPage() {
     '</div><div class="vOptions">' +
     b(
       "v:release",
-      mapUsesSlices() ? ic(V.label==="Primeiro ensaio" ? "Check" : "SlidersHorizontal") + esc(filter) : esc(filter) + ic("ChevronDown"),
+      mapUsesSlices() ? ic(V.label==="Primeiro ensaio" ? "Check" : "SlidersHorizontal") + esc(filter) : "<span>" + esc(filterLabel) + "</span>" + ic("ChevronDown"),
       (scopeActive() ? "vActive " : "") + (mapUsesSlices() ? "sliceFilter" : ""),
+      mapUsesSlices() ? "" : V.rs.length || rlCurrent() ? filterLabel + (filterLabel === filter ? "" : " · " + filter) : "Releases",
     ) +
     (mapHasMinimum() && !mapUsesSlices()
       ? b("v:minimum", ic("CircleDot") + (V.label === "Primeiro ensaio" ? "Mostrar todas" : "Só o recorte mínimo"),
         V.label === "Primeiro ensaio" ? "vActive" : "")
       : "") +
     (nativePlanEnabled()
-      ? b("v:status", ic("ListFilter") + esc(rlScope.stage === "all" ? "Status" : storyStatusName(rlScope.stage)) + ic("ChevronDown"),
+      ? b("v:status", ic("ListFilter") + "<span>" + esc(rlScope.stage === "all" ? "Status" : storyStatusName(rlScope.stage)) + "</span>" + ic("ChevronDown"),
         rlScope.stage === "all" ? "" : "vActive", "Filtrar por status" +
           (rlScope.stage === "all" ? "" : " · " + storyStatusName(rlScope.stage)))
       : "") +

@@ -34,7 +34,8 @@ function allStories() {
   }));
 }
 const rlBy = (id) => releases().find((r) => r.id === id),
-  rlName = (id) => (id === "none" ? "Sem release" : id.toUpperCase()),
+  rlName = (id) => id === "none" ? "Sem release"
+    : nativePlanEnabled() ? rlBy(id)?.title || "Sem release" : id.toUpperCase(),
   rlCurrent = () => rlBy(rlScope.id);
 function storyStage(t) {
   return nativePlanEnabled() ? t.stage || "" : rl.proof[t.id]?.stage || "Planejado";
@@ -93,7 +94,7 @@ function rlButton() {
     "rel:menu",
     ic("Layers") +
       (rlCurrent()
-        ? rlName(rlScope.id) + (rlScope.sum ? " · Acumulado" : "")
+        ? esc(rlName(rlScope.id)) + (rlScope.sum ? " · Acumulado" : "")
         : "Releases") +
       (rlScope.stage === "all" ? "" : " · " + esc(storyStatusName(rlScope.stage))) +
       ic("ChevronDown"),
@@ -108,7 +109,7 @@ const rlModeLabel = () =>
   rlScope.id === "all"
     ? "Todas as releases"
     : rlName(rlScope.id) +
-      (rlScope.id === "none" ? "" : " · " + rlCurrent().title);
+      (nativePlanEnabled() || rlScope.id === "none" ? "" : " · " + rlCurrent().title);
 function rlMenu() {
   const stories = allStories();
   show(
@@ -130,7 +131,7 @@ function rlMenu() {
             b(
               "rel:select:" + r.id,
               rlDot(r) +
-                (r.id === "none" ? "" : rlName(r.id) + "　") +
+                (nativePlanEnabled() || r.id === "none" ? "" : esc(rlName(r.id)) + "　") +
                 esc(r.title) +
                 "<small>" +
                 stories.filter((t) => t.release === r.id).length +
@@ -238,7 +239,7 @@ function rlCompare(id, other) {
             '" ' +
             (o.id === r.id ? "selected" : "") +
             ">" +
-            esc(rlName(o.id) + (o.id === "none" ? "" : " · " + o.title)) +
+            esc(rlName(o.id) + (nativePlanEnabled() || o.id === "none" ? "" : " · " + o.title)) +
             "</option>",
         )
         .join("") +
@@ -414,7 +415,7 @@ function releaseAction(str) {
             row(
               "rel:to:" + id + ":" + r.id,
               r.title,
-              rlName(r.id),
+              nativePlanEnabled() ? "" : rlName(r.id),
               r.id === rlStoryBy(id).release ? "Check" : "ArrowRight",
             ),
           )
@@ -485,8 +486,8 @@ function rlCut(j, steps, expanded) {
         (dim ? "#859183" : r.color) +
         '">' +
         '<div class="rlLabel">' +
-        b("rel:detail:" + r.id, rlDot(r) + rlName(r.id), "", r.title) +
-        (r.id === "none" ? "" : "<strong>" + esc(r.title) + "</strong>") +
+        b("rel:detail:" + r.id, rlDot(r) + esc(rlName(r.id)), "", r.title) +
+        (nativePlanEnabled() || r.id === "none" ? "" : "<strong>" + esc(r.title) + "</strong>") +
         b(
           "rel:collapse:" + r.id,
           ic(collapsed ? "Plus" : "Minus") + rlCount(rows.length),
