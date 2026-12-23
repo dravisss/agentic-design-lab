@@ -4,6 +4,11 @@ Confirme a instância e a página em que vai trabalhar com [agentic-design-lab](
 
 Escolha pela pergunta que você tem agora. Comece pela visão se a ideia ainda está aberta, pela adoção se o produto já existe ou pela retomada se há uma versão em andamento. Use as etapas abaixo como caminhos de ida e volta.
 
+Consulte o [protocolo comum](protocolo-agentes.md) antes de escolher o método. Em sala ou cópia offline use apenas o conector recebido. Os comandos da base pessoal abaixo se aplicam a quem tem acesso direto.
+
+- **Colaborar em uma sala de equipe**. [adl-colaborar](../skills/adl-colaborar/SKILL.md). Confira o convite, as permissões e a versão antes de enviar uma análise para revisão.
+- **Trabalhar sem rede e sincronizar a fila**. [adl-offline](../skills/adl-offline/SKILL.md). Prepare a cópia local, retome sugestões e confira o reenvio após reconectar.
+
 ## Como escolher e executar
 
 Com o projeto aberto, use `node adl.mjs wiki skills ORIGEM "o que quero fazer"` ou `adl_skills` com o campo `question`. Leia a skill por `node adl.mjs wiki skill ORIGEM NOME` ou `adl_read_skill`. Se a pergunta couber em dois métodos, escolha pelo que precisa ficar registrado. Por exemplo, uma dúvida sobre quem usa o produto leva a Necessidades. A coleta de indícios para conferir essa hipótese leva a Pesquisa.

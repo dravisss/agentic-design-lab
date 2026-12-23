@@ -3,6 +3,8 @@ name: adl-extrair
 description: Transformar o inventário em uma biblioteca reutilizável de telas, componentes, tokens, direções, auditoria e histórico.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Extrair uma biblioteca reutilizável
 
 Confirme o projeto com [agentic-design-lab](../agentic-design-lab/SKILL.md) e parta de um [inventário](../adl-inventariar/SKILL.md) ou de uma história de uso. Cruze as fichas de **Interfaces**, **Componentes** e **Tokens** com a fonte autorizada. Extraia só o conjunto pertinente. Indique usos, estados, variantes, origem e revisão. Uma importação indireta é um indício até que o uso na tela seja conferido.

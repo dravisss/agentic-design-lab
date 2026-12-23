@@ -3,6 +3,12 @@ name: adl-releases
 description: Planeja ou reconstrói em retrospecto as versões de um produto no Design Lab. Use para escolher um resultado por release, organizar Stories de uma ou mais jornadas, registrar dependências e demonstrar o que já foi materializado e o que ainda precisa de aceite.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
+## Conferência de fechamento
+
+Confira as Stories obrigatórias na origem e as provas da versão entregue. Procure propostas concorrentes, decisões em revisão e alterações ainda locais nos recortes a que tiver acesso. Uma fila vazia em um dispositivo não comprova o estado dos demais. Registre o alcance da verificação. Se o resultado depender de uma mudança pendente, mantenha a release aberta. Separe refinamentos opcionais, releia o estado final e indique o que ficou para a próxima versão.
+
 # Organizar releases no Design Lab
 
 Confirme o projeto. Abra a visão, as jornadas, os recortes de primeiro ensaio, as Stories e as releases existentes. Comece pelo resultado que uma pessoa deve conseguir alcançar usando a versão. Um recorte de ensaio é um candidato de escopo. Uma release pode reunir Stories de várias jornadas quando juntas entregam esse resultado.

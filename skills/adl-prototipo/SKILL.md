@@ -3,6 +3,8 @@ name: adl-prototipo
 description: Construir um frontend navegável em React ou HTML para uma rodada versionada, mantendo o projeto hospedeiro intacto.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Construir uma rodada navegável
 
 Confirme o projeto e a Story ou Interface com [agentic-design-lab](../agentic-design-lab/SKILL.md). Recupere a versão ou o estudo de origem, se houver. Defina o gesto central, o resultado e o estado de retorno. Prepare o menor protótipo que permita julgar o caso, com [dados demonstrativos](../adl-dados/SKILL.md), IDs estáveis e uma fonte de trabalho em pasta própria.

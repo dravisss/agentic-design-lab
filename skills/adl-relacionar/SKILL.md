@@ -3,6 +3,8 @@ name: adl-relacionar
 description: Conectar inventário, biblioteca e direções para revelar dependências e divergências de design.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Ligar interface, biblioteca e produto
 
 Confirme o projeto com [agentic-design-lab](../agentic-design-lab/SKILL.md). Abra os registros já existentes de **Interface**, **Story**, **Componente**, **Token**, **Estudo** e **Rodada** conforme a pergunta. Use relações nativas com nomes que expressem o vínculo, como **Interface atual**, **Componente de referência** e **Origem do estudo**. Vincule a fonte específica de uma relação inferida ou contestada.

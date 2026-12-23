@@ -3,6 +3,10 @@ name: adl-sincronizar
 description: Fechar a rodada reconciliando inventário, catálogo, biblioteca e mudanças em um ciclo reproduzível.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
+Para baixar um recorte de equipe, trabalhar sem rede ou reenviar sugestões, use [adl-offline](../adl-offline/SKILL.md). Este método trata da biblioteca e do inventário.
+
 # Reconciliar inventário, biblioteca e rodadas
 
 Use quando uma alteração na implementação, nas evidências ou numa direção precisar aparecer no projeto do Lab. Confirme a instância, a fonte e a revisão com [agentic-design-lab](../agentic-design-lab/SKILL.md). Refaça a parte pertinente do [inventário](../adl-inventariar/SKILL.md) e compare com as fichas de Interfaces, Componentes, Tokens e Rodadas que dependem dela.

@@ -3,6 +3,8 @@ name: adl-dominio
 description: Modela o domínio de um recorte do Design Lab a partir de uma Story, um episódio de uso ou uma dúvida sobre regra. Use para esclarecer o vocabulário, decidir o que precisa de identidade própria, explicitar regras e investigar fronteiras entre modelos.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Modelar o domínio de um recorte
 
 Confirme o projeto atual com [agentic-design-lab](../agentic-design-lab/SKILL.md). Parta de uma Story, episódio ou artefato existente e da pergunta que pede modelagem. Recupere o Job, a evidência ou a interface pertinente quando existir. Nomeie o que veio da fonte e o que é interpretação.

@@ -1,7 +1,13 @@
 ---
 name: adl-revisao
-description: Retomar comentários ancorados, verificar a qualidade da experiência e produzir uma rodada de resposta no Lab.
+description: Revisar propostas concorrentes da equipe, retomar comentários ancorados, verificar a qualidade da experiência e produzir uma rodada de resposta no Lab.
 ---
+
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
+## Se a revisão veio da equipe
+
+Leia a proposta, sua autoria e a versão de partida. Compare com o registro vigente. Se duas sugestões concorrem, mostre onde diferem e proponha uma resolução mantendo a origem de ambas. A pessoa responsável pode incorporar ou recusar na [sala](../../docs/equipe.md). Reabra o alvo e confira a versão resultante. Aceitar uma análise não modifica o aceite da Story. Uma divergência sobre a decisão segue [adl-memoria](../adl-memoria/SKILL.md).
 
 # Revisar uma rodada a partir das observações
 

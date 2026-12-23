@@ -3,6 +3,8 @@ name: adl-reestilizar
 description: Criar uma nova versão visual de tela ou componente usando a biblioteca, sem tocar no original.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Reestilizar uma interface ou componente
 
 Confirme projeto, Interface, versão de referência e direção visual com [agentic-design-lab](../agentic-design-lab/SKILL.md). Consulte o design system, o brandbook, os tokens ligados e os comentários pertinentes. Descreva a mudança e os estados, interações e conteúdo que servem de referência para comparação.

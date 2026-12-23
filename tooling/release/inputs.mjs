@@ -53,7 +53,7 @@ export function inputs(root, fork, generated, dev) {
   }
 
   // These two directories also contain private project material and maintenance tools.
-  const docs = words('comecar-adl.md comparacao.png delegacao.md equipe.md sync.md harnesses.md instalacao.md instalar-mac.md instalar.md library.md loop.md manager.md mcp-bootstrap.md metanoia-compartilhado.md objetos.md portfolio.png protocol.md recuperacao.md release-adl.md wiki.md workflow.md')
+  const docs = words('comecar-adl.md comparacao.png delegacao.md equipe.md sync.md harnesses.md instalacao.md instalar-mac.md instalar.md library.md loop.md manager.md mcp-bootstrap.md metanoia-compartilhado.md objetos.md portfolio.png protocol.md protocolo-agentes.md recuperacao.md release-adl.md wiki.md workflow.md')
   for (const file of docs) files.add('docs/' + file)
   const scripts = words('build.mjs check-collaboration.mjs check-embedded-map.mjs check-mcp-bootstrap.mjs check-objects.mjs check-port-reuse.mjs check-recovery.mjs check-release.mjs delegation-check.mjs demo.mjs distribution.mjs manager-check.mjs metanoia-check.mjs metanoia-seed.mjs metanoia-wiki-check.mjs metanoia.py rc-portabilidade.mjs release.mjs zip.cjs')
   for (const file of scripts) files.add('scripts/' + file)

@@ -17,6 +17,8 @@ function words(text) {
 
 // Vocabulary of the work, including terms that don't appear in the short menu.
 const hints = {
+  "adl-colaborar": "sala equipe colaborar colaboração convite convidar compartilhar revogar permissão análise remota",
+  "adl-offline": "offline viagem avião rede desconectado conexão sincronização sincronizar fila cópia reconectar reenvio",
   "adl-novo-projeto": "instalar instalação iniciar provisionar zero brief criar projeto novo",
   "adl-adotar": "existente legado adotar reversa migrar reconstruir",
   "adl-retomar": "continue continuar retomada contexto voltar recuperar reabrir pendente aberto prática anterior parou handoff",
@@ -39,7 +41,7 @@ const hints = {
   "adl-catalogar": "catalogar catálogo biblioteca padrão reuso reutilizar",
   "adl-reestilizar": "redesign reestilizar tema estilo visual reformular",
   "adl-auditar": "auditoria auditar inconsistência duplicidade aderência conformidade divergência",
-  "adl-sincronizar": "sincronizar sincronização reconciliar desatualizado divergente",
+  "adl-sincronizar": "catálogo inventário biblioteca reconciliar desatualizado divergente",
   "adl-revisao": "revisar revisão feedback comentário observação rodada avaliar comparar alternativa",
   "adl-memoria": "checkpoint memória wiki justificativa razão documentar guardar registrar decisão retorno próxima",
   "adl-entrega": "entregar transferir exportar pacote artefato zip passagem reproduzir",
@@ -66,6 +68,7 @@ module.exports = function wikiHelp(url, res) {
     }
     res.end(JSON.stringify({
       skill: requested,
+      protocol: readFileSync(join(root, "docs/protocolo-agentes.md"), "utf8"),
       markdown: readFileSync(join(root, "skills", requested, "SKILL.md"), "utf8"),
     }));
     return true;

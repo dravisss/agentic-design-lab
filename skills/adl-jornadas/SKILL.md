@@ -3,6 +3,8 @@ name: adl-jornadas
 description: Cria e revisa jornadas de produto no Design Lab a partir da visão vigente e de Jobs e Papéis já mapeados. Use para descrever um percurso de uso com gatilho, ações, desvios e resultado observável e registrá-lo como objeto ligado ao Job e aos Papéis.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Mapear jornadas no Design Lab
 
 Uma jornada mostra como alguém avança de uma situação inicial até um resultado que importa. Confirme o projeto com [agentic-design-lab](../agentic-design-lab/SKILL.md) e abra a visão vigente e as fichas de Job e Papel. Use a visão para escolher um recorte pertinente, o Job para definir o progresso esperado e a necessidade registrada nele para identificar o que a pessoa precisa ao longo do percurso.

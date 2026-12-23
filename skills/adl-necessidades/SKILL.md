@@ -3,6 +3,8 @@ name: adl-necessidades
 description: Mapeia os Papéis e Jobs to Be Done de um produto a partir da sua visão e registra os objetos ligados no Design Lab. Use para descrever quem busca cada resultado, o que precisa para avançar e quais hipóteses precisam de revisão antes de detalhar jornadas e stories.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Papéis, necessidades e Jobs
 
 Confirme a origem HTTP e a visão vigente com [agentic-design-lab](../agentic-design-lab/SKILL.md). Parta da visão ou do trabalho em uso. Leia o problema, o público, o escopo e as perguntas em aberto. Use também pesquisas e decisões já registradas. Com a visão como única fonte, trate as inferências sobre o uso como hipóteses.

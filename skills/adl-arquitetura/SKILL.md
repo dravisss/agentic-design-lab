@@ -3,6 +3,8 @@ name: adl-arquitetura
 description: Pesquisa alternativas e desenha arquitetura para um recorte do Design Lab. Use o modo Pesquisar para comparar abordagens e testar incertezas. Use o modo Desenhar para explicar responsabilidades, dependências e fluxos e registrar a decisão técnica.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Pesquisar e desenhar arquitetura
 
 Confirme o projeto atual com [agentic-design-lab](../agentic-design-lab/SKILL.md). Entre pela Story, restrição técnica ou arquitetura existente. Recupere a ação que a pessoa precisa conseguir realizar, as regras pertinentes e a evidência do comportamento atual. Use [adl-dominio](../adl-dominio/SKILL.md) quando a dúvida estiver no significado, na identidade ou na regra do produto.

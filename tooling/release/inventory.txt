@@ -170,6 +170,7 @@ docs/metanoia-compartilhado.md
 docs/objetos.md
 docs/portfolio.png
 docs/protocol.md
+docs/protocolo-agentes.md
 docs/recuperacao.md
 docs/release-adl.md
 docs/sync.md
@@ -237,6 +238,7 @@ lib/manager/manager.mjs
 lib/mcp-bootstrap.mjs
 lib/mcp/delegation-client.mjs
 lib/mcp/mcp-bootstrap.mjs
+lib/mcp/methods.mjs
 lib/mcp/wiki-mcp.mjs
 lib/mcp/wiki-memory.mjs
 lib/metanoia-runtime.mjs
@@ -439,6 +441,7 @@ skills/adl-adotar/SKILL.md
 skills/adl-arquitetura/SKILL.md
 skills/adl-auditar/SKILL.md
 skills/adl-catalogar/SKILL.md
+skills/adl-colaborar/SKILL.md
 skills/adl-dados/SKILL.md
 skills/adl-design/SKILL.md
 skills/adl-divergir/SKILL.md
@@ -452,6 +455,7 @@ skills/adl-memoria/SKILL.md
 skills/adl-necessidades/SKILL.md
 skills/adl-novo-projeto/SKILL.md
 skills/adl-novo-projeto/references/provisionamento.md
+skills/adl-offline/SKILL.md
 skills/adl-pesquisa/SKILL.md
 skills/adl-produto/SKILL.md
 skills/adl-prototipo/SKILL.md
@@ -498,6 +502,7 @@ tests/investigations.test.mjs
 tests/library.test.mjs
 tests/manager-cli.test.mjs
 tests/manager-client.test.mjs
+tests/methods.test.mjs
 tests/objects.test.mjs
 tests/registry.test.mjs
 tests/scale-browser.mjs

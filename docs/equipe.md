@@ -1,5 +1,7 @@
 # Trabalhar em uma sala de equipe
 
+No MCP, consulte `adl_skills` sem argumentos e passe o valor de `channelSkill` para `adl_read_skill` no campo `skill`. A resposta inclui o [protocolo comum](protocolo-agentes.md) e a orientação do canal. As duas consultas leem apenas o kit.
+
 Uma pessoa abre uma sala a partir de uma Story. Cada participante recebe um convite individual, acompanha as mudanças no navegador e pode contribuir conforme seu papel. A pessoa responsável compara as propostas e escolhe o que incorporar ao projeto. O registro distingue quem sugeriu de quem aprovou.
 
 ## Escolher o que compartilhar

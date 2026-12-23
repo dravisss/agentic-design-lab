@@ -1,5 +1,7 @@
 # Trabalhar sem rede com uma cópia do projeto
 
+No MCP, consulte `adl_skills` sem argumentos e passe o valor de `channelSkill` para `adl_read_skill` no campo `skill`. A resposta inclui o [protocolo comum](protocolo-agentes.md) e a orientação do canal. As duas consultas leem apenas o kit.
+
 O projeto pessoal fica no seu computador. Para colaborar em uma equipe, peça um [convite para a sala](equipe.md). O convite delimita uma Story, os documentos, as outras Stories, as relações e os anexos que você pode consultar. Quem prepara a sala escolhe também quais fichas aceitam propostas.
 
 ## Antes de sair

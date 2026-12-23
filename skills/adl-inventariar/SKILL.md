@@ -3,6 +3,8 @@ name: adl-inventariar
 description: Levantar o mapa factual do produto a partir do código antes de qualquer alteração de design.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Inventariar o produto observado
 
 Confirme o projeto do Lab e o repositório, a revisão ou a versão autorizada a inspecionar. Comece pelas rotas e entradas do percurso. Use busca e leitura de código para localizar telas, dados, navegação, componentes e tokens. Se o produto estiver acessível, reproduza o gesto pertinente no navegador. Uma declaração no código e um comportamento observado têm alcances diferentes.

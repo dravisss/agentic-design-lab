@@ -3,6 +3,8 @@ name: adl-pesquisa
 description: Buscar referências opcionais para uma questão de design e registrar procedência, observação e limites na documentação do Lab.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Pesquisar para uma decisão de produto ou design
 
 Confirme o projeto com [agentic-design-lab](../agentic-design-lab/SKILL.md). Comece pela decisão que pode mudar e pelo que já se sabe. Consulte as fontes locais pertinentes e use fontes primárias externas quando a pesquisa pedir. Para viabilidade e compensações técnicas entre abordagens, use [adl-arquitetura](../adl-arquitetura/SKILL.md).

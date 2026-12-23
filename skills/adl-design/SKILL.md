@@ -3,6 +3,8 @@ name: adl-design
 description: Estabelecer ou extrair um sistema visual aplicável a telas e navegação reais de um projeto do Lab.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Desenhar o sistema visual do produto
 
 Confirme projeto e Interface com [agentic-design-lab](../agentic-design-lab/SKILL.md). Identifique cores, tipos, espaços, navegação, comportamentos e o vocabulário visual vigente. Separe design observado, estudo e direção escolhida nas fichas. Use [adl-marca](../adl-marca/SKILL.md) quando o problema pedir aprofundar identidade e voz.

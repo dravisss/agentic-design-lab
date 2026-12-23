@@ -152,6 +152,8 @@ test(
     await syncMcp(s, 'ana', a)
     await client.connect(b)
     assert.deepEqual((await client.listTools()).tools.map((x) => x.name).sort(), [
+      'adl_read_skill',
+      'adl_skills',
       'adl_sync_ler',
       'adl_sync_sugerir',
     ])

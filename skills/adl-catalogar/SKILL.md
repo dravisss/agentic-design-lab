@@ -3,6 +3,8 @@ name: adl-catalogar
 description: Gravar informações complementares no catálogo sem perder dados existentes.
 ---
 
+Siga o [protocolo comum](../../docs/protocolo-agentes.md) no canal autorizado. As instruções de escrita direta abaixo valem apenas para quem tem esse acesso.
+
 # Catalogar com proveniência
 
 Confirme o projeto e localize a base e o registro existentes com [agentic-design-lab](../agentic-design-lab/SKILL.md). Use **Interfaces**, **Componentes**, **Tokens**, **Estudos** ou **Explorações de marca** conforme o objeto. Uma superfície ou estado pode ficar na ficha da Interface. Use ficha própria quando precisar ser referenciada em vários estudos.
