@@ -136,3 +136,25 @@ body:has(dialog[open]){overflow:hidden}
 .showcase .shot span{right:48%;bottom:6%}
 .showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{right:12px;bottom:12px}
 .shot:focus-visible span,.shot:hover span{background:#ae441d}
+.experiment{box-sizing:border-box;padding:clamp(18px,3vw,40px);width:100%;background:linear-gradient(145deg,#fffefa,#f1f4e9);border:1px solid #cad5c2;border-radius:16px}
+.clock-title,.times,.example-link{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.clock-title{flex-wrap:wrap}
+.clock-title span,.example-link span{font-size:14px;color:var(--muted)}
+.times{margin:24px 0;gap:6px}
+.times button{flex:1;padding:10px 0;border:1px solid #b5c5b3;border-radius:8px;color:var(--ink);min-height:44px;font-weight:650}
+.times button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.drill{width:100%;display:block}
+#verdict{min-height:5em;text-align:left;font-size:16px;border-top:1px solid var(--rule);padding-top:16px}
+.example-link{margin:20px 0;padding:13px 17px;border:1px solid #73917c;border-radius:9px;text-decoration:none;font-weight:670}
+.example-link:hover,.times button[aria-pressed=false]:hover{background:#e8ede2}
+.scene figcaption{margin-top:10px}
+#screen{aspect-ratio:1.53}
+.trail button{padding-inline:clamp(8px,1vw,15px)}
+@media(max-width:1060px){.trail{display:grid;grid-template-columns:repeat(4,1fr)}}
+@media(max-width:560px){.trail{grid-template-columns:repeat(2,1fr)}.clock-title h3{font-size:27px}.times button{font-size:15px}.drill{width:106%;margin-inline:-3%}.scene figcaption span{display:block}.scene .shot span{bottom:4px}}
+.casefoot{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;padding-top:20px;border-top:1px solid #c6d4c3;margin-top:32px;color:var(--muted);font-size:15px}
+.casefoot a{margin:0;min-height:44px}
+.showcase .shot span{left:10px;bottom:10px;right:auto}
+.showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{left:10px;right:auto}
+#screen{background:var(--paper)}
+@media(min-width:901px){.scene .story{padding-bottom:16px}}

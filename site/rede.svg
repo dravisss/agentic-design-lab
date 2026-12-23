@@ -11,5 +11,5 @@
 <g text-anchor="middle" fill="#fff8e8" stroke="none" font-family="Arial" font-size="19"><text x="303" y="73">Necessidade</text><text x="303" y="255">Jornada</text><text x="737" y="73">Protótipo</text><text x="737" y="255">Teste</text></g>
 <g transform="rotate(-4 520 160)"><rect x="411" y="101" width="218" height="119" rx="10" fill="#83aa87"/></g>
 <rect x="411" y="101" width="218" height="119" rx="10" fill="#fcf6e8"/>
-<g fill="#153e33" stroke="none" text-anchor="middle"><text x="520" y="132" font-family="Arial" font-size="14" letter-spacing="2">STORY</text><text x="520" y="165" font-family="Georgia" font-size="23">Reservar às 18h</text><text x="520" y="196" font-family="Arial" font-size="17">Regra + aceite</text></g>
+<g fill="#153e33" stroke="none" text-anchor="middle"><text x="520" y="132" font-family="Arial" font-size="14" letter-spacing="2">STORY</text><text x="520" y="165" font-family="Georgia" font-size="23">Garantir a vaga</text><text x="520" y="196" font-family="Arial" font-size="17">Regra + aceite</text></g>
 <use href="#node" x="168" y="160"/><use href="#node" x="411" y="160"/><use href="#node" x="630" y="160"/><use href="#node" x="868" y="160"/></svg>
