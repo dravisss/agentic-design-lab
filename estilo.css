@@ -53,7 +53,7 @@ button[hidden]{display:none!important}
 button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);color:white}
 .shot{width:100%;display:block;position:relative;border-radius:12px;overflow:hidden;border:1px solid #c5d1c1;background:#faf9f2;box-shadow:0 18px 44px -25px #163d3359;cursor:zoom-in}
 .shot img{object-fit:contain;object-position:top}
-#heroimg{aspect-ratio:1280/820;object-fit:cover}
+
 .shot span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:white;width:35px;height:35px;line-height:35px;font-size:24px;border-radius:50%}
 figcaption{font-size:14px;color:var(--muted);margin-top:18px;text-align:center}
 #hint{min-height:3em;max-width:58ch;margin-inline:auto}
@@ -121,3 +121,18 @@ footer .bar{flex-direction:column;padding:20px 0;gap:12px}
 .hero h1{text-wrap:initial;font-size:clamp(38px,4.7vw,68px)}
 .logic figure{width:100%}
 @media(max-width:900px){.hero h1{font-size:clamp(35px,10.6vw,70px)}}
+img{height:auto}
+#heroimg{aspect-ratio:1080/610;object-fit:contain}
+#screen{aspect-ratio:1200/820;object-fit:contain;object-position:center}
+#equipe :focus-visible,dialog :focus-visible{outline-color:#ffbe92}
+:focus-visible{outline-offset:2px}
+dialog form button,#copiar,#compare,#next,nav a,footer a{min-height:44px;display:inline-flex;align-items:center}
+footer .bar{gap:16px;flex-wrap:wrap;padding-block:12px}
+dialog div{overscroll-behavior:contain}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:900px){footer .bar{flex-direction:column;align-items:flex-start;gap:0}.switch button,.trail button{min-height:44px}}
+@media(max-width:400px){.switch{gap:1px}.switch button{padding-inline:6px}.hero{padding-top:30px}.lead p:not(.kicker){font-size:16px}.thread{margin-block:4px}.lead .action{margin-top:16px}}
+@media(max-width:360px){.hero{padding-top:20px}.lead .thread{width:45%}.lead p:not(.kicker){margin-top:10px}.lead .kicker{margin-bottom:13px}.bar .logo{font-size:15px}}
+.showcase .shot span{right:48%;bottom:6%}
+.showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{right:12px;bottom:12px}
+.shot:focus-visible span,.shot:hover span{background:#ae441d}
