@@ -3,10 +3,29 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Agentic Design Lab · v0.1 para macOS</title>
+  <title>Agentic Design Lab · Design de produto e software com IA</title>
   <meta name="description" content="Desenhe produtos digitais e desenvolva software com IA. Veja como transformar uma ideia em jornadas, protótipos e tarefas que seu agente de código pode implementar e testar.">
-  <link rel="stylesheet" href="estilo.css">
-  <script src="exemplo.js" defer></script>
+  <link rel="canonical" href="https://dravisss.github.io/agentic-design-lab/">
+  <meta name="theme-color" content="#10392f">
+  <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Agentic Design Lab · Da ideia ao código, com idas e voltas">
+  <meta property="og:description" content="Explore um projeto de exemplo no Lab e veja como usar IA para ligar jornadas, protótipos e decisões aos testes do seu software.">
+  <meta property="og:url" content="https://dravisss.github.io/agentic-design-lab/">
+  <meta property="og:image" content="https://dravisss.github.io/agentic-design-lab/compartilhar.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Agentic Design Lab. Da ideia ao código, com idas e voltas. Design de produto e desenvolvimento de software com IA.">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Agentic Design Lab","applicationCategory":"DeveloperApplication","operatingSystem":"macOS","softwareVersion":"0.1.0-beta.1","url":"https://dravisss.github.io/agentic-design-lab/","license":"https://github.com/dravisss/agentic-design-lab/blob/main/LICENSE"}</script>
+  <link rel="preload" as="font" href="newsreader.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="estilo.css?v=canvas2">
+  <script src="exemplo.js?v=canvas2" defer></script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Ir ao conteúdo</a>
@@ -26,16 +45,16 @@
   <div class="wrap hero">
     <section class="lead">
       <p class="kicker"><span class="dot"></span> Agentic Design Lab · Beta para macOS</p>
-      <h1>Da ideia ao código,<br><em>com idas e voltas.</em></h1><img class="thread" src="fio.svg" alt="">
+      <h1>Da ideia ao código,<br><em>com idas e voltas.</em></h1><img class="thread" width="420" height="72" src="fio.svg" alt="">
       <p>Você já tem uma tela pronta quando descobre que a regra precisa mudar. E agora?</p>
-      <p>O Agentic Design Lab é um espaço para desenvolver software com IA. Você pode começar por um protótipo, voltar ao problema e mudar o plano. As ligações entre telas, regras e testes ajudam sua equipe e seus agentes a acompanhar o que mudou.</p>
+      <p>No Agentic Design Lab, você desenvolve software com IA. Comece pelo protótipo e volte ao problema. Sua equipe e seus agentes acompanham as mudanças pelas ligações entre telas, regras e testes.</p>
       <a class="action" href="#caso">Ver um projeto por dentro ↓</a>
     </section>
     <figure class="showcase">
       <div class="switch" role="group" aria-label="Vistas do Studio Flora">
         <button aria-pressed="true" data-shot="mapa">Story Map</button><button aria-pressed="false" data-shot="camadas">Camadas</button><button aria-pressed="false" data-shot="regra">Story aberta</button>
       </div>
-      <button class="shot" data-zoom aria-label="Ampliar captura do projeto"><img id="heroimg" alt="Story Map com três passos para marcar um corte no Studio Flora" src="flora/mapa.jpg"><span>⤢</span></button>
+      <button class="shot" data-zoom aria-label="Ampliar captura do projeto"><img id="heroimg" width="1620" height="915" fetchpriority="high" alt="Story Map com três passos para marcar um corte no Studio Flora" src="flora/mapa.jpg?v=canvas2"><span>⤢</span></button>
       <figcaption id="hint" aria-live="polite">Leia da esquerda para a direita. A primeira linha mostra o que já dá para testar.</figcaption>
     </figure>
   </div>
@@ -53,7 +72,7 @@
           <div aria-live="polite" id="lesson"></div>
           <button id="next" class="textlink"></button>
         </div>
-        <figure><button class="shot" data-zoom aria-label="Ampliar a captura desta etapa"><img id="screen" src="flora/prototipo.jpg" alt="Protótipo de agendamento dentro da Biblioteca do ADL"><span>⤢</span></button>
+        <figure><button class="shot" data-zoom aria-label="Ampliar a captura desta etapa"><img id="screen" loading="lazy" width="1920" height="1312" src="flora/prototipo.jpg" alt="Protótipo de agendamento dentro da Biblioteca do ADL"><span>⤢</span></button>
         <figcaption>Captura real do ADL · Projeto fictício <button id="compare">Ver confirmação ↗</button></figcaption></figure>
       </div>
     </div>
@@ -63,8 +82,8 @@
     <div><p class="kicker">Da conversa para o código</p><h2>Uma dúvida vira<br>um teste.</h2>
     <p>Parece que basta tirar as 18h da tela. Mas Lia e Ana podem ter aberto a agenda quando o horário ainda estava livre. A decisão precisa acontecer na hora de gravar a reserva.</p>
     <p>Testamos essa regra com duas conexões a um banco SQLite. Em 20 disputas, só uma reserva foi salva por rodada. Ainda falta testar a experiência de quem perde a vaga.</p>
-    <a class="textlink" href="flora/teste.py">Ler o teste em Python ↗</a></div>
-    <figure><img src="disputa.svg" alt="Lia e Ana pedem 18h. A agenda aceita uma reserva por profissional e horário. Neste exemplo, Lia consegue a vaga e Ana recebe a opção das 19h."><figcaption>Um resultado possível. Quem confirmar primeiro fica com a vaga.</figcaption></figure>
+    <a class="textlink" href="https://github.com/dravisss/agentic-design-lab/blob/main/site/flora/teste.py">Ler o teste em Python ↗</a></div>
+    <figure><img loading="lazy" width="560" height="386" src="disputa.svg" alt="Lia e Ana pedem 18h. A agenda aceita uma reserva por profissional e horário. Neste exemplo, Lia consegue a vaga e Ana recebe a opção das 19h."><figcaption>Um resultado possível. Quem confirmar primeiro fica com a vaga.</figcaption></figure>
   </section>
 
   <section id="equipe">
@@ -72,21 +91,21 @@
       <p class="kicker">Pessoas e agentes · Um projeto em comum</p>
       <h2>O projeto cresce. <em>O contexto acompanha.</em></h2>
       <p class="sub">Hoje é uma tela. Amanhã o salão aceita reservas pelo site, pelo app e na recepção. Três pessoas podem trabalhar nessas interfaces com agentes diferentes. Todas precisam respeitar a mesma regra.</p>
-      <figure class="graph"><picture><source media="(max-width:560px)" srcset="rede-mobile.svg"><img src="rede.svg" alt="A Story de reserva liga a necessidade da cliente, a jornada, o protótipo, a regra e o teste. Pessoas usam o navegador e agentes usam a CLI ou o MCP para consultar a mesma base."></picture></figure>
+      <figure class="graph"><picture><source media="(max-width:560px)" srcset="rede-mobile.svg"><img loading="lazy" width="1040" height="318" src="rede.svg" alt="A Story de reserva liga a necessidade da cliente, a jornada, o protótipo, a regra e o teste. Pessoas usam o navegador e agentes usam a CLI ou o MCP para consultar a mesma base."></picture></figure>
       <div class="cols">
         <div><h3>Uma regra, três telas</h3><p>Ligue cada tela à mesma Story de reserva. Quando a regra mudar, você pode seguir os vínculos e ver quais telas e testes precisam de revisão.</p></div>
         <div><h3>Um método para colaborar</h3><p>As skills guiam o agente na pesquisa, no design e na arquitetura. Pelo terminal (CLI) ou pelo conector MCP, ele consulta o Lab e registra o que aprendeu. Com acesso ao código, implementa e testa no seu repositório.</p></div>
         <div><h3>Uma passagem de trabalho</h3><p>Peça ao agente que salve o resultado, as evidências e a próxima pergunta na Story. Outro agente conectado ao mesmo Lab pode retomar pelo link, com as permissões que você definir.</p></div>
       </div>
-      <p class="note">Nesta beta, a base fica no seu Mac. Para colaborar, os agentes precisam de acesso ao mesmo ambiente local. <a href="../docs/delegacao.md">Ver como delegar uma tarefa ↗</a></p>
+      <p class="note">Nesta beta, a base fica no seu Mac. Para colaborar, os agentes precisam de acesso ao mesmo ambiente local. <a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/delegacao.md">Ver como delegar uma tarefa ↗</a></p>
     </div>
   </section>
   <section class="wrap split install" id="instalar">
     <div>
       <p class="kicker">Instalação local · macOS</p>
       <h2>Por onde você quer começar?</h2>
-      <p>Confira o <a href="../docs/instalar-mac.md">guia de instalação</a> para preparar Node.js, Python e PostgreSQL. Descompacte o ZIP e abra Instalar.command. Cada projeto tem uma base própria no Mac.</p>
-      <a class="action" href="https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.1/agentic-design-lab-0.1.0-beta.1.zip">Baixar para Mac · ZIP <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p>Confira o <a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/instalar-mac.md">guia de instalação</a> para preparar Node.js 22.13 ou superior, npm, Python 3, PostgreSQL e lsof. Descompacte o ZIP e abra <strong>Instalar.command</strong>. O primeiro uso requer internet. Os scripts da beta não são assinados.</p>
+      <a class="action" href="https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.1/agentic-design-lab-0.1.0-beta.1.zip">Baixar para Mac · ZIP de 12 MB <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
     <div class="prompt">
       <h3>Experimente com seu agente</h3>
@@ -97,7 +116,7 @@
     </div>
   </section>
 </main>
-<footer><div class="wrap bar"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>Agentic Design Lab</a><a href="../docs/recuperacao.md">Backup e recuperação</a></div></footer>
-<dialog aria-label="Captura ampliada"><form method="dialog"><button aria-label="Fechar">Fechar ×</button></form><div><img alt=""></div></dialog>
+<footer><div class="wrap bar"><a class="logo" href="#inicio"><svg aria-hidden="true"><use href="#mark"/></svg>Agentic Design Lab</a><a href="https://github.com/dravisss/agentic-design-lab/issues">Relatar um problema</a><a href="https://github.com/dravisss/agentic-design-lab">GitHub</a><a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">Privacidade do GitHub</a><a href="https://github.com/dravisss/agentic-design-lab/blob/main/docs/recuperacao.md">Backup e recuperação</a></div></footer>
+<dialog aria-label="Captura ampliada"><form method="dialog"><button type="button" id="zoom" aria-pressed="false">Ampliar</button><button aria-label="Fechar">Fechar ×</button></form><div tabindex="0" role="region" aria-label="Imagem ampliada. Use as setas para percorrer."><img alt=""></div></dialog>
 </body>
 </html>
