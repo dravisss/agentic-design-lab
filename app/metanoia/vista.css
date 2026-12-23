@@ -422,6 +422,7 @@ body.vMode {
   border-radius: 12px;
   padding: 4px;
 }
+#vFoot .vTools { margin-left: auto; }
 #vFoot {
   position: absolute;
   z-index: 2;

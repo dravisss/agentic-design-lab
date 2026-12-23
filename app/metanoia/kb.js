@@ -100,7 +100,7 @@ async function kbStart() {
   await initObjects9();
   setInterval(async () => {
     if (window.adlProjectStopped) return;
-    if (kbBusy || (!kbArea() && !isVista() && !nativePlanActive() && !["journey-flow", "board", "interface-versions"].includes(pos.p)) || kbDrag || $("dialog").open)
+    if (kbBusy || (!kbArea() && !isVista() && !["journey-flow", "board", "interface-versions"].includes(pos.p)) || kbDrag || $("dialog").open)
       return;
     try {
       const next = await kbApi("?revision=" + KB.revision);

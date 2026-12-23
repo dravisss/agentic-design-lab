@@ -830,14 +830,11 @@ function storyAction(op, k, l) {
 }
 
 const nativePlanSelection = { journey: "", step: "", story: "", only: false };
-const nativePlanScroll = new Map();
 let nativePlanCache;
 const nativePlanEnabled = () => {
   const base = kbFind("db-journeys");
   return base?.source === "databases" && base.sourceKey === "journeys" && !base.archived;
 };
-const nativePlanActive = () => pos.p === "map" && ["native-stories", "native-camadas"].includes(viewMode);
-const nativePlanMode = () => viewMode === "native-camadas" ? "camadas" : "stories";
 const nativePlanLinks = (record) => (record.properties9 || []).filter((field) => field.type === "relation");
 const nativePlanLinkTo = (record, id, name) =>
   nativePlanLinks(record).find((field) => field.id === id || (name && field.name === name))?.target;
@@ -912,7 +909,6 @@ function nativePlanHash(mode, selection = nativePlanSelection) {
     if (value) params.set(key, value);
   }
   if (selection.only) params.set("recorte", "minimo");
-  if (selection.reading) params.set("leitura","1");
   return "#" + mode + (params.size ? "?" + params.toString() : "");
 }
 
@@ -920,15 +916,9 @@ function nativePlanRoute() {
   const [route, query] = location.hash.slice(1).split("?");
   if (!["stories", "camadas", "mapa"].includes(route) || !nativePlanEnabled()) return false;
   const params = new URLSearchParams(query);
-  if (paths.length && !params.has("leitura")) return mapRoute(route, params);
-  Object.assign(nativePlanSelection, {
-    journey: params.get("jornada") || "",
-    step: params.get("passo") || "",
-    story: params.get("story") || "",
-    only: params.get("recorte") === "minimo",
-    reading:true,
-  });
-  viewMode = route === "camadas" ? "native-camadas" : "native-stories";
+  // Legacy links may include leitura=1. Keep the linked journey, step and Story.
+  if (paths.length) return mapRoute(route, params);
+  viewMode = route === "camadas" ? "camadas" : "stories";
   pos.p = "map";
   render();
   return true;
@@ -962,19 +952,20 @@ function nativePlanRecordRoute(record) {
 }
 
 function nativePlanDrawerContext(record) {
-  if (!document.querySelector("main.planMain")) return "";
+  if (!nativePlanEnabled() || !isVista() || !$("#vLab") || record.source !== "stories") return "";
   const { journeys } = nativePlanData();
   const route = nativePlanRecordRoute(record) || nativePlanSelection;
   const journey = journeys.find((item) => item.record.id === route.journey);
   if (!journey) return "";
-  const active = nativePlanSelection.story === record.id ? nativePlanSelection.step : route.step;
+  const current = journey.steps[V.s];
+  const active = current?.stories.some(entry => entry.record.id === record.id) ? current.record.id : route.step;
   const index = journey.steps.findIndex((item) => item.record.id === active);
   return '<div class="rPlanContext">' +
     '<div class="rPlanHeading"><span>' + esc(journey.record.title) + '</span>' +
     (index >= 0 ? '<small>Passo ' + (index + 1) + ' de ' + journey.steps.length + '</small>' : '') +
     '</div><nav class="rPlanSteps" aria-label="Passos da jornada">' +
     journey.steps.map(({ record: step }, i) =>
-      '<a href="' + esc(nativePlanHash(nativePlanMode(), {
+      '<a href="' + esc(nativePlanHash(V.layers ? "camadas" : "stories", {
         ...nativePlanSelection, journey: journey.record.id, step: step.id, story: "",
       })) + '"' + (i === index ? ' aria-current="step"' : '') + '>' +
       '<span aria-hidden="true">' + (i + 1) + '</span>' + esc(step.title) + '</a>').join("") +
@@ -995,172 +986,4 @@ function nativePlanRevealDrawer(drawer) {
     nativePlanKeepInFrame(path, path.querySelector('[aria-current="step"]'));
     return;
   }
-  const main = document.querySelector("main.planMain");
-  const selected = main?.querySelector('.planStory[aria-current="true"]') ||
-    main?.querySelector('.planStep[aria-current="true"]');
-  if (!selected) return;
-  const map = selected.closest(".planScroll");
-  nativePlanKeepInFrame(map, selected, map?.querySelector(".planLaneName")?.offsetWidth || 0);
-  const y = selected.getBoundingClientRect();
-  if (y.bottom > window.innerHeight || y.top < 80) {
-    selected.scrollIntoView({ block: "center", inline: "nearest" });
-    nativePlanKeepInFrame(map, selected, map?.querySelector(".planLaneName")?.offsetWidth || 0);
-  }
 }
-
-function nativePlanAnchor(label, changes, css, current = false, attrs = "") {
-  return '<a class="' + css + '" href="' +
-    esc(nativePlanHash(nativePlanMode(), { ...nativePlanSelection, ...changes })) + '"' +
-    (current ? ' aria-current="true"' : "") + attrs + ">" + label + "</a>";
-}
-
-function nativePlanCard(entry, stepId) {
-  const { record, primary, minimum } = entry;
-  const selected = nativePlanSelection.story === record.id && nativePlanSelection.step === stepId;
-  const label = '<strong>' + esc(record.title) + '</strong>' +
-    (primary ? '<span>' + esc(record.summary || "") + '</span>' : "") +
-    '<small>' + (minimum ? "Recorte mínimo" : "Complemento") +
-    (record.stage ? " · " + esc(storyStatusName(storyStage(record))) : "") +
-    (primary ? "" : " · Também atende a este passo") + "</small>";
-  return nativePlanAnchor(label, { step: stepId, story: record.id },
-    "planStory" + (minimum ? " planMinimum" : "") + (primary ? "" : " planReference"), selected,
-    ' data-story="' + esc(record.id) + '" data-step="' + esc(stepId) + '"');
-}
-
-function nativePlanStep(step, expanded = false) {
-  const record = step.record;
-  const active = nativePlanSelection.step === record.id;
-  return nativePlanAnchor(
-    (nativePlanValue(record, "path") ? '<small>Desvio</small>' : '') +
-    '<strong>' + esc(record.title) + '</strong>' +
-    (expanded && record.summary ? '<span>' + esc(record.summary) + '</span>' : ''),
-    { step: record.id, story: "" }, "planStep", active, ' data-step="' + esc(record.id) + '"',
-  );
-}
-
-function nativePlanMap(journey) {
-  const group = (minimum, step) => step.stories
-    .filter((entry) => entry.minimum === minimum)
-    .map((entry) => nativePlanCard(entry, step.record.id)).join("");
-  const { steps } = journey;
-  if (!steps.length) return '<p class="planEmpty">Os Passos desta jornada aparecerão aqui.</p>';
-  const row = (title, css, contents) =>
-    '<div class="planLaneName ' + css + '">' + title + '</div>' +
-    steps.map((step) => '<div class="planCell ' + css + '">' + contents(step) + '</div>').join("");
-  return '<div class="planScroll" tabindex="0" role="region" aria-label="Passos e Stories no mapa">' +
-    '<div class="planGrid" style="--columns:' + steps.length + '">' +
-    row("Passos", "planAxis", (step) => nativePlanStep(step)) +
-    row("Recorte mínimo", "planSliceLane", (step) => group(true, step)) +
-    (!nativePlanSelection.only && steps.some((step) => step.stories.some((entry) => !entry.minimum))
-      ? row("Complementos", "planExtraLane", (step) => group(false, step))
-      : "") +
-    '</div></div>';
-}
-
-function nativePlanLayers(journey) {
-  const { record, job, roles, steps } = journey;
-  const origin = '<div class="planLayerOrigin"><div><h3>Job e necessidade</h3>' +
-    (job ? b("rec:" + job.id, esc(job.title) + ic("ArrowUpRight"), "planObject") +
-      '<p>' + esc(nativePlanValue(job, "need") || "") + '</p>' : "") +
-    '</div><div><h3>Papéis</h3>' +
-    roles.map((role) => b("rec:" + role.id, esc(role.title), "planObject")).join("") +
-    '</div></div>';
-  return '<div class="planLayers">' +
-    '<section class="planLayer" aria-label="Job, necessidade e Papéis">' + origin + '</section>' +
-    '<section class="planLayer"><h3>Jornada</h3><dl class="planBoundary"><div><dt>Gatilho</dt><dd>' +
-    esc(record.trigger || "") + '</dd></div><div><dt>Resultado esperado</dt><dd>' +
-    esc(record.outcome || "") + '</dd></div></dl></section>' +
-    '<section class="planLayer"><h3>Passos e Stories</h3>' +
-    (steps.length ? steps.map((step) => '<div class="planLayerStep">' +
-      nativePlanStep(step, true) + '<div class="planLayerStories">' +
-      step.stories.filter((entry) => !nativePlanSelection.only || entry.minimum)
-        .map((entry) => nativePlanCard(entry, step.record.id)).join("") +
-      '</div></div>').join("") : '<p>Os Passos desta jornada aparecerão aqui.</p>') +
-    '</section></div>';
-}
-
-function nativePlanDetail(journey, step, story) {
-  if (!step) return "";
-  const record = story || step.record;
-  const branchLink = (id, label) => {
-    const target = journey.steps.find((item) => item.record.id === nativePlanLinkTo(step.record, id, label));
-    return target
-      ? nativePlanAnchor(esc(label + " " + target.record.title), { step: target.record.id, story: "" }, "planObject")
-      : "";
-  };
-  return '<section class="planDetail" aria-label="' + (story ? "Detalhe da Story" : "Detalhe do Passo") + '">' +
-    '<div class="planDetailHead"><div><span>' +
-    esc(story ? (journey.minimum.has(story.id) ? "Story do recorte mínimo" : "Story complementar") : "Passo") +
-    '</span><h3 tabindex="-1">' + esc(record.title) + '</h3></div>' +
-    '<div>' + b("rec:" + record.id, ic("SquarePen") + "Abrir ficha", "planObject") +
-    nativePlanAnchor(ic("X"), { step: "", story: "" }, "planClose", false, ' aria-label="Fechar detalhe"') +
-    '</div></div>' +
-    (record.summary ? '<p>' + esc(record.summary) + '</p>' : "") +
-    (story ? nativePlanAnchor(esc("Passo · " + step.record.title), { story: "" }, "planObject") :
-      branchLink("depart", "Desvio de") + branchLink("resume", "Retoma em")) +
-    (!story && step.record.outcome ? '<h4>Conclui quando</h4><p>' + esc(step.record.outcome) + '</p>' : "") +
-    '</section>';
-}
-
-function nativePlanRender(main) {
-  const mode = nativePlanMode();
-  const { journeys, byId } = nativePlanData();
-  const journey = journeys.find((item) => item.record.id === nativePlanSelection.journey) || journeys[0];
-  main.className = "planMain";
-  if (!journey) {
-    main.innerHTML = '<h1>Story Map</h1><p>Cadastre Jornadas e Passos em Experiência para começar.</p>' +
-      b("kb:go:journeys", "Abrir Experiência", "planObject");
-    return;
-  }
-  const { record, minimum, primary } = journey;
-  const previous = main.querySelector(".planScroll");
-  if (previous) nativePlanScroll.set(previous.dataset.journey, previous.scrollLeft);
-  const previousHref = document.activeElement?.closest("main a")?.getAttribute("href");
-  const previousSelection = main.querySelector(".planDetail h3")?.textContent;
-  const selectedStory = nativePlanSelection.story;
-  if (!minimum.size) nativePlanSelection.only = false;
-  if (!primary.has(selectedStory) || (nativePlanSelection.only && !minimum.has(selectedStory)))
-    nativePlanSelection.story = "";
-  nativePlanSelection.journey = record.id;
-  const step = journey.steps.find((item) => item.record.id === nativePlanSelection.step &&
-    (!nativePlanSelection.story || item.stories.some((entry) => entry.record.id === nativePlanSelection.story))) ||
-    journey.steps.find((item) => item.record.id === primary.get(nativePlanSelection.story));
-  nativePlanSelection.step = step?.record.id || "";
-  const story = byId.get(nativePlanSelection.story);
-  const tabs = ["stories", "camadas"].map((tab) =>
-    '<a href="' + esc(nativePlanHash(tab)) + '"' + (mode === tab ? ' aria-current="page"' : "") + '>' +
-    ic(tab === "stories" ? "PanelsTopLeft" : "Layers") + (tab === "stories" ? "Story Map" : "Camadas") + "</a>").join("");
-  const canvasLink = '<a href="' + esc(nativePlanHash(mode,{...nativePlanSelection,reading:false})) +
-    '">' + ic("Expand") + 'Canvas</a>';
-  const side = journeys.map((item) => nativePlanAnchor('<strong>' + esc(item.record.title) +
-    '</strong><span>' + item.steps.length + (item.steps.length === 1 ? ' passo · ' : ' passos · ') + item.minimum.size + ' no recorte</span>',
-    { journey: item.record.id, step: "", story: "" }, "planJourney", item.record.id === record.id)).join("");
-  const slice = minimum.size || record.slice
-    ? '<section class="planSlice"><div><h3>Recorte mínimo <span>' + minimum.size + '</span></h3>' +
-      nativePlanAnchor(nativePlanSelection.only ? "Mostrar complementos" : "Só o recorte",
-        { only: !nativePlanSelection.only }, "planObject", nativePlanSelection.only) +
-      '</div>' + (record.slice ? '<p>' + esc(record.slice) + '</p>' : "") + '</section>' : "";
-  main.innerHTML = '<div class="planBar"><h1>' + (mode === "stories" ? "Story Map" : "Camadas") +
-    '</h1><nav aria-label="Vistas do planejamento">' + tabs + canvasLink + '</nav></div>' +
-    '<div class="planLayout"><aside class="planRail" aria-label="Jornadas"><h2>Jornadas</h2>' + side +
-    '</aside><div class="planContent"><div class="planJourneyHead"><div><h2>' + esc(record.title) + '</h2><p>' +
-    esc(record.summary || "") + '</p></div>' + b("rec:" + record.id, ic("SquarePen") + "Abrir jornada", "planObject") +
-    '</div>' + slice + '<div class="planWorkspace' + (step ? ' planHasDetail' : '') + '"><div class="planRoute">' +
-    (mode === "stories" ? nativePlanMap(journey) : nativePlanLayers(journey)) +
-    '</div>' + nativePlanDetail(journey, step, story) + '</div></div></div>';
-  const scroll = main.querySelector(".planScroll");
-  if (scroll) {
-    scroll.dataset.journey = record.id;
-    scroll.scrollLeft = nativePlanScroll.get(record.id) || 0;
-    if (step) nativePlanKeepInFrame(scroll,
-      scroll.querySelector('.planStory[aria-current="true"]') || scroll.querySelector('.planStep[aria-current="true"]'),
-      scroll.querySelector(".planLaneName")?.offsetWidth || 0);
-  }
-  const detailTitle = main.querySelector(".planDetail h3");
-  if (detailTitle && detailTitle.textContent !== previousSelection && previousHref &&
-      !previousHref.startsWith("#" + (mode === "stories" ? "camadas" : "stories")))
-    detailTitle.focus({ preventScroll: false });
-  else if (previousHref)
-    [...main.querySelectorAll("a")].find((anchor) => anchor.getAttribute("href") === previousHref)?.focus({ preventScroll: true });
-}
-

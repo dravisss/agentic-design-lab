@@ -169,7 +169,6 @@ function refresh8() {
   if (pos.p === "journey-flow") return mountFlows();
   if (pos.p === "interface-versions") return mountInterfaceVersions($("main"));
   if (pos.p === "board" && wbView !== "compare") return mountMesa();
-  if (nativePlanActive()) return render();
   if (!isVista()) return;
   const selected = V.selected,
     open = $("#inspect") && !$("#inspect").hidden,

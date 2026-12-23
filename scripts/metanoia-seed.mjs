@@ -217,7 +217,6 @@ async function seed(origin, name, file) {
     const routes = (journey) => {
       const params = new URLSearchParams({
         jornada: `journey-${journey.id}`,
-        leitura: "1",
       });
       const first = journey.passos
         .flatMap((step) => step.stories)

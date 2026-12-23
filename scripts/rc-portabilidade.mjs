@@ -116,18 +116,15 @@ async function review(created, restored) {
       await capture('visao-' + width)
       for (const mode of ['storyMap', 'camadas']) {
         const url = target(restored.projeto, plan[mode])
-        await page.goto(
-          url + '&passo=step-ver-disponibilidade&story=' + checkpointStory,
-        )
-        await page.locator('.planStory').first().waitFor({ state: 'visible' })
-        assert.match(
-          await page.locator('.planJourney').first().innerText(),
-          /1 passo · 1 no recorte/,
-        )
+        assert.ok(!url.includes('leitura='))
+        const mark = page.locator((mode === 'storyMap' ? '.vRead' : '.vMark') +
+          '[data-a="v:story:' + checkpointStory + '"]').first()
+        await page.goto(url)
+        await mark.waitFor({ state: 'visible' })
+        assert.equal(await page.locator('.vAxis .vStep').count(), 1)
+        assert.equal(await page.locator('[data-a="v:reading"], .planMain').count(), 0)
         await capture(mode + '-' + width)
-        await page
-          .getByRole('button', { name: 'Abrir ficha', exact: true })
-          .click()
+        await mark.click()
         const drawer = page.getByRole('complementary', {
           name: 'Editar registro',
         })
@@ -154,19 +151,15 @@ async function review(created, restored) {
             .locator('[aria-current=step]')
           assert.match(await step.innerText(), /horário de retirada/i)
         } else {
-          const mark = await page
-            .locator('.planStory[aria-current="true"]')
-            .boundingBox()
+          const selected = await mark.boundingBox()
           const pane = await drawer.boundingBox()
-          assert.ok(mark && pane && mark.x + mark.width <= pane.x)
+          assert.ok(selected && pane && selected.x + selected.width <= pane.x)
         }
         await capture(mode + '-ficha-' + width)
         await page.keyboard.press('Escape')
         await drawer.waitFor({ state: 'detached' })
         assert.equal(new URL(page.url()).origin, restored.origem)
-        await page
-          .getByRole('button', { name: 'Abrir ficha', exact: true })
-          .waitFor()
+        await mark.waitFor({ state: 'visible' })
       }
       ok(
         'Visão editável, Story Map e Camadas com o aceite restaurado e percurso visível em ' +

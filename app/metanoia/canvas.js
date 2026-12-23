@@ -41,18 +41,26 @@ function mapRoute(route,params) {
   const j = index>=0 ? index : 0;
   const item = linkedJourneys[j];
   const step = params.get("passo");
-  const s = item?.steps.findIndex(x=>x.record.id===step) ?? 0;
+  const story = params.get("story") || "";
+  const matches = item?.steps.findIndex(x => x.record.id === step &&
+    (!story || x.stories.some(entry => entry.record.id === story))) ?? -1;
+  const s = matches >= 0 ? matches : item?.steps.findIndex(x => x.stories.some(entry => entry.record.id === story)) ?? -1;
   const only = params.get("recorte")==="minimo";
-  const selected = params.get("story") || "";
+  const selected = s >= 0 ? story : "";
   vApply({j,s:Math.max(0,s),layers:route==="camadas",level:2,selected,
     ids:only && item ? [...item.minimum] : null,label:only?"Primeiro ensaio":""});
-  if (V.selected) rlOpen(V.selected);
+  if (V.selected) {
+    const control = [...document.querySelectorAll(V.layers ? ".vMark" : ".vRead")]
+      .find(el => el.dataset.a === "v:story:" + V.selected && el.closest(".vCell")?.dataset.step === String(V.s));
+    control?.focus({preventScroll:true});
+    rlOpen(V.selected);
+  }
   return true;
 }
 function mapNotify() {
   if (!isVista() || !paths.length) return;
   const journey = mapJourney();
-  if (nativePlanEnabled()) Object.assign(nativePlanSelection,{journey,step:"",story:"",only:false,reading:false});
+  if (nativePlanEnabled()) Object.assign(nativePlanSelection,{journey,step:"",story:"",only:V.label==="Primeiro ensaio"});
   if (mapBlock && window.parent !== window)
     window.parent.postMessage({type:"adl:map-view",mode:V.layers?"camadas":"stories",journey},location.origin);
 }

@@ -49,15 +49,17 @@ async function checkStoryDrawer(page, base, pages) {
     byId.get(p.parent)?.source === 'steps' && byId.get(byId.get(p.parent).parent)?.source === 'journeys');
   if (!story) return;
   const step = byId.get(story.parent);
-  const query = new URLSearchParams({ leitura: '1', jornada: step.parent, passo: step.id, story: story.id });
+  const query = new URLSearchParams({ jornada: step.parent, passo: step.id, story: story.id });
   const originalViewport = page.viewportSize();
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 800 });
     for (const mode of ['stories', 'camadas']) {
-      const route = '#' + mode + '?' + query;
+      const route = '#' + mode + '?' + query + (width === 1280 ? '&leitura=1' : '');
       await page.goto(base + '/' + route);
-      const open = page.getByRole('button', { name: 'Abrir ficha', exact: true });
-      await open.click();
+      const open = page.locator((mode === 'stories' ? '.vRead' : '.vMark') +
+        '[data-a="v:story:' + story.id + '"][aria-pressed="true"]').first();
+      await page.locator('#vLab').waitFor();
+      assert.equal(await page.locator('.planMain, [data-a="v:reading"]').count(), 0);
       const drawer = page.getByRole('complementary', { name: 'Editar registro' });
       const rule = drawer.getByRole('textbox', { name: 'Regra', exact: true });
       const accept = drawer.getByRole('textbox', { name: 'Exemplo de aceite', exact: true });
@@ -72,7 +74,7 @@ async function checkStoryDrawer(page, base, pages) {
       assert.equal(await drawer.locator('.rStepPath').textContent(),
         await drawer.getByRole('combobox', { name: 'Passo', exact: true }).evaluate(el => el.selectedOptions[0].textContent));
       if (width === 1280) {
-        const selected = await page.locator('.planStory[aria-current="true"]').boundingBox();
+        const selected = await open.boundingBox();
         const pane = await drawer.boundingBox();
         assert.ok(selected && pane && selected.x + selected.width <= pane.x);
         assert.ok(selected.y >= 0 && selected.y + selected.height <= 800);
@@ -87,7 +89,8 @@ async function checkStoryDrawer(page, base, pages) {
       }
       await page.keyboard.press('Escape');
       await drawer.waitFor({ state: 'detached' });
-      assert.equal(new URL(page.url()).hash, route);
+      assert.ok(!new URL(page.url()).hash.includes('leitura='));
+      assert.equal(await page.locator('#vHead .vOn').innerText(), mode === 'stories' ? 'Mapa' : 'Camadas');
       assert.equal(await open.evaluate(el => el === document.activeElement), true);
     }
   }

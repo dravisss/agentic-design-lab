@@ -94,32 +94,6 @@ function projectPicker() {
     '" title="Trocar projeto"><strong>' + current + '</strong>' + ic("ChevronDown") +
     '</button><div popover id="projectList"><small>Projetos</small>' + links + '</div>';
 }
-function auditLayers() {
-  const steps = paths[M.focus][5];
-  const stories = scopedStories();
-  const ts = stories.filter(t => t.j === M.focus);
-  if (!ts.length) {
-    const otherJourneys = nativePlanEnabled() && rlScope.stage !== "all" && stories.length;
-    return '<section class="audit-layers">' +
-      h(otherJourneys ? "Nenhuma story com esse status nesta jornada" : "Nenhuma story neste recorte") +
-      (otherJourneys ? b("v:l:0", "Ver em outras jornadas", "solid") : b("v:clear", "Limpar filtros", "solid")) +
-      "</section>";
-  }
-  return '<section class="audit-layers" aria-label="Camadas" style="--cols:' + steps.length + '"><div class="layerCanvas"><div class="layerSteps">' +
-    steps.map((u,s)=>b("v:step:"+s,esc(u[1]),s===V.s?"isStep":"")).join("") + '</div>' +
-    vGroups().map(r=>{
-      const slice=ts.filter(t=>vKey(t)===r.id);
-      const name=(!nativePlanEnabled() && V.group==="release" && r.id!=="none" ? rlName(r.id)+" · ":"")+r.title;
-      return '<div class="layerRow" style="--tone:'+esc(r.color)+'">' +
-        b("v:row:"+r.id,esc(name)+"<small>"+mapCount(slice)+"</small>","layerName") +
-        '<div class="layerPlate">'+steps.map((u,s)=>{
-          const n=slice.filter(t=>t.s===s).length;
-          return b("v:cell:"+r.id+":"+s,'<i aria-hidden="true">'+ '<em></em>'.repeat(Math.min(10,n))+
-            '</i><span>'+(n||"–")+'</span>',s===V.s?"isStep":"",name+" · "+u[1]+" · "+rlCount(n));
-        }).join("")+"</div></div>";
-    }).join("")+"</div></section>";
-}
-
 function auditActivitySlot() {
   return '<div class="audit-activity" aria-live="polite"><p>Carregando atividade…</p></div>';
 }

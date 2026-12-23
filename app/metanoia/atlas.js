@@ -687,7 +687,7 @@ function closeInspect() {
     V.selected = "";
     vHighlight();
     auditSyncView();
-    auditRestoreOrigin(auditInspectorOrigin, $(".vStep.vPicked") || $("#vPlane") || $(".audit-layers summary"));
+    auditRestoreOrigin(auditInspectorOrigin, $(".vStep.vPicked") || $("#vPlane"));
     auditInspectorOrigin = null;
   }
 }

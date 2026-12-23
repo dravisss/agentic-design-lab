@@ -1060,10 +1060,6 @@ function render() {
     kbMount();
     return;
   }
-  if (nativePlanActive()) {
-    nativePlanRender(main);
-    return;
-  }
   if (location.hash.startsWith("#p/")) {
     const route = {
       map: "mapa",

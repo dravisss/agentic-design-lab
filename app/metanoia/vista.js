@@ -140,7 +140,7 @@ const vLevels = [
   "Produto",
   "Distribuição",
   "Stories",
-  "Leitura",
+  "Detalhes",
   "Especificação",
 ];
 function vGroups() {
@@ -182,7 +182,6 @@ function vPage() {
         : V.group === "free"
           ? "Sem faixas"
           : "Estado";
-  const compare = V.level > 0 && V.layers && !mapBlock && matchMedia("(max-width: 760px)").matches;
   return (
     '<div id="vLab"><div id="vHead"><div class="vPath">' +
     b(
@@ -228,8 +227,7 @@ function vPage() {
     b("v:settings", ic("SlidersHorizontal"), "", "Organização e filtros") +
     b("v:quiet", ic("Maximize"), "", "Concentração · F") +
     "</div></div>" +
-    (compare ? auditLayers() :
-      '<div id="vPlane" tabindex="0" aria-label="Mapa de stories. Arraste o fundo para mover. Use mais e menos para mudar de escala."><div id="vWorld"></div></div>') +
+    '<div id="vPlane" tabindex="0" aria-label="Mapa de stories. Arraste o fundo para mover. Use mais e menos para mudar de escala."><div id="vWorld"></div></div>' +
     (V.ids || V.label || (!nativePlanEnabled() && rlScope.stage !== "all")
       ? '<div class="vChip">' +
         b(
@@ -239,7 +237,7 @@ function vPage() {
         "</div>"
       : "") +
     '<div id="vFoot">' +
-    (!nativePlanEnabled() ? b("v:ask", ic("Sparkles") + "Investigar…<kbd>/</kbd>", "vAsk") : b("v:reading", ic("BookOpen") + "Leitura", "vAsk")) +
+    (!nativePlanEnabled() ? b("v:ask", ic("Sparkles") + "Investigar…<kbd>/</kbd>", "vAsk") : "") +
     b("v:quiet", ic("Maximize"), "vExit", "Sair da concentração") +
     '<div class="vTools"></div></div></div><div id="inspect" hidden></div>'
   );
@@ -522,7 +520,7 @@ function vLayout(animate) {
   world.style.setProperty("--pad", pad + "px");
   world.style.setProperty("--base", width + "px");
   const cam = V.layers ? V.alt : V.camera;
-  if (animate && $("#vLab.asideOpen")) {
+  if ((animate && $("#vLab.asideOpen")) || $("#rDrawer[data-plan]")) {
     const unit = (V.layers ? layerW : width) / steps;
     const x = cam.x + pad + side + unit * V.s;
     if (x + unit > w - 12) cam.x -= x + unit - w + 12;
@@ -855,13 +853,7 @@ function vAction(str) {
     if (a==="settings") return show("Organizar o mapa",
       row("v:group:release",mapUsesSlices()?"Por recorte":"Por release","") +
       row("v:group:state","Por status","") +
-      row("v:group:free","Sem divisões","") +
-      link("v:reading","Leitura por jornada"));
-    if (a==="reading") {
-      if ($("dialog").open) $("dialog").close();
-      location.hash = nativePlanHash(V.layers?"camadas":"stories",{journey:mapJourney(),reading:true});
-      return;
-    }
+      row("v:group:free","Sem divisões",""));
   }
   if (a === "ask") return askOpen();
   if (a === "legend") return show("Legenda do mapa",
@@ -986,7 +978,7 @@ function vAction(str) {
   }
   if (a === "levels")
     return show(
-      "Nível de leitura",
+      "Nível de zoom",
       vLevels
         .map((t, i) =>
           row(
@@ -1016,7 +1008,11 @@ function vAction(str) {
     if ($("#vPlane")) return vZoom(a === "plus" ? 1 : -1);
     return;
   }
-  if (a === "story") return rlOpen(k);
+  if (a === "story") {
+    const step = document.activeElement?.closest(".vCell")?.dataset.step;
+    if (step != null) V.s = Number(step);
+    return rlOpen(k);
+  }
   if (a === "step") {
     V.s = +k;
     V.selected = "";
@@ -1338,9 +1334,6 @@ function vMount() {
     $(".vOver")?.classList.remove("vOver");
   };
 }
-matchMedia("(max-width: 760px)").addEventListener("change", () => {
-  if ($("#vLab") && V.layers) vPerspective(true, false, false);
-});
 window.addEventListener("resize", () => {
   if ($("#vLab.asideOpen") && $("#vPlane")) vReserve();
   else if ($("#vPlane")) vLayout(false);

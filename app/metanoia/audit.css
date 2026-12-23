@@ -12,24 +12,7 @@ header .headleft .projectPick { anchor-name:--project; display:inline-flex; alig
 #projectList a:hover {background:#f2f3ed}
 #projectList svg {width:16px;height:16px}
 @media(min-width:761px) and (max-width:1080px){header .projectPick strong{display:none}}
-.vTools:empty,#vLab:has(.audit-layers) #vFoot {display:none!important}
-.audit-layers {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 14px 26px;background:radial-gradient(#25452e0c 1px,transparent 1px) 0 0/16px 16px}
-.layerCanvas {min-width:calc(var(--cols) * 72px)}
-.layerSteps,.layerPlate {display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
-.layerSteps {position:sticky;top:0;background:#f8f8f2;z-index:2;padding:5px 0}
-.layerSteps button {font-size:clamp(11px,2.95vw,14px);line-height:1.18;min-height:44px;padding:4px;justify-content:center;text-align:center;border-bottom:2px solid #c6d2c7;border-radius:6px 6px 0 0}
-.layerSteps .isStep {background:#e6ede3;border-color:#23483a}
-.layerRow {padding:8px 0 10px}
-.layerName {display:flex;width:100%;justify-content:space-between;padding:3px 0 7px;font-size:14px;font-weight:650;color:color-mix(in srgb,var(--tone) 72%,#102b21)}
-.layerName small {color:#506358;font-weight:450;font-size:12px}
-.layerPlate {position:relative;isolation:isolate;margin:0 9px;transform:rotate(-1deg);height:42px}
-.layerPlate:before,.layerPlate i {content:"";position:absolute;inset:0;transform:skewX(24deg);border-radius:6px;background:color-mix(in srgb,var(--tone) 10%,white);border:1px solid color-mix(in srgb,var(--tone) 48%,white);z-index:-1;box-shadow:0 4px color-mix(in srgb,var(--tone) 58%,white),0 9px 15px #183b3018}
-.layerPlate button {position:relative;justify-content:flex-end;padding:0 5px;isolation:isolate}
-.layerPlate i {inset:4px 2px;display:flex;gap:2px;padding:3px 25px 3px 5px;background:#ffffffaa;box-shadow:none;border-color:color-mix(in srgb,var(--tone) 25%,white)}
-.layerPlate em {flex:1;max-width:20px;background:var(--tone);opacity:.72;border-radius:2px}
-.layerPlate span {font-size:12px;font-weight:650;border-radius:20px;min-width:20px;padding:3px;background:#fffefa;color:#324c40;box-shadow:0 1px 4px #20342914}
-.layerPlate .isStep i {border-color:var(--tone)}
-.layerPlate .isStep span {background:#31584b;color:white}
+.vTools:empty {display:none!important}
 .wbMaterials { margin: 12px 0 0; }
 .wbMaterials h3 { font: 700 14px Sans; padding: 0 0 4px; margin: 0; }
 .wbSide { margin-inline-start: 6px; font: 700 12px Sans; color: #244036; }
@@ -170,5 +153,4 @@ html:not([data-pointer]) :is(#vLab,.kbBlock,header,dialog) * { transition:none!i
   .inSpace .vStep svg {display:none}
 }
 @media (max-height:800px) {
-  .layerRow {padding-block:5px 7px}
 }
