@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 386" fill="none" stroke="#164738" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+<pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#c4d3bf" stroke="none"/></pattern>
+<marker id="a" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M1 1L6 4L1 7" stroke-width="1.5"/></marker>
+<g id="pass"><path d="M0 7Q0 0 7 0H162Q169 0 169 7V25C155 25 155 45 169 45V63Q169 70 162 70H7Q0 70 0 63V45C14 45 14 25 0 25Z"/><path d="M94 6V64" stroke-dasharray="3 5" stroke-width="1.3"/></g>
+</defs>
+<rect x="1" y="1" width="558" height="384" fill="#eff2e8" stroke="none" rx="22"/><rect width="560" height="386" fill="url(#dots)" stroke="none" rx="22"/>
+<g font-family="Georgia,serif" font-size="24" text-anchor="middle">
+<g transform="rotate(-5 142 67) translate(57 30)"><use href="#pass" fill="#fffdf4"/><text x="48" y="44" fill="#164738" stroke="none">Lia</text><text x="129" y="43" fill="#164738" stroke="none">18h</text></g>
+<g transform="rotate(5 418 67) translate(334 30)"><use href="#pass" fill="#ffdac4"/><text x="48" y="44" fill="#164738" stroke="none">Ana</text><text x="129" y="43" fill="#164738" stroke="none">18h</text></g>
+<path d="M145 108C145 168 238 116 238 157M415 108C415 168 322 116 322 157" marker-end="url(#a)"/>
+<rect x="122" y="162" width="316" height="71" rx="14" fill="#164738"/>
+<g stroke="#f2e6c6" transform="translate(142 183)"><rect y="2" width="31" height="29" rx="4"/><path d="M0 11H31M8 0v6M23 0v6M10 20l4 4 8-8"/></g>
+<text x="300" y="194" fill="#fffaf1" stroke="none">Agenda da Bia</text><text x="300" y="216" fill="#d8e8c9" stroke="none" font-family="Arial" font-size="15">Uma vaga às 18h</text>
+<path d="M238 238C238 288 143 235 143 292" marker-end="url(#a)"/><path d="M322 238C322 288 417 235 417 292" marker-end="url(#a)" stroke-dasharray="5 5"/>
+<rect x="34" y="299" width="218" height="58" rx="29" fill="#d6e8cd"/><rect x="308" y="299" width="218" height="58" rx="29" fill="#fffdf4"/>
+<g font-family="Arial" font-size="18" fill="#164738" stroke="none"><text x="143" y="335">Lia · 18h confirmado</text><text x="417" y="335">Ana · tentar às 19h</text></g></g></svg>

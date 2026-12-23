@@ -1,15 +1,3 @@
-const cards = [
-  ['Encontrar uma furadeira', 'Antes de sair de casa, quero saber se há uma furadeira disponível para retirar hoje.', 'Como conferir?', 'Se a última unidade já está reservada, a ficha mostra quando vale a pena consultar de novo.'],
-  ['Ver o prazo da reserva', 'Se reservo a furadeira às 14h, vejo que posso buscá-la no balcão até as 16h.', 'Por que duas horas?', 'Uma reserva pelo dia inteiro impediria outros moradores de usar a ferramenta se ninguém viesse buscá-la.'],
-  ['Confirmar a retirada', 'Quando recebo a furadeira, vejo que o empréstimo começou e em que dia preciso devolvê-la.', 'O que falta decidir?', 'A biblioteca ainda precisa combinar com os moradores por quantos dias cada ferramenta pode ficar emprestada.'],
-]
-const buttons = document.querySelectorAll('.route button')
-buttons.forEach((button, i) => button.addEventListener('click', () => {
-  buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)))
-  document.getElementById('number').textContent = 'Story 0' + (i + 1)
-  const fields = ['title', 'example', 'label', 'reason']
-  fields.forEach((field, n) => { document.getElementById(field).textContent = cards[i][n] })
-}))
 const copy = document.getElementById('copiar')
 copy.hidden = false
 copy.addEventListener('click', async () => {
@@ -28,36 +16,47 @@ copy.addEventListener('click', async () => {
   }
 })
 
-const lessons = [
-  ['Investigar o problema', 'Visão, pesquisa e público', 'Vale a pena sair de casa?', 'Antes de desenhar o catálogo, peça ao agente para comparar serviços de empréstimo e separar o que vocês sabem do que precisam pesquisar com os moradores.', 'Hipótese de produto', 'A pessoa quer terminar um reparo hoje. Saber que existe uma furadeira no bairro ajuda pouco se ela já estiver emprestada.', 'Pergunta de pesquisa', 'Como você confere se a ferramenta ainda está lá antes de sair?'],
-  ['Mapear a jornada', 'Necessidades, passos e Stories', 'O que precisa funcionar primeiro?', 'No Story Map, transforme o objetivo do morador em passos. Em cada passo, descreva uma ação que ele deve conseguir concluir. Essa é a Story que o agente vai implementar.', 'Primeira entrega', 'Encontrar uma furadeira disponível → reservar → retirar no balcão.', 'Story de reserva', 'Quero saber até que horas posso buscar a furadeira para decidir se consigo chegar a tempo.'],
-  ['Prototipar a experiência', 'Referências, identidade e interface', 'O prazo ficou claro?', 'Peça ao agente duas opções de tela. Experimente mostrar o horário exato de retirada no lugar de uma contagem regressiva. Teste esta versão antes de construir o servidor.', 'Protótipo interativo · 14h', 'Furadeira disponível', '', ''],
-  ['Desenhar a arquitetura', 'Regras, dados e tecnologia', 'E se ninguém aparecer?', 'Mapeie os estados da reserva. Peça ao agente para comparar formas de controlar a disponibilidade e registrar a decisão junto da Story.', 'Decisão técnica do exemplo', 'O servidor calcula e salva o prazo. A tela exibe esse horário. Assim, fechar o aplicativo não interrompe a contagem.', 'Dados da reserva', 'Ferramenta · morador · início · prazo de retirada · estado'],
-  ['Programar e testar', 'Código e critérios de aceite', 'Como saber se ficou pronto?', 'Passe o link da Story ao agente com acesso ao código. Peça a implementação da regra e um teste para o instante em que a reserva expira.', 'Exemplo de teste · reserva às 14h', '15h59  →  Reservada para Ana<br>16h00  →  Disponível para outra pessoa', 'Caso que muda a regra', 'Se Ana retirou a furadeira às 15h50, às 16h ela continua emprestada. Inclua esse caso nos testes.'],
-  ['Revisar e continuar', 'Entrega, evidências e retomada', 'O que o próximo agente precisa saber?', 'Confira o resultado, conecte as evidências à Story e registre um ponto de retomada. Outro agente conectado ao mesmo Lab pode abrir o link e seguir dali.', 'Exemplo de registro na Story', 'Escolhemos mostrar “Retire até as 16h”. Ainda precisamos confirmar se duas horas bastam para quem mora longe.', 'Próximo passo', 'Testar o prazo com moradores de diferentes bairros e decidir se vale experimentar três horas.']
+const steps = [
+ ['prototipo','Protótipo','A tela já existe.','Monte uma tela para a Lia escolher o horário do corte e confirmar a reserva.','O agente guarda uma tela interativa na Biblioteca. Quando você experimenta a confirmação, surge a dúvida sobre a última vaga.', 'Voltar ao problema','Protótipo com três horários na Biblioteca do Lab'],
+ ['visao','Visão','Qual é a promessa do app?','Antes de mudar a tela, escreva o problema que estamos tentando resolver.','A visão explica por que o salão quer substituir as mensagens de ida e volta. A cliente precisa sair de casa sabendo que vai ser atendida.', 'Ouvir os dois lados','Visão do produto com problema, proposta e primeira entrega'],
+ ['jobs','Necessidades','O que cada pessoa precisa?','Separe o que a cliente quer resolver do que a equipe do salão precisa garantir.','Cada cartão descreve um objetivo, chamado de Job. A cliente quer encaixar o corte na rotina. A equipe precisa evitar dois atendimentos no mesmo horário.', 'Montar o percurso','Galeria de Jobs ligados aos papéis de cliente e equipe'],
+ ['mapa','Story Map','O que entregamos primeiro?','Mostre o caminho mais curto para marcar um corte. O que dá para deixar para depois?','O agente organiza a jornada em passos. Cada ficha é uma Story, uma pequena parte do software que você consegue testar. Filtrar pelo fim do dia pode esperar.', 'Ver as conexões','Mapa com três passos e duas linhas de Stories'],
+ ['camadas','Camadas','Por que confirmar é tão importante?','Ligue a reserva das 18h à necessidade que deu origem a ela.','Você vê o mesmo trabalho de outro ângulo. A jornada liga o objetivo da cliente ao passo de confirmar. É ali que a disputa pela vaga precisa ser resolvida.', 'Escrever a regra','Camadas do Job, da jornada, dos passos e das Stories'],
+ ['regra','Story','E se as duas tocarem juntas?','Abra a Story da reserva e escreva um exemplo que o agente de código consiga testar.','A ficha mostra o critério de aceite. Só uma cliente recebe a confirmação. A outra deve poder escolher as 19h sem preencher tudo de novo.', 'Conferir a decisão','Story aberta com regra e exemplo de aceite junto ao mapa'],
+ ['decisao','Decisão','O que a gente já sabe?','Teste dois pedidos ao mesmo tempo e registre na Story o resultado e o que ainda falta.','A página ligada à Story guarda a escolha técnica, o resultado do teste e a pergunta em aberto. A próxima mudança começa de volta na tela, com a cliente que perdeu a vaga.', 'Voltar ao protótipo','Decisão sobre concorrência com evidência e próximo teste']
 ]
-const stages = document.querySelector('.stages')
-const lesson = document.querySelector('#lesson')
-const advance = document.querySelector('#advance')
-let current = 0
-function showLesson(i) {
-  current = i
-  Array.from(stages.children).forEach((el, n) => el.setAttribute('aria-pressed', String(n === i)))
-  const [, , title, body, tag, result, label, detail] = lessons[i]
-  lesson.innerHTML = '<h3>'+title+'</h3><p>'+body+'</p><div class="output"><p class="smallcaps">'+tag+'</p><p>'+result+'</p>'+(i === 2 ? '<button class="action" id="reserve">Reservar por 2 horas</button>' : '<p class="smallcaps">'+label+'</p><p>'+detail+'</p>')+'</div>'
-  if(i === 2) document.querySelector('#reserve').onclick = e => {
-    const reserved = e.target.textContent !== 'Recomeçar'
-    e.target.previousElementSibling.textContent = reserved ? 'Reserva confirmada. Retire a furadeira no balcão até as 16h.' : 'Furadeira disponível'
-    e.target.textContent = reserved ? 'Recomeçar' : 'Reservar por 2 horas'
-  }
-  advance.textContent = i === 5 ? 'Voltar à primeira etapa ↑' : lessons[i+1][0]+' →'
+const q = s=>document.querySelector(s)
+function picture(el,key) {
+ el.src='flora/'+key+'.jpg'
+ el.alt=steps.find(a=>a[0]===key)?.[6]||'Reserva das 18h confirmada no protótipo'
 }
-lessons.forEach(([title, subtitle],i) => {
-  const el = document.createElement('button')
-  el.innerHTML = '<span>0'+(i+1)+'</span><span>'+title+'<small>'+subtitle+'</small></span>'
-  el.setAttribute('aria-controls','lesson')
-  el.onclick = () => {showLesson(i); if(innerWidth <= 880) lesson.scrollIntoView({block:'start'})}
-  stages.append(el)
+document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
+ document.querySelectorAll('.switch button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
+ picture(q('#heroimg'),b.dataset.shot)
+ q('#hint').textContent=['Leia da esquerda para a direita. A primeira linha mostra o que já dá para testar.','Siga de cima para baixo. Veja como uma necessidade se desdobra em passos e Stories.','Confira a regra e o exemplo de aceite sem perder a jornada de vista.'][i]
 })
-advance.onclick = () => {showLesson((current+1)%lessons.length); if(innerWidth <= 880) lesson.scrollIntoView({block:'start'})}
-showLesson(0)
+let current=0,confirmed=false
+function show(i,scroll){
+ current=i;confirmed=false
+ const [key,,heading,prompt,result,next]=steps[i]
+ Array.from(q('.trail').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
+ q('#lesson').innerHTML='<h3>'+heading+'</h3><p class="tag">Você pede ao agente</p><blockquote>“'+prompt+'”</blockquote><p class="tag">No Lab</p><p>'+result+'</p>'
+ q('#next').textContent=next+' →'
+ q('#compare').hidden=!!i
+ q('#compare').textContent='Ver confirmação ↗'
+ picture(q('#screen'),key)
+ if(scroll&&innerWidth<900)q('.scene').scrollIntoView({block:'start'})
+}
+steps.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>show(i,true);q('.trail').append(b)})
+q('#next').onclick=()=>show((current+1)%steps.length,true)
+q('#compare').onclick=()=>{confirmed=!confirmed;picture(q('#screen'),confirmed?'confirmado':'prototipo');q('#compare').textContent=confirmed?'Ver horários ↩':'Ver confirmação ↗'}
+show(0,false)
+const dialog=q('dialog')
+document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
+ const img=b.querySelector('img'),full=dialog.querySelector('img')
+ full.src=img.src;full.alt=img.alt;full.classList.remove('native')
+ dialog.showModal()
+ dialog.querySelector('div').scrollTo(0,0)
+})
+dialog.querySelector('img').onclick=e=>e.target.classList.toggle('native')
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
