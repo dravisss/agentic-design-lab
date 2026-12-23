@@ -171,6 +171,11 @@ test('Separação de projetos, instalação sem sobrescrita e compilação local
   exec('bin/adl.mjs', ['init', tmp, '--portable'])
   const cli = (args, input) =>
     JSON.parse(exec(path.join(dir, 'adl.mjs'), args, input))
+  const { version } = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url)))
+  for (const entry of ['adl.mjs', 'agentes/adl.mjs', path.join(dir, 'adl.mjs')]) {
+    assert.equal(exec(entry, ['--version']).trim(), version)
+    assert.ok(exec(entry, ['--help']).startsWith('Agentic Design Lab ' + version + ' ·'))
+  }
   assert.equal(cli(['context']).rounds.length, 0)
   cli(
     ['document', '-', 'Escopo'],

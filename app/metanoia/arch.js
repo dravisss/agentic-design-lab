@@ -34,7 +34,7 @@ let arVersions = null,
   arWide = false;
 const arFind = (id) => arVersions?.find((v) => v.id === id);
 const arMemo = () =>
-  JSON.parse(labStorage.getItem("legacyDemo-architecture-decisions") || "[]");
+  JSON.parse(labStorage.getItem(`${labEdition.legacyId}-architecture-decisions`) || "[]");
 function arRead() {
   if ($("#arTitle"))
     arDraft = {
@@ -158,11 +158,11 @@ function archPage() {
     (arBusy ? "Gerando e verificando…" : "Gerar com Archify") +
     "</button>" +
     (arError ? '<p role="alert">' + esc(arError) + "</p>" : "") +
-    "<small>O Archify cria uma versão local a partir das relações. Os dados do Projeto ficam intactos.</small></aside>";
+    `<small>O Archify cria uma versão local a partir das relações. Os dados do ${labEdition.legacyName} ficam intactos.</small></aside>`;
   return (
     '<div id="archlab"><div class="arr arbar">' +
     b("back", ic("ArrowLeft"), "", "Voltar") +
-    tag("Projeto · Arquitetura") +
+    tag(`${labEdition.legacyName} · Arquitetura`) +
     b("diagrams", "Diagramas de referência " + ic("ArrowUpRight")) +
     b("ar:history", ic("History") + "Decisões · " + arMemo().length) +
     (arVersions.length > 1
@@ -234,7 +234,7 @@ async function archAction(str) {
       "Uma narrativa, vários grupos",
       tag("Contexto documentado") +
         text(
-          "O mapa de arquitetura do Projeto descreve um campo de grupo em cada narrativa e uma coleção de grupos por projeto.",
+          `O mapa de arquitetura do ${labEdition.legacyName} descreve um campo de grupo em cada narrativa e uma coleção de grupos por projeto.`,
         ) +
         tag("Hipótese da rodada") +
         text(
@@ -296,7 +296,7 @@ async function archAction(str) {
     const reason = $("#arReason").value.trim();
     if (!reason) return archAction("ar:decide:" + key);
     labStorage.setItem(
-      "legacyDemo-architecture-decisions",
+      `${labEdition.legacyId}-architecture-decisions`,
       JSON.stringify([
         { date: new Date().toLocaleString("pt-BR"), id: key, text: reason },
         ...arMemo(),

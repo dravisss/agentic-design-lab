@@ -1,12 +1,10 @@
-const rlInitial=[];
 const rlNone = {
   id: "none",
   title: "Sem release",
   color: "#748092",
   description: "Stories ainda sem previsão de entrega.",
 };
-
-const rlStore = "legacyDemo-releases-v";
+const rlStore = `${labEdition.legacyId}-releases-v`;
 let rl = JSON.parse(labStorage.getItem(rlStore) || "null") || {
     list: rlInitial,
     moves: {},
@@ -17,7 +15,7 @@ let rl = JSON.parse(labStorage.getItem(rlStore) || "null") || {
   rlSeed,
   rlStory = "",
   rlCollapsed = new Set();
-rl.diagrams ??= [];
+rl.diagrams ??= rlExampleDiagrams;
 function releases() {
   return [...rl.list, rlNone];
 }
@@ -58,8 +56,8 @@ function scopeActive() {
   return (
     rlScope.id !== "all" ||
     rlScope.stage !== "all" ||
-    V.ids !== null ||
-    V.rs.length > 0
+    storyMap.state.ids !== null ||
+    storyMap.state.rs.length > 0
   );
 }
 function rlIncludes(t, stage = rlScope.stage) {
@@ -75,14 +73,14 @@ function rlIncludes(t, stage = rlScope.stage) {
   );
 }
 function scopedStories(stage = rlScope.stage) {
-  const minimum = nativePlanEnabled() && V.label === "Primeiro ensaio";
-  const allowed = !minimum && V.ids && new Set(V.ids);
+  const minimum = nativePlanEnabled() && storyMap.state.label === "Primeiro ensaio";
+  const allowed = !minimum && storyMap.state.ids && new Set(storyMap.state.ids);
   return allStories().filter(
     (t) =>
       rlIncludes(t, stage) &&
       (!minimum || t.minimum) &&
       (!allowed || allowed.has(t.id)) &&
-      (!V.rs.length || V.rs.includes(t.release)),
+      (!storyMap.state.rs.length || storyMap.state.rs.includes(t.release)),
   );
 }
 const rlStep = (j, s) => scopedStories().filter((t) => t.j === j && t.s === s);
@@ -275,8 +273,8 @@ function rlCompare(id, other) {
 }
 function rlOpen(id) {
   if (nativePlanEnabled()) {
-    V.selected = id;
-    vHighlight();
+    storyMap.state.selected = id;
+    storyMap.highlight();
     return record8(id);
   }
   const t = rlStoryBy(id);
@@ -292,8 +290,8 @@ function rlOpen(id) {
   detailOpen = false;
   if ($("#smPlane")) smSetFocus(t.j);
   inspectStory(id);
-  if (isVista()) {
-    vInspect(t);
+  if (storyMap.isActive()) {
+    storyMap.inspect(t);
     auditStoryOpened(id);
   }
   document
@@ -446,15 +444,15 @@ function releaseAction(str) {
     return;
   }
   if (op === "select" || op === "clear") {
-    V.rs = [];
-    V.ids = null;
-    V.label = "";
+    storyMap.state.rs = [];
+    storyMap.state.ids = null;
+    storyMap.state.label = "";
   }
   if (op === "select") {
     if (nativePlanEnabled() && id !== "all") {
       const matches = allStories().filter((t) => t.release === id);
       const story = matches.find((t) => t.j === M.focus && t.primary) || matches.find((t) => t.primary) || matches[0];
-      return vApply({ j: story?.j ?? M.focus, s: story?.s ?? V.s, layers: V.layers, scope: id, level: 2 });
+      return storyMap.apply({ j: story?.j ?? M.focus, s: story?.s ?? storyMap.state.s, layers: storyMap.state.layers, scope: id, level: 2 });
     }
     rlScope.id = id;
     rlCollapsed.delete(id);

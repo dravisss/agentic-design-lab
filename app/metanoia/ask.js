@@ -5,7 +5,7 @@ const askExamples = [
   "E se uma narrativa pertencer a vários agrupamentos?",
   "Análise visual sem escolha de design",
 ];
-const askKey = "legacyDemo-v-investigacoes";
+const askKey = `${labEdition.legacyId}-v-investigacoes`;
 let askSaved = [],
   askResult,
   askQuery = "";
@@ -82,7 +82,7 @@ function askParse(raw) {
     }
     return screenCache.get(t.screen);
   };
-  const ctx = vSnapshot();
+  const ctx = storyMap.snapshot();
   consume(
     /(?:n?est[ae]|n?ess[ae]|d[ea]st[ae]|dess[ae]|dessa) jornada(?: atual)?\b/g,
     "Jornada · " + paths[ctx.j][0],
@@ -391,7 +391,7 @@ function askHome() {
     tag("Experimente") +
     b(
       "ask:step",
-      esc("Neste passo · " + paths[M.focus][5][vSnapshot().s]?.[1]) +
+      esc("Neste passo · " + paths[M.focus][5][storyMap.snapshot().s]?.[1]) +
         ic("ArrowRight"),
       "askExample",
     ) +
@@ -436,13 +436,13 @@ async function askAction(str) {
   };
   if (op === "step") return reopen("Stories deste passo");
   if (op === "example") return reopen(askExamples[k]);
-  if (op === "get") return vApply(askSaved[k].snap);
+  if (op === "get") return storyMap.apply(askSaved[k].snap);
   if (op === "remove") {
     askSaved.splice(+k, 1);
     labStorage.setItem(askKey, JSON.stringify(askSaved));
     return askOpen();
   }
-  const snap = op === "now" || op === "copy" ? vSnapshot() : askResult?.snap;
+  const snap = op === "now" || op === "copy" ? storyMap.snapshot() : askResult?.snap;
   if (op === "store" || op === "now") {
     show(
       "Salvar recorte",
@@ -462,7 +462,7 @@ async function askAction(str) {
     return;
   }
   if (op === "copy" || op === "link") {
-    const url = vShare(snap);
+    const url = storyMap.share(snap);
     reopen(askQuery);
     try {
       await navigator.clipboard.writeText(url);
@@ -477,7 +477,7 @@ async function askAction(str) {
     return;
   }
   if (snap) {
-    vApply(snap);
+    storyMap.apply(snap);
     if (op === "design" || op === "arch") {
       daState.tab = op === "design" ? "interfaces" : "arch";
       act("design");

@@ -1,0 +1,7 @@
+{
+  "legacyId": "legacyDemo",
+  "legacyName": "Projeto",
+  "methodId": "legacy-method",
+  "demoEnabled": false,
+  "isolationLabel": "Exemplo privado"
+}

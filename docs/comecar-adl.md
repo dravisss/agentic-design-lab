@@ -4,7 +4,7 @@ Para manter links estáveis e ativar só o projeto solicitado, consulte o [ADL M
 
 Entregue ao agente o caminho da pasta [agentes/](../agentes/AGENTS.md) e a tarefa. Para evoluir o plano, consulte [objetos e relações](objetos.md). Para administrar a instalação, consulte [atualização e recuperação](recuperacao.md).
 
-Use este roteiro quando a pessoa pedir um projeto novo com visão, Papéis, Jobs, Jornadas, Passos e Stories. O modelo e as instruções desta página cobrem a gravação e a conferência pela CLI. O checkout local completo usa Node.js 22+, Python 3, PostgreSQL e o runtime `metanoiadocs-lab` já preparado.
+Use este roteiro quando a pessoa pedir um projeto novo com visão, Papéis, Jobs, Jornadas, Passos e Stories. O modelo e as instruções desta página cobrem a gravação e a conferência pela CLI. O checkout local completo usa Node.js 22.13 ou posterior, Python 3, PostgreSQL e o runtime preparado em `runtime/metanoiadocs-lab/`.
 
 ## Escreva a primeira fatia
 

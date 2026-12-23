@@ -1,7 +1,7 @@
 // The tree is a projection of the document graph. Favorites belong to the
 // Metanoia user. Reading history and expanded sections belong to this browser.
 (() => {
-  const storage = "legacyDemo.viii.recent";
+  const storage = `${labEdition.legacyId}.viii.recent`;
   let recent = [];
   try {
     recent = JSON.parse(labStorage.getItem(storage) || "[]").filter(

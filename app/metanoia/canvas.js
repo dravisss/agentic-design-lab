@@ -1,3 +1,21 @@
+const V = {
+  rs: [],
+  ids: null,
+  label: "",
+  layers: false,
+  perspective: false,
+  quiet: false,
+  s: 2,
+  level: 2,
+  open: "",
+  camera: { x: 0, y: 0, z: 1 },
+  space: 1,
+  tilt: 0.72,
+  selected: "",
+  pin: null,
+  group: "release",
+};
+
 // Keep the record ids in the document. Numeric coordinates only exist during layout.
 const mapBlock = new URLSearchParams(location.search).has("block");
 const mapSlices = [
@@ -35,58 +53,12 @@ function indexCanvas() {
 function mapJourney(j=M.focus) {
   return !nativePlanEnabled() ? 'journey-'+j : linkedJourneys[j]?.record.id;
 }
-function mapRoute(route,params) {
-  const journey = params.get('jornada');
-  const index = paths.findIndex((_,i)=>mapJourney(i)===journey);
-  const j = index>=0 ? index : 0;
-  const item = linkedJourneys[j];
-  const step = params.get("passo");
-  const story = params.get("story") || "";
-  const matches = item?.steps.findIndex(x => x.record.id === step &&
-    (!story || x.stories.some(entry => entry.record.id === story))) ?? -1;
-  const s = matches >= 0 ? matches : item?.steps.findIndex(x => x.stories.some(entry => entry.record.id === story)) ?? -1;
-  const only = params.get("recorte")==="minimo";
-  const selected = s >= 0 ? story : "";
-  vApply({j,s:Math.max(0,s),layers:route==="camadas",level:2,selected,
-    ids:only && item ? [...item.minimum] : null,label:only?"Primeiro ensaio":""});
-  if (V.selected) {
-    const control = [...document.querySelectorAll(V.layers ? ".vMark" : ".vRead")]
-      .find(el => el.dataset.a === "v:story:" + V.selected && el.closest(".vCell")?.dataset.step === String(V.s));
-    control?.focus({preventScroll:true});
-    rlOpen(V.selected);
-  }
-  return true;
-}
-function mapNotify() {
-  if (!isVista() || !paths.length) return;
-  const journey = mapJourney();
-  if (nativePlanEnabled()) Object.assign(nativePlanSelection,{journey,step:"",story:"",only:V.label==="Primeiro ensaio"});
-  if (mapBlock && window.parent !== window)
-    window.parent.postMessage({type:"adl:map-view",mode:V.layers?"camadas":"stories",journey},location.origin);
-}
 function mapBand(t) {
   return mapUsesSlices() ? mapSlices[t.minimum ? 0 : 1] : rlBy(t.release);
 }
 function mapLabel(t) {
   return !nativePlanEnabled() ? rlName(t.release) : mapBand(t)?.title || "Sem release";
 }
-function mapToggleMinimum() {
-  const only = V.label === "Primeiro ensaio";
-  V.ids = only ? null : [...new Set(stories8.filter(t => t.minimum).map(t => t.id))];
-  V.label = only ? "" : "Primeiro ensaio";
-  if (mapUsesSlices()) V.group = "release";
-  vReset();
-  return render();
-}
-function mapFilter() {
-  if (mapUsesSlices()) return mapToggleMinimum();
-  if (!rl.list.length) return record8("db-releases");
-  return show("Releases",releases().map(r=>row("v:toggle:"+r.id,r.title,
-    [r.state, mapCount(stories8.filter(t=>t.release===r.id))].filter(Boolean).join(" · "),
-    V.rs.includes(r.id)?"CircleCheck":"CircleDot")).join("")+
-    b("rec:db-releases",ic("Database")+"Base de Releases")+b("v:clear","Limpar filtros"));
-}
-
 function mapStatus() {
   const stories = scopedStories("all").filter(t => V.level === 0 || t.j === M.focus);
   const count = new Map();
@@ -185,4 +157,9 @@ function mapStatusSettings() {
 
 function mapCount(entries) {
   return rlCount(new Set(entries.map(t=>t.id)).size);
+}
+
+export {
+  V, indexCanvas, linkedJourneys, mapBand, mapBlock, mapCount, mapHasMinimum,
+  mapJourney, mapLabel, mapSlices, mapStatus, mapStatusLabel, mapStatusSettings, mapUsesSlices,
 }

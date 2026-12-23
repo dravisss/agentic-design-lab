@@ -100,7 +100,7 @@ async function kbStart() {
   await initObjects9();
   setInterval(async () => {
     if (window.adlProjectStopped) return;
-    if (kbBusy || (!kbArea() && !isVista() && !["journey-flow", "board", "interface-versions"].includes(pos.p)) || kbDrag || $("dialog").open)
+    if (kbBusy || (!kbArea() && !storyMap.isActive() && !["journey-flow", "board", "interface-versions"].includes(pos.p)) || kbDrag || $("dialog").open)
       return;
     try {
       const next = await kbApi("?revision=" + KB.revision);
@@ -473,7 +473,7 @@ async function kbLoadHtml(host, url, { legacy = false } = {}) {
     if (!frame.isConnected) return;
     const policy = '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; script-src \'unsafe-inline\' blob:; style-src \'unsafe-inline\'; img-src data: blob:; font-src data:; form-action \'none\'; base-uri \'none\'">';
     // The outer frame's restriction is inherited by its descendants. Existing
-    // Projeto previews used an extra sandbox when mounted as standalone HTML.
+    // Legacy previews used an extra sandbox when mounted as standalone HTML.
     const content = legacy ? html.replace('sandbox:"allow-scripts",srcDoc:', 'srcDoc:') : html;
     const markup = content.replace(/^\s*<!doctype[^>]*>/i, "");
     const head = /^([\s\S]*?<head\b[^>]*>)/i;

@@ -9,7 +9,7 @@ const daState = {
   page: 1,
 };
 try {
-  daState.extra = JSON.parse(labStorage.getItem("legacyDemo-library-4") || "[]");
+  daState.extra = JSON.parse(labStorage.getItem(`${labEdition.legacyId}-library-4`) || "[]");
 } catch {}
 const daDisc = [
   ["marca", "Gráfico", "Palette"],
@@ -31,7 +31,7 @@ const daTypes = [
 const daDocuments = [
   [
     "Mapa de arquitetura",
-    "Fluxo de dados, serviços e pontos de entrada do Projeto.",
+    `Fluxo de dados, serviços e pontos de entrada do ${labEdition.legacyName}.`,
     "architecture-map.md",
   ],
   [
@@ -144,7 +144,7 @@ function daDesign() {
       '<div class="daBrand"><div>' +
       tag("Brandbook · escolha registrada") +
       h(choice.title) +
-      text("Identidade do Projeto, aplicações da marca e linguagem visual.") +
+      text(`Identidade do ${labEdition.legacyName}, aplicações da marca e linguagem visual.`) +
       b("open:" + choice.id, "Abrir brandbook" + ic("ArrowUpRight"), "solid") +
       "</div>" +
       b("open:" + choice.id, thumb(choice), "daCover", "Abrir brandbook") +
@@ -508,7 +508,7 @@ function daLibrary() {
     entries.filter((v) => v.type === a.book && v.group).map((v) => v.group),
   );
   return (
-    tag("Biblioteca · Projeto") +
+    tag(`Biblioteca · ${labEdition.legacyName}`) +
     daHeading(
       daTypes.find((t) => t[0] === a.book)[1],
       "area:add",
@@ -627,7 +627,7 @@ function areasAction(str) {
         };
       if (!v.t) return;
       a.extra.unshift(v);
-      labStorage.setItem("legacyDemo-library-4", JSON.stringify(a.extra));
+      labStorage.setItem(`${labEdition.legacyId}-library-4`, JSON.stringify(a.extra));
       a.book = type;
       a.reader = v.id;
       a.q = a.filter = "";

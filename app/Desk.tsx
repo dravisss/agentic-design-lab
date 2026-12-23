@@ -2,7 +2,7 @@ import { Thumbnail } from './Library'
 import { Production } from './Production'
 import { useEffect, useState, useRef } from 'react'
 import { prefix, currentId } from './Projects'
-import { linked, screenOf, selection, visibleRounds } from '../lib/lens.mjs'
+import { linked, screenOf, selection, visibleRounds } from '#adl/classico/lens'
 import {
   ArrowRight,
   ArrowLeft,

@@ -166,7 +166,7 @@ function overviewLayout() {
     x: 405,
     y: 405,
     id: "root",
-    t: "Projeto",
+    t: labEdition.legacyName,
     d:
       distinct(scopedStories().map((t) => t.j)).length +
       " jornadas · " +
@@ -249,7 +249,7 @@ function layout() {
     -1,
     -gap,
     top / 2,
-    "Projeto",
+    labEdition.legacyName,
     distinct(scopedStories().map((t) => t.j)).length +
       " jornadas · " +
       rlCount(scopedStories().length),
@@ -678,14 +678,14 @@ function mountAtlas() {
   if (M.filters) layerPanel();
 }
 function closeInspect() {
-  const storyOpen = isVista() && !!V.selected && !$("#inspect")?.hidden;
-  if (isVista()) vClose();
+  const storyOpen = storyMap.isActive() && !!storyMap.state.selected && !$("#inspect")?.hidden;
+  if (storyMap.isActive()) storyMap.close();
   detailOpen = false;
   if ($("#inspect")) $("#inspect").hidden = true;
   document.querySelector(".mn.sel")?.classList.remove("sel");
   if (storyOpen) {
-    V.selected = "";
-    vHighlight();
+    storyMap.state.selected = "";
+    storyMap.highlight();
     auditSyncView();
     auditRestoreOrigin(auditInspectorOrigin, $(".vStep.vPicked") || $("#vPlane"));
     auditInspectorOrigin = null;

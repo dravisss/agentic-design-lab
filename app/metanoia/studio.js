@@ -1,4 +1,4 @@
-let studyKey = "legacyDemo-integral",
+let studyKey = `${labEdition.legacyId}-integral`,
   versionMode = "study",
   mobilePreview = false;
 function thumb(r) {

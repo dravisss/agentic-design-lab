@@ -25,7 +25,7 @@ const capNames = [
   "Gestão do perfil",
 ];
 const chapters = [
-  ["O produto", "Por que existe o Projeto e onde termina seu escopo?"],
+  ["O produto", `Por que existe o ${labEdition.legacyName} e onde termina seu escopo?`],
   ["Pessoas e necessidades", "Quem precisa avançar e em que circunstâncias?"],
   ["Pesquisa", "Que evidências sustentam as decisões de design?"],
   ["Experiência", "Como acompanhar uma fala até a síntese?"],
@@ -78,7 +78,7 @@ const strands = [
     "Da fala ao achado",
     "Como manter contexto e desacordo na síntese?",
     [
-      "legacyDemo-integral",
+      `${labEdition.legacyId}-integral`,
       "mapa-investigar-evidencias",
       "origem-fala",
       "ressalva",
@@ -306,7 +306,7 @@ function chapter(i) {
       )
       .join("") +
     "</aside><article>" +
-    tag("Projeto　 /　 Capítulo " + num(i)) +
+    tag(`${labEdition.legacyName}　 /　 Capítulo ` + num(i)) +
     "<h1>" +
     name +
     '</h1><p class="lead">' +
@@ -349,7 +349,7 @@ function diagramPage(k) {
           "</option>",
       )
       .join("") +
-    "</select><small>Archify · Projeto · revisão " +
+    `</select><small>Archify · ${labEdition.legacyName} · revisão ` +
     d.revision.slice(0, 10) +
     "</small>" +
     b("wide", ic("Maximize"), "", "Alternar foco") +
@@ -362,7 +362,7 @@ function diagramPage(k) {
 }
 function folio() {
   return (
-    start("Acervo", "Coleções do Projeto") +
+    start("Acervo", `Coleções do ${labEdition.legacyName}`) +
     '<div class="collections">' +
     [
       [
@@ -449,9 +449,9 @@ function researchExtra(v) {
 function assist() {
   show(
     "Explorar perguntas",
-    tag("Três perguntas sobre o Projeto") +
+    tag(`Três perguntas sobre o ${labEdition.legacyName}`) +
       text(
-        "Escolha uma pergunta para reunir registros do Projeto neste recorte temporário.",
+        `Escolha uma pergunta para reunir registros do ${labEdition.legacyName} neste recorte temporário.`,
       ) +
       [
         "Onde perdemos a origem de uma fala?",
@@ -464,7 +464,7 @@ function assist() {
 }
 function answer(i) {
   const ids = [
-    ["origem-fala", "ressalva", "legacyDemo-integral"],
+    ["origem-fala", "ressalva", `${labEdition.legacyId}-integral`],
     ["critica-quatro-modos", "estudos-groups-antes-07"],
     ["estudos-groups-antes-07", "instrumento-escala"],
   ][i];
@@ -501,7 +501,7 @@ function answer(i) {
       .join("") +
     diagramListFor(i === 2 ? "erd" : "dataflow") +
     link(
-      "study:" + (i ? "estudos-groups-antes-07" : "legacyDemo-integral"),
+      "study:" + (i ? "estudos-groups-antes-07" : `${labEdition.legacyId}-integral`),
       "Experimentar na Mesa",
     )
   );

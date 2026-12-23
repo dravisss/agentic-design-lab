@@ -1,0 +1,38 @@
+[
+  {
+    "id": "release-agenda-unica",
+    "title": "Agenda única",
+    "outcome": "Cliente e recepção compartilham a mesma agenda: duas pessoas disputando o mesmo horário terminam com uma única reserva confirmada, e a recepção não consegue encaixar um serviço que sobrepõe parte de outro.",
+    "success": "Com Lia e Ana confirmando 18h no mesmo instante e a recepção tentando 18h30: zero sobreposições na agenda de Bia; exatamente uma confirmação para 18h; a outra cliente vê a disponibilidade atualizada e, quando a grade oferece 19h, confirma 19h sem reescolher serviço nem profissional; a recepção recebe recusa e só vê 18h45 se estiver livre. Sem alternativa livre, o resultado esperado é 'sem horário hoje', não uma reserva inventada.",
+    "stories": [
+      "story-servico",
+      "story-livres",
+      "story-reserva",
+      "story-retomada",
+      "story-agenda-recepcao",
+      "story-sobreposicao-parcial"
+    ]
+  },
+  {
+    "id": "release-balcao-completo",
+    "title": "Balcão sem beco",
+    "outcome": "Cliente e recepção sabem o que fazer quando hoje não há vaga ou quando um atendimento é cancelado, sem furar a agenda.",
+    "success": "Com a agenda de Bia cheia, a cliente vê o primeiro horário de amanhã às 9h mantendo corte e Bia selecionados; depois de cancelado o corte das 18h, a vaga das 18h às 18h45 volta a aparecer livre e pode ser reservada.",
+    "stories": [
+      "story-sem-vagas",
+      "story-cancelar-libera"
+    ]
+  },
+  {
+    "id": "release-leitura-equipe",
+    "title": "Leitura e decisão da equipe",
+    "outcome": "A profissional confere o próprio dia e responde se um encaixe cabe; a gestão lê a ocupação da semana e fecha um turno ocioso sem depender da recepção.",
+    "success": "Bia vê o corte das 18h às 18h45 e o próximo atendimento às 19h30, responde que 18h45–19h30 é a única faixa que comporta um encaixe de 45 min e, sem faixa livre, diz que não cabe hoje. A ocupação mostra 5 cortes reservados e 3 faixas livres na terça; a gestão fecha o turno após as 18h45 quando não há reserva nele e o fechamento é recusado se houver reserva.",
+    "stories": [
+      "story-meu-dia",
+      "story-responder-encaixe",
+      "story-ocupacao-semana",
+      "story-fechar-turno"
+    ]
+  }
+]

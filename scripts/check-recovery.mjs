@@ -83,11 +83,17 @@ try {
   assert.equal(project('parar', restored.id).estado, 'parado')
   assert.equal(project('iniciar', created.id).estado, 'pronto')
   assert.deepEqual(await snapshot(link), expected)
+  const launcher = join(original, 'metanoia-local', 'Abrir Design Lab.command')
+  const customized = readFileSync(launcher, 'utf8') + '\n# Lembrete do proprietário.\n'
+  writeFileSync(launcher, customized)
+  const preserved = project('atualizar', created.id, join(root, 'personalizado.zip'))
+  assert.equal(preserved.lancadorAtualizado, false)
+  assert.equal(readFileSync(launcher, 'utf8'), customized)
   console.log(JSON.stringify({ anterior: created.versao, atual: updated.versao, paginas: restored.paginas,
     documentos: restored.documentos, anexos: restored.anexos, versoes: restored.versoes,
     checkpoint: expected.checkpoint, evidencia: expected.version,
     verificado: ['atualização', 'restauração', 'árvore e vínculos', 'anexo', 'histórico',
-      'isolamento', 'arquivo truncado', 'recusa de sobrescrita'] }, null, 2))
+      'isolamento', 'arquivo truncado', 'recusa de sobrescrita', 'lançador personalizado preservado'] }, null, 2))
 } finally {
   const entries = existsSync(registry) ? JSON.parse(readFileSync(registry)) : []
   for (const entry of entries) project('parar', entry.id)

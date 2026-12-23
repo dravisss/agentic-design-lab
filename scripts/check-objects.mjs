@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
 
 const cli = fileURLToPath(new URL('../adl.mjs', import.meta.url))
 const origin = process.argv[2]

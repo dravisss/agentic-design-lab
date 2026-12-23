@@ -1,4 +1,3 @@
-const paths=[], routes=[], events=[];
 const layers = [
   "Intenção",
   "Jornada",

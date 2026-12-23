@@ -1,6 +1,6 @@
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
-import { wikiClient } from '../lib/wiki-client.mjs'
+import { wikiClient } from '../lib/wiki/wiki-client.mjs'
 
 const origin = process.argv[2]
 const client = wikiClient(origin)

@@ -2,7 +2,7 @@
 
 Planeje um produto digital com seu agente. No navegador, veja de onde veio uma Story, experimente uma tela e recupere o motivo de uma escolha. O conteúdo fica no seu ambiente, com uma base por projeto.
 
-**[Baixar o kit](https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.5/agentic-design-lab-0.1.0-beta.5.zip)** · [Guia de instalação](docs/instalar.md) · [Apresentação interativa](https://dravisss.github.io/agentic-design-lab/)
+**[Baixar o kit](https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.9/agentic-design-lab-0.1.0-beta.9.zip)** · [Guia de instalação](docs/instalar.md) · [Apresentação interativa](https://dravisss.github.io/agentic-design-lab/)
 
 ## Experimente em um projeto novo
 

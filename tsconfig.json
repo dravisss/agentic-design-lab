@@ -9,5 +9,5 @@
     "resolveJsonModule": true,
     "noEmit": true
   },
-  "include": ["app/*.tsx", "templates/react/*.tsx", "templates/react/*.d.ts"]
+  "include": ["apps/lab-classico/*.tsx", "app/*.tsx", "templates/react/*.tsx", "templates/react/*.d.ts"]
 }

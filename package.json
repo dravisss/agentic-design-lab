@@ -1,11 +1,14 @@
 {
   "name": "agentic-design-lab",
-  "version": "0.1.0-beta.5",
+  "version": "0.1.0-beta.9",
   "license": "MIT",
   "type": "module",
   "description": "Laboratório local de design e prototipagem para agentes e pessoas",
   "engines": {
     "node": ">=22.13.0"
+  },
+  "imports": {
+    "#adl/classico/lens": "./lib/classico/lens.mjs"
   },
   "bin": {
     "adl": "bin/adl.mjs"
@@ -36,7 +39,7 @@
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "prepack": "npm run build",
+    "prepack": "node scripts/build.mjs --prepack",
     "start": "node bin/adl.mjs serve",
     "demo": "node scripts/demo.mjs",
     "test": "npm run build && node --test tests/*.test.mjs",

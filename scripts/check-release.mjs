@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
 
 const kit = fileURLToPath(new URL('..', import.meta.url))
 const workspace = process.argv[2] && resolve(process.argv[2])

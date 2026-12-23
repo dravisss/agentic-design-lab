@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
 
 const requireFromFork = createRequire(resolve(metanoiaRuntime(), 'server/package.json'))
 const load = name => import(pathToFileURL(requireFromFork.resolve(name)).href)

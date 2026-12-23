@@ -11,3 +11,6 @@ Abrir ADL.command
 *.zip
 *.tgz
 __pycache__/
+# Fixtures distribuídas e evidência pública de exemplo.
+!site/studio-flora.zip
+!exemplos/studio-flora/teste.log

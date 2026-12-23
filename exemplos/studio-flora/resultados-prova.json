@@ -1,0 +1,325 @@
+{
+  "titulo": "Prova concorrente — Studio Flora (exemplo público fictício)",
+  "gerado_em": "2026-12-23T16:16:33+00:00",
+  "comando": "python3 prova.py",
+  "ambiente": {
+    "python": "3.14.3",
+    "sqlite": "3.53.1",
+    "plataforma": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "journal_mode_depois": "wal",
+    "execucao": "threads Python com threading.Barrier + ThreadPoolExecutor; conexões SQLite separadas; arquivo temporário"
+  },
+  "resumo": {
+    "testes": 9,
+    "aprovados": 9,
+    "falhas": 0
+  },
+  "testes": [
+    {
+      "id": "antes_inicio_identico",
+      "titulo": "Restrição antiga por início idêntico: só uma reserva às 18h",
+      "tipo": "falha_anterior",
+      "cenario": "20 rodadas com barreira: Lia e Ana pedem Bia em 2026-12-23 18:00; INSERT OR IGNORE em UNIQUE(profissional, horario), como ../conflito.py.",
+      "rodadas": 20,
+      "observado": {
+        "rodadas_com_exatamente_uma_reserva": 20,
+        "exemplo_reservas": [
+          {
+            "cliente": "Lia",
+            "profissional": "Bia",
+            "horario": "2026-12-23 18:00"
+          }
+        ],
+        "leitura": "A restrição antiga cobre início idêntico. Isso não prova a regra de duração."
+      },
+      "passou": true
+    },
+    {
+      "id": "antes_sobreposicao_parcial",
+      "titulo": "Falha anterior: 18h e 18h30 geram duas reservas sobrepostas",
+      "tipo": "falha_anterior",
+      "cenario": "20 rodadas concorrentes com barreira: Lia pede Bia 18:00 e Ana pede Bia 18:30. O UNIQUE(profissional, horario) compara só o início exato.",
+      "rodadas": 20,
+      "observado": {
+        "rodadas_com_duas_reservas": 20,
+        "rodadas_com_sobreposicao": 20,
+        "exemplo_reservas": [
+          {
+            "cliente": "Lia",
+            "profissional": "Bia",
+            "horario": "2026-12-23 18:00"
+          },
+          {
+            "cliente": "Ana",
+            "profissional": "Bia",
+            "horario": "2026-12-23 18:30"
+          }
+        ],
+        "sobreposicao_minutos": 15,
+        "disponibilidade_ingenua_depois_de_lia_18h": [
+          "2026-12-23 18:30",
+          "2026-12-23 19:00",
+          "2026-12-23 19:30"
+        ],
+        "leitura": "A reserva de 18h ocupa [18:00, 18:45). Ana em 18:30 ocupa [18:30, 19:15). Os inícios são diferentes, então o UNIQUE antigo deixa passar as duas; a disponibilidade ingênua também oferece 18:30 como livre."
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_disputa_atomica_2",
+      "titulo": "Solução atômica: Lia e Ana disputam 18h, só uma confirma",
+      "tipo": "solucao",
+      "cenario": "30 rodadas com barreira de 2 threads, conexões SQLite distintas, BEGIN IMMEDIATE e gatilho de sobreposição; Lia pede pelo autoatendimento e Ana pela recepção, ambas Bia 18:00.",
+      "rodadas": 30,
+      "observado": {
+        "rodadas_com_uma_confirmada_e_um_conflito": 30,
+        "vencedores_observados": {
+          "Lia": 13,
+          "Ana": 17
+        },
+        "exemplo_resultados": [
+          {
+            "resultado": "conflito",
+            "motivo": "sobreposicao"
+          },
+          {
+            "resultado": "confirmada",
+            "id": 1,
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45"
+          }
+        ],
+        "leitura": "O vencedor varia com a ordem real de aquisição do lock; o total confirmado é sempre 1."
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_disputa_atomica_8",
+      "titulo": "Solução atômica sob mais concorrência: 8 pedidos, 1 confirmação",
+      "tipo": "solucao",
+      "cenario": "15 rodadas com barreira de 8 threads pedindo Bia 18:00; espera-se 1 confirmada, 7 conflitos e 1 reserva ativa.",
+      "rodadas": 15,
+      "observado": {
+        "rodadas_com_uma_confirmada_e_sete_conflitos": 15,
+        "clientes_por_rodada": [
+          "Lia",
+          "Ana",
+          "Carla",
+          "Duda",
+          "Eva",
+          "Fabi",
+          "Gaby",
+          "Helô"
+        ]
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_sobreposicao_parcial",
+      "titulo": "Sobreposição parcial rejeitada (18h15 e 18h30 contra 18h)",
+      "tipo": "solucao",
+      "cenario": "Lia confirma Bia 18:00 (fim 18:45). Ana tenta 18:15 e Carla tenta 18:30, sequencialmente e depois em 20 rodadas concorrentes Lia 18:00 vs Ana 18:15.",
+      "rodadas": 20,
+      "observado": {
+        "sequencial_18_15": {
+          "resultado": "conflito",
+          "motivo": "sobreposicao"
+        },
+        "sequencial_18_30": {
+          "resultado": "conflito",
+          "motivo": "sobreposicao"
+        },
+        "disponibilidade_apos_18h_em_grade_15min": [
+          "2026-12-23 18:45",
+          "2026-12-23 19:00",
+          "2026-12-23 19:15",
+          "2026-12-23 19:30"
+        ],
+        "rodadas_concorrentes_com_uma_so": 20,
+        "exemplo_concorrente": [
+          {
+            "resultado": "conflito",
+            "motivo": "sobreposicao"
+          },
+          {
+            "resultado": "confirmada",
+            "id": 47,
+            "inicio": "2026-12-23 18:15",
+            "fim": "2026-12-23 19:00"
+          }
+        ]
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_borda_contigua",
+      "titulo": "Borda contígua aceita; 1 minuto de sobreposição rejeitado",
+      "tipo": "solucao",
+      "cenario": "Lia 18:00–18:45; Ana tenta 18:45–19:30 (encostada depois) e Carla 17:15–18:00 (encostada antes). Duda tenta 18:44–19:29. Também se testa fim < início direto no banco.",
+      "rodadas": 1,
+      "observado": {
+        "resultado_ana_18_45": {
+          "resultado": "confirmada",
+          "id": 68,
+          "inicio": "2026-12-23 18:45",
+          "fim": "2026-12-23 19:30"
+        },
+        "resultado_carla_17_15": {
+          "resultado": "confirmada",
+          "id": 69,
+          "inicio": "2026-12-23 17:15",
+          "fim": "2026-12-23 18:00"
+        },
+        "resultado_duda_18_44": {
+          "resultado": "conflito",
+          "motivo": "sobreposicao"
+        },
+        "reservas_confirmadas_bia": [
+          {
+            "cliente": "Carla",
+            "inicio": "2026-12-23 17:15",
+            "fim": "2026-12-23 18:00"
+          },
+          {
+            "cliente": "Lia",
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45"
+          },
+          {
+            "cliente": "Ana",
+            "inicio": "2026-12-23 18:45",
+            "fim": "2026-12-23 19:30"
+          }
+        ],
+        "erro_intervalo_invertido": "CHECK constraint failed: fim > inicio"
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_outra_profissional",
+      "titulo": "Outra profissional: mesmo horário com Bia e Nina é aceito",
+      "tipo": "solucao",
+      "cenario": "Lia confirma Bia 18:00; Ana confirma Nina 18:00 no mesmo salão.",
+      "rodadas": 1,
+      "observado": {
+        "reserva_bia": {
+          "cliente": "Lia",
+          "inicio": "2026-12-23 18:00",
+          "fim": "2026-12-23 18:45"
+        },
+        "reserva_nina": {
+          "cliente": "Ana",
+          "inicio": "2026-12-23 18:00",
+          "fim": "2026-12-23 18:45"
+        },
+        "reservas_confirmadas_bia": 1,
+        "reservas_confirmadas_nina": 1
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_cancelamento",
+      "titulo": "Cancelamento libera o horário, mantém histórico e barra reativação sobreposta",
+      "tipo": "solucao",
+      "cenario": "Lia confirma Bia 18:00; Ana tenta cancelar (não autorizada); Lia cancela; cancelar de novo é idempotente; Ana reserva Bia 18:00; tentativa de reativar a antiga é rejeitada.",
+      "rodadas": 1,
+      "observado": {
+        "cancelamento_por_ana": {
+          "resultado": "nao_autorizada"
+        },
+        "cancelamento_por_lia": {
+          "resultado": "cancelada",
+          "id": 72
+        },
+        "segundo_cancelamento": {
+          "resultado": "ja_cancelada",
+          "id": 72
+        },
+        "nova_reserva_ana": {
+          "resultado": "confirmada",
+          "id": 73,
+          "inicio": "2026-12-23 18:00",
+          "fim": "2026-12-23 18:45"
+        },
+        "historico": [
+          {
+            "id": 72,
+            "cliente": "Lia",
+            "profissional_id": "bia",
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45",
+            "status": "cancelada",
+            "chave_idempotencia": "canc-lia",
+            "canal": "autoatendimento"
+          },
+          {
+            "id": 73,
+            "cliente": "Ana",
+            "profissional_id": "bia",
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45",
+            "status": "confirmada",
+            "chave_idempotencia": "canc-ana",
+            "canal": "recepcao"
+          }
+        ],
+        "erro_reativacao": "CONFLITO_AGENDA",
+        "status_final_lia": "cancelada"
+      },
+      "passou": true
+    },
+    {
+      "id": "depois_repeticao_segura",
+      "titulo": "Repetição segura: mesma chave devolve a mesma reserva, sem duplicar",
+      "tipo": "solucao",
+      "cenario": "Sequencial: repetir o mesmo pedido com chave idem-1 devolve a reserva original; reusar a chave com outro horário é recusado. Concorrente: 20 rodadas de duas requisições simultâneas com a mesma chave e mesmo payload.",
+      "rodadas": 20,
+      "observado": {
+        "primeira": {
+          "resultado": "confirmada",
+          "id": 74,
+          "inicio": "2026-12-23 18:00",
+          "fim": "2026-12-23 18:45"
+        },
+        "repeticao_sequencial": {
+          "resultado": "repetida",
+          "id": 74,
+          "inicio": "2026-12-23 18:00",
+          "fim": "2026-12-23 18:45",
+          "status": "confirmada"
+        },
+        "chave_reutilizada_com_outro_horario": {
+          "resultado": "erro_chave_idempotencia",
+          "id": 74,
+          "motivo": "payload_diferente"
+        },
+        "rodadas_concorrentes_com_uma_reserva": 20,
+        "exemplo_concorrente": [
+          {
+            "resultado": "repetida",
+            "id": 75,
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45",
+            "status": "confirmada"
+          },
+          {
+            "resultado": "confirmada",
+            "id": 75,
+            "inicio": "2026-12-23 18:00",
+            "fim": "2026-12-23 18:45"
+          }
+        ]
+      },
+      "passou": true
+    }
+  ],
+  "limites": [
+    "Prova in-process: threads no mesmo processo e host, arquivo SQLite local; não cobre rede, queda de conexão nem múltiplos servidores.",
+    "SQLite é single-writer; a serialização dos writes sustenta a atomicidade. Em PostgreSQL, a evolução natural é exclusion constraint com range [início, fim).",
+    "O gatilho é específico do SQLite e precisa ser mantido junto com o predicado da consulta de disponibilidade; a prova verifica o caso testado, não elimina risco de deriva futura.",
+    "Tempos são texto ISO local fixo (YYYY-MM-DD HH:MM) num único dia fictício; não cobre fuso, horário de verão, virada de dia nem duração variável.",
+    "Não há servidor HTTP, interface ou autenticação: autoatendimento e recepção são representados pelo campo canal e por threads concorrentes.",
+    "A prova não mede desempenho, latência sob carga alta nem recuperação após falha de processo; lock/rollback são exercitados apenas em operação normal.",
+    "O protótipo HTML é uma simulação no navegador e não lê o banco criado por esta prova; a validação com pessoas do salão não foi realizada."
+  ]
+}

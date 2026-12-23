@@ -1,4 +1,5 @@
 // Two independent registries, same browser profile, slug and local port.
+import edition from '../app/metanoia/edition.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -29,13 +30,13 @@ try {
       previous = url
       await page.goto(url + '/#p/visao')
       await page.locator('#kbBlocks iframe').first().waitFor({ timeout: 12000 })
-      const prior = await page.evaluate(() => labStorage.getItem('legacyDemo-library-4'))
+      const prior = await page.evaluate(() => labStorage.getItem(labEdition.legacyId + '-library-4'))
       assert.equal(prior, null)
       if (name === 'Alfa') {
-        await page.evaluate(() => labStorage.setItem('legacyDemo-library-4', '["Dado somente de Alfa"]'))
+        await page.evaluate(() => labStorage.setItem(labEdition.legacyId + '-library-4', '["Dado somente de Alfa"]'))
         await page.reload()
         assert.match(
-          await page.evaluate(() => labStorage.getItem('legacyDemo-library-4')),
+          await page.evaluate(() => labStorage.getItem(labEdition.legacyId + '-library-4')),
           /somente de Alfa/,
         )
       }
@@ -54,7 +55,7 @@ try {
         const text = await page.locator('body').innerText()
         assert.doesNotMatch(
           text,
-          /Exemplo privado|Funciona no Lab|Com skill|Da fala ao relatório|Dado somente de Alfa/,
+          new RegExp(edition.isolationLabel + '|Funciona no Lab|Com skill|Da fala ao relatório|Dado somente de Alfa'),
         )
       }
       console.log(name, url, 'visão e armazenamento separados, seis rotas conferidas')

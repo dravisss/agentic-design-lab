@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-import { focusContext } from '../lib/focus.mjs'
-import { remember, investigations } from '../lib/investigations.mjs'
-import { catalog, counts, sync } from '../lib/catalog.mjs'
+import { focusContext } from '../lib/classico/focus.mjs'
+import { remember, investigations } from '../lib/classico/investigations.mjs'
+import { catalog, counts, sync } from '../lib/classico/catalog.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -19,19 +19,19 @@ import {
   json,
   str,
   now,
-} from '../lib/project.mjs'
-import { publish, pack, archived } from '../lib/round.mjs'
+} from '../lib/classico/project.mjs'
+import { publish, pack, archived } from '../lib/classico/round.mjs'
 import {
   list,
   register,
   unregister,
   resolveProject,
   migrate,
-} from '../lib/registry.mjs'
-import { library, connect, guide, summary } from '../lib/shared.mjs'
-import { serve } from '../lib/server.mjs'
-import { objectCommand, wikiCommand } from '../lib/wiki-cli.mjs'
-import { projectCommand } from '../lib/initial-project-cli.mjs'
+} from '../lib/classico/registry.mjs'
+import { library, connect, guide, summary } from '../lib/classico/shared.mjs'
+import { serve } from '../lib/classico/server.mjs'
+import { objectCommand, wikiCommand } from '../lib/wiki/wiki-cli.mjs'
+import { projectCommand } from '../lib/projetos/initial-project-cli.mjs'
 const home = fileURLToPath(new URL('../', import.meta.url)),
   args = [],
   o = {}
@@ -87,6 +87,7 @@ for (let i = 2; !managerArgs && !objectArgs && !wikiArgs && !projectArgs && i < 
 const [cmd, a, b, c] = args,
   print = (v) => console.log(JSON.stringify(v, null, 2))
 const portable = fs.existsSync(join(home, 'state.json'))
+const { version } = json(join(home, 'package.json'))
 function locate(id) {
   if (o.store) {
     check(!id, 'Use --store ou o ID do projeto.')
@@ -95,7 +96,7 @@ function locate(id) {
   if (portable && !id) return { dir: home, root: path.dirname(home) }
   return resolveProject(id)
 }
-const help = `Agentic Design Lab 0.5 · Node 22+
+const help = `Agentic Design Lab ${version ?? 'portátil sem versão registrada'} · Node 22.13+
  adl manager ajuda                       links estáveis, vínculos, início no login e parada segura
  adl projeto ajuda                       criar o projeto atual e gravar as primeiras fichas
  adl objetos --help                      consultar e evoluir fichas, páginas, blocos e vínculos
@@ -126,12 +127,12 @@ Acervo histórico e utilitários do kit. Para criar no Lab atual, use projeto no
 Dentro de um projeto registrado, omita o ID. Para indicar explicitamente o projeto use --project id.
 A CLI lê e escreve os arquivos mesmo com o servidor desligado.`
 async function main() {
-  if (managerArgs) return (await import('../lib/manager.mjs')).managerCommand(managerArgs)
+  if (managerArgs) return (await import('../lib/manager/manager.mjs')).managerCommand(managerArgs)
   if (objectArgs) return objectCommand(objectArgs)
   if (wikiArgs) return wikiCommand(wikiArgs)
   if (projectArgs) return projectCommand(projectArgs)
   if (o.version) {
-    console.log('0.5.0')
+    console.log(version ?? 'portátil sem versão registrada')
     return
   }
   if (!cmd || cmd === 'help' || o.help) {
@@ -255,9 +256,9 @@ async function main() {
           'NOTICE.md',
           'README.md',
         ])
-          fs.cpSync(join(home, f), join(dir, f), { recursive: true })
+          fs.cpSync(join(home, f), join(dir, f), { recursive: true, verbatimSymlinks: true })
         write(join(dir, 'adl.mjs'), "import './bin/adl.mjs'\n")
-        write(join(dir, 'package.json'), { type: 'module', private: true })
+        write(join(dir, 'package.json'), { type: 'module', private: true, version })
         write(join(dir, '.gitignore'), '*\n')
         for (const n of ['CLAUDE.md', 'GEMINI.md'])
           write(
@@ -402,7 +403,7 @@ async function main() {
     }
     case 'inventory': {
       check(entry.root, 'Execute a partir de um projeto vinculado.')
-      const { inventory: extract } = await import('../lib/inventory.mjs')
+      const { inventory: extract } = await import('../lib/classico/inventory.mjs')
       print(sync(dir, d, extract(entry.root, d.library || null)))
       return
     }
@@ -513,12 +514,12 @@ async function main() {
       return
     }
     case 'extract': {
-      const { extract } = await import('../lib/extract.mjs')
+      const { extract } = await import('../lib/classico/extract.mjs')
       print(extract(entry, d, a, b))
       return
     }
     case 'restyle': {
-      const { restyle } = await import('../lib/restyle.mjs')
+      const { restyle } = await import('../lib/classico/restyle.mjs')
       print(await restyle(dir, d, a, b, c, o))
       return
     }

@@ -1036,14 +1036,14 @@ function delivery() {
     text(
       "O resumo inclui fontes, escolhas, limites e notas. Para preparar o pacote da rodada, use o Lab original.",
     ) +
-    '<a href="http://127.0.0.1:4890/p/legacyDemo/?round=' +
+    `<a href="http://127.0.0.1:4890/p/${labEdition.legacyId}/?round=` +
     active +
     '" target="_blank" rel="noopener">Abrir a rodada no Lab original ↗</a>'
   );
 }
 function render() {
-  document.body.classList.toggle("vMode", isVista());
-  document.body.classList.toggle("vQuiet", isVista() && V.quiet);
+  document.body.classList.toggle("vMode", storyMap.isActive());
+  document.body.classList.toggle("vQuiet", storyMap.isActive() && storyMap.state.quiet);
   header();
   const { p, id } = pos,
     main = $("main"),
@@ -1136,7 +1136,7 @@ function render() {
     main.insertAdjacentHTML("afterbegin", rlContext());
   if (p === "map") mountProjection();
   if (p === "board") mountMesa();
-  if (isVista()) { auditSyncView(); mapNotify(); }
+  if (storyMap.isActive()) { auditSyncView(); storyMap.notify(); }
   liveAfterRender();
   if (p === "build" && scopeActive() && $("#archlab")) {
     const ts = scopedStories(),
@@ -1208,7 +1208,7 @@ function show(t, contents) {
     "</div>" +
     contents;
   box.classList.remove("panel9");
-  if (isVista() && !/Comparar|Investigar/.test(t)) {
+  if (storyMap.isActive() && !/Comparar|Investigar/.test(t)) {
     box.classList.add("sideMenu9");
     box.show();
   } else {
@@ -1321,7 +1321,7 @@ function act(str) {
       ...pos,
       inspectorReturn:
         p === "live" || (p === "item" && patch.id?.startsWith("screens/"))
-          ? vKeepInspector()
+          ? storyMap.keepInspector()
           : null,
       y: scrollY,
       unfold: [...document.querySelectorAll("main details")].map(
@@ -1346,7 +1346,7 @@ function act(str) {
     case "co":
       return liveAction(v, k);
     case "v":
-      return vAction(str);
+      return storyMap.action(str);
     case "ask":
       return askAction(str);
     case "area":
@@ -1444,7 +1444,7 @@ function act(str) {
     case "studio":
     case "map":
       if (a === "map" && nativePlanEnabled()) {
-        nativePlanOpen(isVista() && V.layers ? "camadas" : "stories");
+        nativePlanOpen(storyMap.isActive() && storyMap.state.layers ? "camadas" : "stories");
         return;
       }
       go(a);
@@ -1455,7 +1455,7 @@ function act(str) {
       delete pos.inspectorReturn;
       if (restorePanel) {
         const { state, j, mode, scope, story, selection } = restorePanel;
-        Object.assign(V, structuredClone(state));
+        Object.assign(storyMap.state, structuredClone(state));
         M.focus = j;
         viewMode = mode;
         rlScope = scope;
@@ -1597,7 +1597,7 @@ function act(str) {
                     id +
                     "\n" +
                     lookup(id).summary +
-                    "\nhttp://127.0.0.1:4890/p/legacyDemo/?round=" +
+                    `\nhttp://127.0.0.1:4890/p/${labEdition.legacyId}/?round=` +
                     id,
                 )
                 .join("\n\n") +
@@ -1609,7 +1609,7 @@ function act(str) {
           { type: "text/markdown" },
         ),
       );
-      el.download = "legacyDemo-revisao.md";
+      el.download = `${labEdition.legacyId}-revisao.md`;
       el.click();
       setTimeout(() => URL.revokeObjectURL(el.href), 2000);
       return;
@@ -1629,23 +1629,23 @@ function act(str) {
       .forEach((el, i) => (el.scrollLeft = pos.horizontal?.[i] || 0));
   }
   if (restorePanel) {
-    vReturnInspector(restorePanel);
+    storyMap.returnInspector(restorePanel);
     if (restorePanel.story === LIVE_ID) liveRefreshPanel();
   }
   scrollTo(0, sy);
 }
-document.onclick = (e) => {
+function handleLabClick(e) {
   const el = e.target.closest("[data-a]");
   if (el) act(el.dataset.a);
-};
-document.onkeydown = (e) => {
+}
+function handleLabKey(e) {
   if (
     $("dialog").open ||
     e.target.matches("input,textarea,select,[contenteditable=true]")
   )
     return;
   if (kbArea() && kbKeys(e)) return;
-  if (isVista() && vKeys(e)) return;
+  if (storyMap.isActive() && storyMap.keys(e)) return;
   if (pos.p === "map" && e.key === "Escape" && !$("#inspect").hidden)
     return closeInspect();
   if ($("#plane") && ["-", "+", "=", "f"].includes(e.key))
@@ -1658,8 +1658,10 @@ document.onkeydown = (e) => {
     e.preventDefault();
     search("search");
   }
-};
-async function init() {
+}
+let storyMap;
+async function init(map) {
+  storyMap = map;
   D = await (await fetch("/data")).json();
   L = D.library;
   P = D.product;
@@ -1675,7 +1677,11 @@ async function init() {
   setup();
   await liveStart();
   await kbStart();
-  if (wbRoute() || interfaceVersionsRoute() || kbRoute() || flowRoute() || nativePlanRoute() || vRoute()) return;
+  document.onclick = handleLabClick;
+  document.onkeydown = handleLabKey;
+  window.addEventListener("keydown", keys9, true);
+  window.addEventListener("hashchange", routeFromHash);
+  if (wbRoute() || interfaceVersionsRoute() || kbRoute() || flowRoute() || nativePlanRoute() || storyMap.route()) return;
   const hash = location.hash.slice(1);
   if (hash === "mapa" || hash === "panorama") {
     viewMode = "map";
@@ -1697,14 +1703,9 @@ async function init() {
   if (hash === "pesquisa") Object.assign(pos, { p: "chapter", ch: 2 });
   render();
 }
-init().catch((e) => {
-  $("main").textContent =
-    "Não foi possível abrir o projeto. Verifique os serviços do Design Lab.";
-  console.error(e);
-});
-window.addEventListener("hashchange", () => {
+function routeFromHash() {
   rClose(false);
-  if (wbRoute() || interfaceVersionsRoute() || kbRoute() || flowRoute() || nativePlanRoute() || vRoute()) return;
+  if (wbRoute() || interfaceVersionsRoute() || kbRoute() || flowRoute() || nativePlanRoute() || storyMap.route()) return;
   const hash = location.hash.slice(1);
   if (viewNames[hash]) {
     viewMode = hash;
@@ -1731,4 +1732,4 @@ window.addEventListener("hashchange", () => {
       pesquisa: "chapter:2",
     }[hash] || "home",
   );
-});
+}

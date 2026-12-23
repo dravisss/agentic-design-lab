@@ -124,7 +124,7 @@ function project8() {
   revision8 = KB.revision;
   recordsIndex = new Map(KB.pages.map((p) => [p.id, p]));
   stories8 = [];
-  if (nativePlanEnabled() || !D.runtime.demo) return indexCanvas();
+  if (nativePlanEnabled() || !D.runtime.demo) return storyMap.rebuildIndex();
   const releases9 = KB.pages
     .filter((p) => p.source === "releases" && !p.archived)
     .map((p) => ({
@@ -169,14 +169,14 @@ function refresh8() {
   if (pos.p === "journey-flow") return mountFlows();
   if (pos.p === "interface-versions") return mountInterfaceVersions($("main"));
   if (pos.p === "board" && wbView !== "compare") return mountMesa();
-  if (!isVista()) return;
-  const selected = V.selected,
+  if (!storyMap.isActive()) return;
+  const selected = storyMap.state.selected,
     open = $("#inspect") && !$("#inspect").hidden,
     step = $('#inspect [data-a^="rec:step-"]')?.dataset.a;
   render();
   if (open && selected && scopedStories().some((t) => t.id === selected))
     rlOpen(selected);
-  else if (open && step) vAction("v:step:" + V.s);
+  else if (open && step) storyMap.action("v:step:" + storyMap.state.s);
 }
 function commands8(id) {
   return (
@@ -210,7 +210,7 @@ function rRelations(p) {
   return KB.pages.filter(
     (q) =>
       !q.archived &&
-      (!q.simulated || V.large || p.simulated) &&
+      (!q.simulated || storyMap.state.large || p.simulated) &&
       q.id !== p.id &&
       (q.parent === p.id ||
         (p.source === "stories" && q.id === "release-" + p.release) ||
@@ -501,16 +501,16 @@ function locate8(id, mode) {
   if (native) return nativePlanOpen(mode === "layers" ? "camadas" : "stories", native);
   const state = {
     layers: mode === "layers",
-    large: !!p.simulated || V.large,
+    large: !!p.simulated || storyMap.state.large,
     j: p.j,
     s: p.s || 0,
     level: 2,
     selected: p.source === "stories" ? id : "",
   };
-  history.replaceState(null, "", vShare(state));
-  vApply(state);
+  history.replaceState(null, "", storyMap.share(state));
+  storyMap.apply(state);
   if (state.selected) rlOpen(id);
-  else if (p.source === "steps") vAction("v:step:" + p.s);
+  else if (p.source === "steps") storyMap.action("v:step:" + p.s);
 }
 
 function relationList8(p) {
@@ -539,7 +539,7 @@ function relationList8(p) {
     paths
       .map(([title], j) => {
         const stories = storiesInRelease.filter((story) => nativePlanEnabled()
-          ? kbFind(story.parent)?.parent === mapJourney(j)
+          ? kbFind(story.parent)?.parent === storyMap.journeyId(j)
           : story.j === j);
         if (!stories.length) return "";
         return (

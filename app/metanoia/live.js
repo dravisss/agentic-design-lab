@@ -97,11 +97,11 @@ function liveRefreshPanel() {
   panel.scrollTop = y;
 }
 function liveUpdate() {
-  if (isVista()) {
+  if (storyMap.isActive()) {
     if ($("#inspect .coOpen") && !$("#inspect").hidden) liveRefreshPanel();
     else {
-      vBody();
-      vTools();
+      storyMap.body();
+      storyMap.tools();
     }
   }
   if (kbArea()) {
@@ -440,7 +440,7 @@ function liveAction(v, k) {
       !stack.at(-1).inspectorReturn?.state.layers
     )
       return act("back");
-    vApply({ j: 0, s: 2, level: 2, selected: LIVE_ID });
+    storyMap.apply({ j: 0, s: 2, level: 2, selected: LIVE_ID });
     rlOpen(LIVE_ID);
     return;
   }

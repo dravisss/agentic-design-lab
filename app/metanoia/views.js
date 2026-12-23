@@ -180,7 +180,7 @@ function pvFlow() {
   );
 }
 function projectionPage() {
-  if (isVista()) return vPage();
+  if (storyMap.isActive()) return storyMap.page();
   const j = M.focus,
     p = paths[j],
     v = viewMode;
@@ -237,7 +237,7 @@ function projectionPage() {
   );
 }
 function mountProjection() {
-  if (isVista()) return vMount();
+  if (storyMap.isActive()) return storyMap.mount();
   if ($(".smEmpty") && !$("#smPlane")) return;
   if (viewMode === "camadas") mountPlanes();
   if (viewMode === "map") {
@@ -269,7 +269,7 @@ function projectionAction(op, k) {
   }
   if (op === "view") {
     if (["stories", "camadas"].includes(k)) {
-      V.layers = k === "camadas";
+      storyMap.state.layers = k === "camadas";
       viewMode = "stories";
       return render();
     }
@@ -917,7 +917,7 @@ function nativePlanRoute() {
   if (!["stories", "camadas", "mapa"].includes(route) || !nativePlanEnabled()) return false;
   const params = new URLSearchParams(query);
   // Legacy links may include leitura=1. Keep the linked journey, step and Story.
-  if (paths.length) return mapRoute(route, params);
+  if (paths.length) return storyMap.openRoute(route, params);
   viewMode = route === "camadas" ? "camadas" : "stories";
   pos.p = "map";
   render();
@@ -952,12 +952,12 @@ function nativePlanRecordRoute(record) {
 }
 
 function nativePlanDrawerContext(record) {
-  if (!nativePlanEnabled() || !isVista() || !$("#vLab") || record.source !== "stories") return "";
+  if (!nativePlanEnabled() || !storyMap.isActive() || !$("#vLab") || record.source !== "stories") return "";
   const { journeys } = nativePlanData();
   const route = nativePlanRecordRoute(record) || nativePlanSelection;
   const journey = journeys.find((item) => item.record.id === route.journey);
   if (!journey) return "";
-  const current = journey.steps[V.s];
+  const current = journey.steps[storyMap.state.s];
   const active = current?.stories.some(entry => entry.record.id === record.id) ? current.record.id : route.step;
   const index = journey.steps.findIndex((item) => item.record.id === active);
   return '<div class="rPlanContext">' +
@@ -965,7 +965,7 @@ function nativePlanDrawerContext(record) {
     (index >= 0 ? '<small>Passo ' + (index + 1) + ' de ' + journey.steps.length + '</small>' : '') +
     '</div><nav class="rPlanSteps" aria-label="Passos da jornada">' +
     journey.steps.map(({ record: step }, i) =>
-      '<a href="' + esc(nativePlanHash(V.layers ? "camadas" : "stories", {
+      '<a href="' + esc(nativePlanHash(storyMap.state.layers ? "camadas" : "stories", {
         ...nativePlanSelection, journey: journey.record.id, step: step.id, story: "",
       })) + '"' + (i === index ? ' aria-current="step"' : '') + '>' +
       '<span aria-hidden="true">' + (i + 1) + '</span>' + esc(step.title) + '</a>').join("") +
@@ -986,4 +986,5 @@ function nativePlanRevealDrawer(drawer) {
     nativePlanKeepInFrame(path, path.querySelector('[aria-current="step"]'));
     return;
   }
+  storyMap.revealSelectedStory(drawer.dataset.id);
 }

@@ -1,0 +1,12 @@
+Studio Flora — prova concorrente SQLite
+Python 3.14.3 · SQLite 3.53.1 · journal_mode(depois)=wal
+[OK] antes_inicio_identico — Restrição antiga por início idêntico: só uma reserva às 18h
+[OK] antes_sobreposicao_parcial — Falha anterior: 18h e 18h30 geram duas reservas sobrepostas
+[OK] depois_disputa_atomica_2 — Solução atômica: Lia e Ana disputam 18h, só uma confirma
+[OK] depois_disputa_atomica_8 — Solução atômica sob mais concorrência: 8 pedidos, 1 confirmação
+[OK] depois_sobreposicao_parcial — Sobreposição parcial rejeitada (18h15 e 18h30 contra 18h)
+[OK] depois_borda_contigua — Borda contígua aceita; 1 minuto de sobreposição rejeitado
+[OK] depois_outra_profissional — Outra profissional: mesmo horário com Bia e Nina é aceito
+[OK] depois_cancelamento — Cancelamento libera o horário, mantém histórico e barra reativação sobreposta
+[OK] depois_repeticao_segura — Repetição segura: mesma chave devolve a mesma reserva, sem duplicar
+9/9 verificações passaram; resultados em resultados-prova.json

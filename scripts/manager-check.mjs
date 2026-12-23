@@ -8,7 +8,7 @@ import { createHash } from 'node:crypto'
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
 
 const run = promisify(execFile),
   kit = fileURLToPath(new URL('../', import.meta.url))
@@ -16,8 +16,8 @@ const root = fs.mkdtempSync('/tmp/adl-check-'),
   home = path.join(root, 'h'),
   dest = path.join(root, 'r')
 process.env.ADL_HOME = home
-const { managerRequest } = await import('../lib/manager.mjs')
-const { wikiClient } = await import('../lib/wiki-client.mjs')
+const { managerRequest } = await import('../lib/manager/manager.mjs')
+const { wikiClient } = await import('../lib/wiki/wiki-client.mjs')
 const req = createRequire(path.join(metanoiaRuntime(), 'server/package.json'))
 const { Client } = await import(
   req.resolve('@modelcontextprotocol/sdk/client/index.js')
@@ -131,8 +131,8 @@ try {
     p = await ctx.newPage()
   p.setDefaultTimeout(16000)
   const errors = []
-  ctx.on('page', (q) => q.on('pageerror', (e) => errors.push(e.message)))
-  p.on('pageerror', (e) => errors.push(e.message))
+  ctx.on('page', (q) => q.on('pageerror', (e) => errors.push(e.stack || e.message)))
+  p.on('pageerror', (e) => errors.push(e.stack || e.message))
   const [x] = await Promise.all([cli('wiki', 'context', link), p.goto(link)])
   assert.equal(x.project, a.id)
   await p

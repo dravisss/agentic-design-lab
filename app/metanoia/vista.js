@@ -1,20 +1,8 @@
-const V = {
-  rs: [],
-  ids: null,
-  label: "",
-  layers: false,
-  perspective: false,
-  quiet: false,
-  s: 2,
-  level: 2,
-  open: "",
-  camera: { x: 0, y: 0, z: 1 },
-  space: 1,
-  tilt: 0.72,
-  selected: "",
-  pin: null,
-  group: "release",
-};
+import {
+  V, indexCanvas, linkedJourneys, mapBand, mapBlock, mapCount, mapHasMinimum,
+  mapJourney, mapLabel, mapSlices, mapStatus, mapStatusLabel, mapStatusSettings, mapUsesSlices,
+} from './canvas.js'
+
 function isVista() {
   return pos.p === "map" && ["stories", "camadas"].includes(viewMode);
 }
@@ -81,6 +69,52 @@ function vApply(o) {
   pos.p = "map";
   render();
 }
+function mapRoute(route,params) {
+  const journey = params.get('jornada');
+  const index = paths.findIndex((_,i)=>mapJourney(i)===journey);
+  const j = index>=0 ? index : 0;
+  const item = linkedJourneys[j];
+  const step = params.get("passo");
+  const story = params.get("story") || "";
+  const matches = item?.steps.findIndex(x => x.record.id === step &&
+    (!story || x.stories.some(entry => entry.record.id === story))) ?? -1;
+  const s = matches >= 0 ? matches : item?.steps.findIndex(x => x.stories.some(entry => entry.record.id === story)) ?? -1;
+  const only = params.get("recorte")==="minimo";
+  const selected = s >= 0 ? story : "";
+  vApply({j,s:Math.max(0,s),layers:route==="camadas",level:2,selected,
+    ids:only && item ? [...item.minimum] : null,label:only?"Primeiro ensaio":""});
+  if (V.selected) {
+    const control = [...document.querySelectorAll(V.layers ? ".vMark" : ".vRead")]
+      .find(el => el.dataset.a === "v:story:" + V.selected && el.closest(".vCell")?.dataset.step === String(V.s));
+    control?.focus({preventScroll:true});
+    rlOpen(V.selected);
+  }
+  return true;
+}
+function mapNotify() {
+  if (!isVista() || !paths.length) return;
+  const journey = mapJourney();
+  if (nativePlanEnabled()) Object.assign(nativePlanSelection,{journey,step:"",story:"",only:V.label==="Primeiro ensaio"});
+  if (mapBlock && window.parent !== window)
+    window.parent.postMessage({type:"adl:map-view",mode:V.layers?"camadas":"stories",journey},location.origin);
+}
+function mapToggleMinimum() {
+  const only = V.label === "Primeiro ensaio";
+  V.ids = only ? null : [...new Set(stories8.filter(t => t.minimum).map(t => t.id))];
+  V.label = only ? "" : "Primeiro ensaio";
+  if (mapUsesSlices()) V.group = "release";
+  vReset();
+  return render();
+}
+function mapFilter() {
+  if (mapUsesSlices()) return mapToggleMinimum();
+  if (!rl.list.length) return record8("db-releases");
+  return show("Releases",releases().map(r=>row("v:toggle:"+r.id,r.title,
+    [r.state, mapCount(stories8.filter(t=>t.release===r.id))].filter(Boolean).join(" · "),
+    V.rs.includes(r.id)?"CircleCheck":"CircleDot")).join("")+
+    b("rec:db-releases",ic("Database")+"Base de Releases")+b("v:clear","Limpar filtros"));
+}
+
 function vRoute() {
   if (!paths.length) {
     if (!location.hash || location.hash.startsWith("#p/")) return false;
@@ -747,6 +781,29 @@ function vHighlight() {
       el.classList.toggle("vChosen", el.dataset.story === V.selected),
     );
 }
+function revealSelectedStory(storyId) {
+  const plane = $("#vPlane");
+  if (!plane) return;
+  // The drawer narrows the board. First measure the cards at their final width.
+  vLayout(false);
+  const selected = [...plane.querySelectorAll(V.layers ? ".vMark" : ".vRead")].find(
+    el => el.dataset.a === "v:story:" + storyId &&
+      el.closest(".vCell")?.dataset.step === String(V.s),
+  );
+  if (!selected) return;
+  const bounds = selected.getBoundingClientRect();
+  const top = plane.querySelector(".vAxis").getBoundingClientRect().bottom + 8;
+  const footer = $("#vFoot");
+  const bottom = Math.min(plane.getBoundingClientRect().bottom,
+    footer?.offsetHeight ? footer.getBoundingClientRect().top : Infinity) - 8;
+  const delta = bounds.top < top || bounds.height > bottom - top
+    ? top - bounds.top
+    : Math.min(0, bottom - bounds.bottom);
+  if (delta) {
+    (V.layers ? V.alt : V.camera).y += delta;
+    vTranslate();
+  }
+}
 function vInspect(t) {
   V.selected = t.id;
   V.s = t.s;
@@ -1339,7 +1396,47 @@ function vMount() {
     $(".vOver")?.classList.remove("vOver");
   };
 }
+// Reflow when a record drawer changes the board's available width.
+let previousDrawer = document.querySelector("#rDrawer");
+new MutationObserver(() => {
+  const drawer = document.querySelector("#rDrawer");
+  if (drawer === previousDrawer) return;
+  previousDrawer = drawer;
+  if (isVista() && $("#vPlane")) {
+    requestAnimationFrame(() => {
+      if ($("#vPlane")) vLayout(false);
+    });
+  }
+}).observe(document.body, { childList: true });
+
 window.addEventListener("resize", () => {
   if ($("#vLab.asideOpen") && $("#vPlane")) vReserve();
   else if ($("#vPlane")) vLayout(false);
 });
+
+// Public interface used by the shell and record drawer.
+export {
+  V as state,
+  indexCanvas as rebuildIndex,
+  isVista as isActive,
+  mapJourney as journeyId,
+  mapNotify as notify,
+  mapRoute as openRoute,
+  vAction as action,
+  vApply as apply,
+  vBody as body,
+  vClose as close,
+  vHighlight as highlight,
+  vInspect as inspect,
+  vKeepInspector as keepInspector,
+  vKeys as keys,
+  vLayout as layout,
+  vMount as mount,
+  vPage as page,
+  vReturnInspector as returnInspector,
+  vRoute as route,
+  vShare as share,
+  vSnapshot as snapshot,
+  vTools as tools,
+  revealSelectedStory,
+}

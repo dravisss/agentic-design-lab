@@ -13,17 +13,18 @@ for (const n of "Star Database Table2 MessageSquare MessagesSquare CornerDownRig
 const http = require("node:http"),
   path = require("node:path");
 process.chdir(__dirname);
+const edition = require("./edition.json");
 const cfg = JSON.parse(process.env.ADL_CONFIG);
 const base = cfg.assets, port = cfg.port;
 // Two existing installations keep their original keys. Other registries can
 // reuse both the port and the project slug, so neither identifies a database.
 const registryPath = path.resolve(process.env.ADL_REGISTRY);
 const legacyStorage = process.env.ADL_DEFAULT_HOME === "1" &&
-  ["legacyDemo","legacy-method"].includes(cfg.id);
+  [edition.legacyId, edition.methodId].includes(cfg.id);
 const scope = legacyStorage ? "" : "adl." + require("node:crypto").createHash("sha256")
   .update(JSON.stringify([registryPath, cfg.storage, cfg.id])).digest("hex").slice(0,24) + ".";
 const runtime = () => ({
-  id: cfg.id, label: cfg.label, demo: false, port,
+  id: cfg.id, label: cfg.label, demo: edition.demoEnabled && cfg.id === edition.legacyId, port,
   projects: JSON.parse(read(process.env.ADL_REGISTRY)).map(({id,label,port})=>({id,label,port})),
 });
 const assets = new Map(),
@@ -39,9 +40,11 @@ for (const f of [
   "pages.js",
   "studio.js",
   "lab.css",
+  "edition-data.js",
   "model.js",
   "app.js",
   "canvas.js",
+  "shell-entry.js",
 ])
   add(
     f,
@@ -62,7 +65,6 @@ add(
   "../../dist/web/italic.woff2",
   "font/woff2",
 );
-const diagrams = {};
 function emptyData() {
   return {
     icons, diagrams:{}, files:{}, previews:[], photos:[],
@@ -75,7 +77,8 @@ function emptyData() {
     history:[], investigations:[], comments:[]
   };
 }
-const readData = emptyData; let data = readData();
+const readData = require("./edition-assets.cjs")({ base, add, read, emptyData, assets, icons });
+let data = readData();
 function serve(req, res, port) {
   if (
     req.headers.host === "127.0.0.1:" + port &&
@@ -113,7 +116,8 @@ function serve(req, res, port) {
   }
   if (id === "/workspace-storage.js") {
     send("text/javascript");
-    return res.end(`const labStorage = {
+    return res.end(`const labEdition = ${JSON.stringify(edition)};
+    const labStorage = {
       getItem(key) { return localStorage.getItem(${JSON.stringify(scope)} + key); },
       setItem(key,value) { localStorage.setItem(${JSON.stringify(scope)} + key,value); }
     };`);

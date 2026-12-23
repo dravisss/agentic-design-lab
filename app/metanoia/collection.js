@@ -43,7 +43,7 @@ let acState = acInitial(),
 acState.filters.type = ["Telas"];
 try {
   [acSaved, acFav] = JSON.parse(
-    labStorage.getItem("legacyDemo.acervo.3") || "[[],[]]",
+    labStorage.getItem(`${labEdition.legacyId}.acervo.3`) || "[[],[]]",
   );
 } catch {}
 function acIndex() {
@@ -442,7 +442,7 @@ function collectionPage() {
 function collectionAction(str) {
   const [, a, k, v] = str.split(":");
   const write = () =>
-    labStorage.setItem("legacyDemo.acervo.3", JSON.stringify([acSaved, acFav]));
+    labStorage.setItem(`${labEdition.legacyId}.acervo.3`, JSON.stringify([acSaved, acFav]));
   if (a === "save")
     return show(
       "Salvar recorte",

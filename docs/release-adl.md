@@ -17,7 +17,7 @@ npm ci --prefix runtime/metanoiadocs-lab/server --omit=dev --ignore-scripts
 node adl.mjs projeto verificar
 ```
 
-`projeto verificar` devolve `pronto`, o caminho do runtime e a lista do que falta. A instalação de desenvolvimento também aceita um checkout do fork indicado por `METANOIA_DIR`. Use o ZIP para uma instalação completa. O candidato é distribuído em ZIP.
+`projeto verificar` devolve `pronto`, o caminho do runtime e a lista do que falta. O desenvolvimento usa o runtime incorporado em `runtime/metanoiadocs-lab/`. Para operar com outro runtime local, indique seu diretório em `METANOIA_DIR`. Use o ZIP para uma instalação completa. O candidato é distribuído em ZIP.
 
 ## O que o release precisa demonstrar
 
@@ -41,6 +41,10 @@ Nos exemplos, `KIT` é o caminho do kit, `PASTA` é uma pasta de projeto já cri
 | R8 · Endereço estável | `node adl.mjs manager iniciar`, `manager status`, `manager abrir PASTA --story ID` | Reabra a mesma Story após parar o projeto. Confira a origem e o editor. |
 | R9 · Delegação | `wiki mcp --pessoal` e `wiki mcp --delegado` | Uma sessão corrige o aceite e registra a passagem. Outra recebe o link e recupera a versão em leitura. |
 | Protótipo | `objetos aplicar` com ação html em página ligada | Abra a prévia, clique e confira a resposta. Verifique que o HTML continua disponível após reiniciar. |
+
+## Conferir o mapa incorporado
+
+Com Chrome e as dependências de desenvolvimento instaladas no checkout, execute `node scripts/check-embedded-map.mjs /caminho/do/kit-instalado`. O argumento é opcional para o próprio checkout. O ensaio cria registro e base descartáveis, insere o mapa pelo comando `/story` no editor colaborativo, seleciona Camadas e outra jornada, abre a Story em tela cheia e verifica o bloco após recarga e em outra sessão. Ao concluir, para o projeto de ensaio e remove sua pasta temporária.
 
 ## Execute as verificações
 

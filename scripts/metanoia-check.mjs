@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import edition from '../app/metanoia/edition.json' with { type: 'json' }
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { homedir } from 'node:os'
@@ -49,6 +50,8 @@ async function checkStoryDrawer(page, base, pages) {
     byId.get(p.parent)?.source === 'steps' && byId.get(byId.get(p.parent).parent)?.source === 'journeys');
   if (!story) return;
   const step = byId.get(story.parent);
+  const steps = active.filter(p => p.source === "steps" && p.parent === step.parent);
+  const stepIndex = steps.findIndex(p => p.id === step.id);
   const query = new URLSearchParams({ jornada: step.parent, passo: step.id, story: story.id });
   const originalViewport = page.viewportSize();
   for (const width of [1280, 390]) {
@@ -56,8 +59,11 @@ async function checkStoryDrawer(page, base, pages) {
     for (const mode of ['stories', 'camadas']) {
       const route = '#' + mode + '?' + query + (width === 1280 ? '&leitura=1' : '');
       await page.goto(base + '/' + route);
-      const open = page.locator((mode === 'stories' ? '.vRead' : '.vMark') +
-        '[data-a="v:story:' + story.id + '"][aria-pressed="true"]').first();
+      // A reused Story has a control in each step. Follow the requested occurrence.
+      const cell = page.locator('.vCell[data-step="' + stepIndex + '"]');
+      const open = cell.locator((mode === 'stories' ? '.vRead' : '.vMark') +
+        '[data-a="v:story:' + story.id + '"][aria-pressed="true"]');
+      await open.waitFor({ state: 'attached' });
       await page.locator('#vLab').waitFor();
       assert.equal(await page.locator('.planMain, [data-a="v:reading"]').count(), 0);
       const drawer = page.getByRole('complementary', { name: 'Editar registro' });
@@ -243,7 +249,7 @@ try {
           'A jornada exibida deve vir da base ativa do projeto')
       }
       const text=await p.locator('main').innerText()
-      if (proj.id!=='legacyDemo') assert.doesNotMatch(text,/Exemplo privado|Da fala ao relatório|Pesquisa essencial/i,hash+' exibe dados indevidos')
+      if (proj.id !== edition.legacyId) assert.doesNotMatch(text,new RegExp(edition.isolationLabel + '|Da fala ao relatório|Pesquisa essencial', 'i'),hash+' exibe dados indevidos')
       assert.deepEqual(errors,[])
     }
     if (state.pages.some(x=>x.source==='journeys' && !x.archived)) {

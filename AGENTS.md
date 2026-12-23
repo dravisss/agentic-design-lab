@@ -26,11 +26,11 @@ A instalação é local. Não envie conteúdo para serviços, publique, copie cr
 
 ## Versão compartilhada do MetanoiaDocs
 
-A interface ativa fica em `app/metanoia/`. Todos os projetos usam o mesmo fork local do MetanoiaDocs, com bancos e sessões independentes. Não edite cópias de interface ou de backend em pastas de projetos. Após alterações comuns, execute `python3 scripts/metanoia.py sync`, confira `python3 scripts/metanoia.py status` e valide com `node scripts/metanoia-check.mjs`. Consulte o [roteiro](skills/adl-novo-projeto/references/provisionamento.md).
+A fonte de desenvolvimento da interface ativa fica em `apps/lab/`. O kit instalado oferece os mesmos arquivos em `app/metanoia/`. Mantenha API, editor e sincronização em `runtime/metanoiadocs-lab/`, versionados com o Lab. Todos os projetos usam esse runtime, com bancos e sessões independentes. Não edite cópias de interface ou de backend em pastas de projetos. Após alterações comuns, execute `python3 scripts/metanoia.py sync`, confira `python3 scripts/metanoia.py status` e valide com `node scripts/metanoia-check.mjs`. Consulte o [roteiro](skills/adl-novo-projeto/references/provisionamento.md).
 
 ## Manutenção do kit
 
-No repositório do Lab, mantenha o app em app/, a CLI em bin/ e lib/, os exemplos em templates/ e os métodos em skills/. Valide com `npm run check`, `npm test` e `npm run test:browser`. A pasta prototipos guarda o histórico local e não entra no pacote. Consulte docs/protocol.md antes de mudar formatos. Não dependa de diretórios pessoais, integrações globais ou configurações exclusivas de um fornecedor.
+No checkout de desenvolvimento, use `apps/lab-classico/` para seções, rodadas e inventário, `apps/lab/` para a interface atual e `apps/site/` para a apresentação. Em `lib/`, cada capacidade tem seu diretório. Os módulos na raiz de `lib/` mantêm os imports existentes. A CLI pública fica em `bin/`, os modelos em `templates/`, os exemplos em `exemplos/` e os métodos em `skills/`. O provisionador vive em `runtime/` e o build em `tooling/`. Os atalhos de `scripts/` continuam funcionando em instalações da série 0.1. Valide com `npm run check`, `npm test` e `npm run test:browser`. A pasta prototipos guarda o histórico local e não entra no pacote. Consulte docs/protocol.md antes de mudar formatos. Não dependa de diretórios pessoais, integrações globais ou configurações exclusivas de um fornecedor.
 
 ## Biblioteca e engenharia reversa
 

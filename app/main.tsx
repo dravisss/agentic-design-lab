@@ -1,5 +1,5 @@
 import { ProjectMap, Desk, Decisions, focusNow } from './Desk'
-import { screenOf, selection, slotOf } from '../lib/lens.mjs'
+import { screenOf, selection, slotOf } from '#adl/classico/lens'
 import { Investigations, type Investigation } from './Investigations'
 import { SectionContext } from './SectionContext'
 import { Studies } from './Continuity'

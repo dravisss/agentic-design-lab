@@ -1,0 +1,271 @@
+{
+  "visao": "## Problema operacional\n\nO Studio Flora é um salão pequeno que combina horários por WhatsApp e no balcão. Quando Lia e Ana pedem o mesmo corte com Bia às 18h, uma resposta chega antes da outra e uma das duas descobre tarde que o horário não está mais livre. O corte dura 45 minutos: um atendimento das 17h30 às 18h15 já bloqueia uma reserva às 18h, e a recepção precisa fazer essa conta ao encaixar quem chega ou liga. Sem uma agenda única, o balcão, a profissional e o autoatendimento trabalham com versões diferentes do dia.\n\n## Negócio\n\nHorário vago de Bia é receita perdida; choque de horário vira espera, remarcação ou desistência. O salão não tem equipe dedicada para responder mensagem o dia inteiro, e aceitar reserva fora do expediente amplia a janela de venda sem aumentar custo fixo. A gestão também precisa de uma leitura simples de ocupação para decidir divulgação e fechar um turno sem procura, sem depender do relato da recepção.\n\n## Princípios\n\n- Existe uma única agenda para autoatendimento, balcão e profissional.\n- O horário exibido é o horário reservável; disponibilidade desatualizada é defeito.\n- O serviço ocupa sua duração inteira: sobreposição parcial é conflito, não encaixe.\n- Quem não consegue o horário entende o que aconteceu, vê que não há vaga quando for o caso e retoma sem reescolher serviço e profissional.\n- Recepção e autoatendimento seguem a mesma regra; não há exceção silenciosa.\n\n## Escopo\n\nPrimeiro recorte: catálogo mínimo com corte feminino de 45 min (R$ 80) e Bia; autoatendimento para ver horários e reservar; agenda única para a recepção encaixar, remarcar e cancelar; visão do dia e resposta sobre encaixes para a profissional; leitura semanal de ocupação e fechamento de turno ocioso para a gestão. Fora do primeiro recorte: pagamento online, sinal, comissão, estoque, assinatura, fidelidade, lembrete automático por WhatsApp e registro de ausência pela própria profissional. Reservas pedidas por WhatsApp continuam sendo lançadas manualmente pela recepção na mesma agenda.\n\n## Evidência\n\nO brief fornece o caso de Lia e Ana, Bia, 18h e 45 min; não há entrevistas, observação de uso nem teste com clientes ou equipe. O benchmark em pesquisa.md mostra, em documentação pública de fornecedores, recursos de validação de sobreposição no balcão e fila de espera (Trinks), remanejamento automático de profissional e fila de espera (Fresha) e bloqueio de conflito com lista de espera (Bonitta). Isso informa alternativas de produto, mas não valida o Studio Flora.\n\n## Perguntas abertas\n\n- Quando não há vaga hoje, a cliente prefere ver o primeiro horário de amanhã ou entrar em uma lista de espera?\n- A cliente aceita pagar sinal para reduzir falta, ou o salão pequeno não quer cobrar antes do atendimento?\n- Quem pode bloquear folga e ausência: a profissional ou a gestão?\n- A recepção precisa de um encaixe autorizado fora da duração padrão, ou toda sobreposição deve ser recusada?\n- Qual número a gestão usa para decidir divulgação: horários ocupados, taxa de ocupação ou receita prevista?\n\n## Hipótese testável\n\nSe o autoatendimento e o balcão consultarem a mesma agenda e a confirmação de reserva for atômica, então, quando Lia e Ana confirmam as 18h com Bia ao mesmo tempo, exatamente uma reserva é gravada e a outra recebe a disponibilidade atualizada, que pode trazer uma vaga livre ou a informação de que não há vaga naquele dia; a agenda de Bia nunca mostra dois atendimentos sobrepostos. Medimos: sobreposições (deve ser zero), retomada da cliente que não conseguiu as 18h sem reescolher serviço e profissional quando há vaga, e encaixes recusados pela recepção por sobreposição parcial. Sem alternativa livre não é falha: o resultado válido é a cliente ver que não há vaga, sem conseguir confirmar horário inexistente. O teste falha se um horário exibido como livre não puder ser confirmado ou se a cliente tiver de reiniciar o fluxo.",
+  "papeis": [
+    {
+      "id": "cliente",
+      "titulo": "Cliente do salão",
+      "descricao": "Assume o papel quando quer marcar um serviço. Lia e Ana são exemplos de cliente que disputam o mesmo corte com Bia às 18h; uma pode tentar pelo autoatendimento e a outra pela recepção ou pelo autoatendimento."
+    },
+    {
+      "id": "profissional",
+      "titulo": "Profissional que atende",
+      "descricao": "Bia é exemplo: realiza o corte na própria agenda, confere o dia e responde se um encaixe cabe sem sobrepor outro atendimento."
+    },
+    {
+      "id": "recepcao",
+      "titulo": "Recepção do salão",
+      "descricao": "Atende no balcão e no WhatsApp, consulta a agenda, encaixa quem chega ou liga, remarca e cancela em nome de clientes."
+    },
+    {
+      "id": "gestao",
+      "titulo": "Gestão do salão",
+      "descricao": "Define serviços, durações, preços e horários, decide divulgação e fecha turnos ociosos a partir da ocupação, sem depender do relato da recepção."
+    }
+  ],
+  "jobs": [
+    {
+      "id": "garantir-horario",
+      "titulo": "Garantir um horário para o serviço escolhido",
+      "situacao": "uma cliente precisa encaixar um serviço na rotina e outra cliente tenta o mesmo horário com a mesma profissional.",
+      "necessidade": "Saber que o horário está realmente livre para a profissional e que a reserva é dela, ou qual é a próxima vaga disponível se o horário for ocupado.",
+      "papeis": [
+        "cliente"
+      ],
+      "hipotese": "A confirmação imediata dispensa a mensagem de confirmação com a recepção?"
+    },
+    {
+      "id": "encaixar-balcao",
+      "titulo": "Encaixar ou remarcar sem criar conflito",
+      "situacao": "uma cliente chega ou liga pedindo horário hoje, ou pede para mudar um atendimento já marcado.",
+      "necessidade": "Enxergar a agenda real de cada profissional e a duração de cada serviço para oferecer só o que cabe, inclusive em sobreposição parcial.",
+      "papeis": [
+        "recepcao"
+      ]
+    },
+    {
+      "id": "conferir-dia",
+      "titulo": "Conferir o próprio dia e responder sobre encaixes",
+      "situacao": "uma profissional começa o dia ou é consultada pela recepção sobre um encaixe e precisa saber o que já está marcado e onde sobra tempo.",
+      "necessidade": "Ver a própria agenda com cliente, serviço, início e fim, e identificar se um encaixe cabe sem sobrepor, podendo dizer que não cabe.",
+      "papeis": [
+        "profissional"
+      ],
+      "hipotese": "A profissional usa a própria visão do dia no lugar de perguntar à recepção?"
+    },
+    {
+      "id": "decidir-turno",
+      "titulo": "Decidir sobre turnos a partir da ocupação",
+      "situacao": "a gestão olha a semana para planejar divulgação e decidir se fecha ou mantém turnos conforme a procura.",
+      "necessidade": "Ver horários ocupados e livres por profissional e fechar um turno sem reserva sem sobrepor atendimento existente, sem perguntar à recepção nem montar planilha.",
+      "papeis": [
+        "gestao"
+      ],
+      "hipotese": "A leitura semanal de ocupação muda alguma decisão de divulgação ou de turno, ou serve apenas para conferir?"
+    }
+  ],
+  "jornadas": [
+    {
+      "id": "corte",
+      "titulo": "Do primeiro toque ao corte confirmado",
+      "papel": "cliente",
+      "job": "garantir-horario",
+      "gatilho": "Lia sai do trabalho pouco depois das 17h e quer um corte de 45 minutos com Bia às 18h.",
+      "resultado": "Lia termina com um único horário confirmado para o corte de 45 min com Bia, ou vê que não há vaga disponível sem perder a seleção, sem reescolher serviço nem profissional.",
+      "descricao": "Percurso principal pelo autoatendimento, com a recepção usando a mesma agenda em paralelo.",
+      "desvios": "Sobreposição parcial: um atendimento das 17h30 às 18h15 bloqueia 18h; a próxima vaga só aparece se estiver livre. Conflito: se as 18h forem ocupadas por Ana ou pela recepção entre a consulta e a confirmação, Lia não é confirmada; vê '18h não está mais livre', o serviço e a profissional continuam selecionados e retoma a escolha na lista atualizada (Story retomada). Se 18h45 estiver livre, ela aparece como próxima vaga; sem nenhuma vaga, o resultado é 'Sem horários hoje' e o primeiro horário de amanhã às 9h, sem reescolher serviço nem profissional; pode agendar ou encerrar. Se a recepção lançar um atendimento no mesmo intervalo, o autoatendimento reflete a mudança antes de mostrar a lista de horários.",
+      "passos": [
+        {
+          "id": "escolher",
+          "titulo": "Escolher o serviço e a profissional",
+          "resultado": "Lia confirma que o corte com Bia dura 45 minutos e custa R$ 80.",
+          "stories": [
+            {
+              "id": "servico",
+              "titulo": "Ver preço e duração do serviço escolhido",
+              "descricao": "Como cliente, quero ver preço e duração antes de olhar horários.",
+              "aceite": "Dado que Lia abre o Studio Flora, quando escolhe o corte feminino com Bia, então vê 'R$ 80 · 45 minutos' e o horário de funcionamento de hoje antes de escolher um horário.",
+              "recorteMinimo": true
+            }
+          ]
+        },
+        {
+          "id": "horario",
+          "titulo": "Encontrar um horário livre",
+          "resultado": "Lia vê somente horários em que o corte de 45 minutos cabe na agenda de Bia.",
+          "stories": [
+            {
+              "id": "livres",
+              "titulo": "Ver só horários em que o serviço cabe",
+              "descricao": "Como cliente, quero ver apenas horários em que meu corte cabe de verdade.",
+              "aceite": "Dado que Bia tem um atendimento das 17h30 às 18h15, quando Lia consulta hoje para corte de 45 min, então 18h não aparece como disponível e 18h15 aparece como a primeira vaga livre.",
+              "recorteMinimo": true,
+              "regra": "Um serviço só pode começar em horário cuja duração inteira caiba entre atendimentos existentes e o fim do expediente."
+            },
+            {
+              "id": "sem-vagas",
+              "titulo": "Ver o primeiro horário livre quando hoje não tem vaga",
+              "descricao": "Como cliente, quero saber o que fazer quando não há vaga hoje sem começar de novo.",
+              "aceite": "Dado que todos os horários de Bia para hoje estão reservados ou bloqueados, quando Lia consulta hoje para o corte, então vê 'Sem horários hoje com Bia' e o primeiro horário livre de amanhã às 9h, com corte e Bia ainda selecionados.",
+              "recorteMinimo": false
+            }
+          ]
+        },
+        {
+          "id": "confirmar",
+          "titulo": "Confirmar a reserva",
+          "resultado": "Lia sai com uma única reserva confirmada ou com a disponibilidade atualizada, sem recomeçar.",
+          "stories": [
+            {
+              "id": "reserva",
+              "titulo": "Garantir o horário escolhido mesmo com confirmação simultânea",
+              "descricao": "Como cliente, quero que minha confirmação garanta o horário se outra pessoa tentar ao mesmo tempo.",
+              "aceite": "Dadas Lia e Ana com corte de 45 min e Bia às 18h selecionados, quando as duas confirmam no mesmo instante, então exatamente uma recebe 'Reserva confirmada: 18h com Bia' e a outra recebe '18h não está mais livre'; a agenda de Bia mostra um único atendimento das 18h às 18h45 e a outra cliente vê a lista atualizada, com as vagas que estiverem realmente livres ou 'Sem horários hoje' se não houver nenhuma.",
+              "recorteMinimo": true,
+              "regra": "A confirmação verifica a disponibilidade e grava a reserva na mesma operação; a segunda tentativa não cria atendimento e recebe conflito."
+            },
+            {
+              "id": "retomada",
+              "titulo": "Escolher outra vaga depois do conflito sem reescolher o serviço",
+              "descricao": "Como cliente que não conseguiu as 18h, quero escolher outra vaga sem começar de novo.",
+              "aceite": "Depois de receber '18h não está mais livre', quando a grade de meia em meia hora oferece 19h, então Ana escolhe 19h com o corte de 45 min e Bia ainda selecionados e a reserva é confirmada das 19h às 19h45 com uma única ação; se a lista não tiver nenhuma vaga hoje, ela vê 'Sem horários hoje' e o primeiro horário de amanhã às 9h com a seleção preservada, sem confirmação inventada.",
+              "recorteMinimo": true,
+              "regra": "O conflito preserva serviço e profissional; só o horário é reescolhido, e apenas entre vagas realmente livres."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "balcao",
+      "titulo": "Encaixar quem chega ou remarcar no balcão",
+      "papel": "recepcao",
+      "job": "encaixar-balcao",
+      "gatilho": "Às 17h50, uma cliente chega ao balcão pedindo corte com Bia para hoje, ou liga querendo mudar um atendimento marcado.",
+      "resultado": "A recepção marca um horário que cabe na agenda de Bia ou diz que não há vaga, sem sobrepor outro atendimento e sem perder o horário antigo em uma remarcação.",
+      "descricao": "Percurso da recepção com a agenda aberta, no balcão ou no telefone.",
+      "desvios": "Sobreposição parcial: um pedido de 45 min às 18h30 sobre um corte das 18h às 18h45 é recusado. Retomada: se outra reserva ocupar o horário entre a consulta e o salvamento, a recepção vê a atualização, não grava e volta à lista com serviço e profissional preservados. Sem vagas: se nenhum horário de Bia comporta a duração, a recepção não força o encaixe e informa a próxima vaga de Bia ou de outra profissional; se não houver nenhuma hoje, informa o próximo dia com vaga. Remarcação: se o novo horário não couber, o antigo continua como estava. Se o atendimento já começou, o intervalo não aceita outra reserva.",
+      "passos": [
+        {
+          "id": "consultar",
+          "titulo": "Consultar a agenda real de Bia",
+          "resultado": "A recepção vê o que foi reservado pelo autoatendimento e o que está livre, por faixa de horário.",
+          "stories": [
+            {
+              "id": "agenda-recepcao",
+              "titulo": "Ver na recepção a reserva feita pelo autoatendimento",
+              "descricao": "Como recepção, quero ver na mesma agenda o que o autoatendimento reservou.",
+              "aceite": "Dado que Lia reservou corte das 18h às 18h45 com Bia pelo autoatendimento, quando a recepção abre a agenda de hoje, então vê 'Lia · corte · 18h–18h45' na coluna de Bia e 18h não aparece como livre para outro corte.",
+              "recorteMinimo": true,
+              "regra": "Balcão e autoatendimento leem e gravam a mesma agenda."
+            }
+          ]
+        },
+        {
+          "id": "encaixar",
+          "titulo": "Encaixar ou remarcar respeitando a duração",
+          "resultado": "A recepção só grava um atendimento que cabe inteiro na agenda; cancelamento libera o intervalo.",
+          "stories": [
+            {
+              "id": "sobreposicao-parcial",
+              "titulo": "Recusar encaixe que sobrepõe parte do atendimento",
+              "descricao": "Como recepção, quero que o sistema recuse um encaixe que invade parte de outro atendimento.",
+              "aceite": "Dado que Bia tem um corte das 18h às 18h45 e 18h45 está livre, quando a recepção tenta marcar outro corte de 45 min às 18h30 com Bia, então o sistema recusa porque 18h30–19h15 sobrepõe 18h–18h45, não grava nada e mostra 18h45 como próxima vaga livre.",
+              "recorteMinimo": true,
+              "regra": "Nenhum atendimento novo pode começar nem terminar dentro de outro atendimento do mesmo profissional."
+            },
+            {
+              "id": "cancelar-libera",
+              "titulo": "Liberar o horário quando um atendimento é cancelado",
+              "descricao": "Como recepção, quero que o cancelamento devolva o horário inteiro para a agenda.",
+              "aceite": "Dado que Ana tem um corte das 18h às 18h45 com Bia, quando a recepção cancela com o motivo 'cliente pediu', então o horário das 18h às 18h45 volta a aparecer livre para reserva e o cancelamento fica registrado.",
+              "recorteMinimo": false,
+              "regra": "Cancelamento libera a duração inteira do atendimento."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dia-profissional",
+      "titulo": "Conferir o próprio dia e decidir sobre um encaixe",
+      "papel": "profissional",
+      "job": "conferir-dia",
+      "gatilho": "Bia chega ao salão, confere o próprio dia antes do primeiro atendimento e, quando a recepção pergunta, decide se cabe um encaixe.",
+      "resultado": "Bia vê seus atendimentos e espaços livres e responde à recepção com o horário em que um encaixe cabe, ou diz que não cabe hoje, sem sobrepor atendimento.",
+      "desvios": "Se nenhuma faixa de 45 min estiver livre, Bia responde que o encaixe não cabe hoje e nenhum horário é sugerido. Se a recepção remarcar ou cancelar durante o dia, ao reabrir 'Meu dia' Bia vê a lista atualizada e o horário liberado sem refazer a consulta. Se Bia estiver de folga ou ausente, o dia aparece bloqueado, não como agenda vazia. Se o dia estiver sem nenhum horário livre, Bia vê a última faixa ocupada e nenhuma ação de encaixe; encaixes passam pela recepção.",
+      "passos": [
+        {
+          "id": "conferir",
+          "titulo": "Conferir os atendimentos e espaços do dia",
+          "resultado": "Bia sabe quem atende, em que ordem, até quando e onde há espaço livre.",
+          "stories": [
+            {
+              "id": "meu-dia",
+              "titulo": "Ver os atendimentos do dia com início e fim",
+              "descricao": "Como profissional, quero conferir meus atendimentos, durações e espaços livres sem sobreposição.",
+              "aceite": "Dado que Bia tem um corte de 45 min às 18h e outro corte às 19h, quando abre 'Meu dia', então vê os dois atendimentos com início e fim (18h–18h45 e 19h–19h45), cliente e serviço, não vê 18h30 como livre na própria coluna e vê 18h45–19h como espaço livre de 15 min, insuficiente para outro corte de 45 min.",
+              "recorteMinimo": true,
+              "regra": "A visão da profissional é a mesma agenda, filtrada pelo nome dela."
+            }
+          ]
+        },
+        {
+          "id": "responder",
+          "titulo": "Responder à recepção se um encaixe cabe",
+          "resultado": "Bia diz o horário em que o encaixe cabe ou que não cabe hoje.",
+          "stories": [
+            {
+              "id": "responder-encaixe",
+              "titulo": "Responder à recepção se um encaixe cabe no dia",
+              "descricao": "Como profissional, quero dizer à recepção se um encaixe cabe no meu dia e em qual horário.",
+              "aceite": "Dado que Bia tem um corte das 18h às 18h45, o próximo atendimento às 19h30 e nenhuma outra faixa de 45 min livre no dia, quando a recepção pergunta se cabe outro corte de 45 min hoje, então Bia vê 18h45–19h30 como a única faixa que comporta o encaixe e responde esse horário; se a faixa também estivesse ocupada, responderia que não cabe hoje.",
+              "recorteMinimo": true,
+              "regra": "A resposta da profissional usa os mesmos horários e durações que a recepção pode reservar."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ocupacao",
+      "titulo": "Ler a ocupação e decidir sobre um turno",
+      "papel": "gestao",
+      "job": "decidir-turno",
+      "gatilho": "No início da semana, a gestão olha a ocupação para decidir divulgação e se fecha um turno sem procura.",
+      "resultado": "A gestão vê quantos horários de cada profissional estão ocupados e livres na semana e decide fechar um turno ocioso, com a agenda atualizada para todos os canais.",
+      "desvios": "Se houver reserva no turno, o fechamento é recusado e a gestão vê qual reserva impede. Se não houver reserva na semana, mostra zero ocupados e todos os horários livres. Exceção sem vagas: se um dia estiver lotado, mostra zero livres e marca o dia sem vaga. Cancelamento e bloqueio de folga não contam como reserva; remarcação move uma ocupação de horário sem mudar o total de reservas. Retomada: ao reabrir a ocupação depois de cancelamento ou remarcação, a contagem é refeita e reflete o novo estado.",
+      "passos": [
+        {
+          "id": "ler",
+          "titulo": "Ler a ocupação da semana",
+          "resultado": "A gestão identifica dias e profissionais com vaga e com procura.",
+          "stories": [
+            {
+              "id": "ocupacao-semana",
+              "titulo": "Ver ocupados e livres por profissional na semana",
+              "descricao": "Como gestão, quero ler a ocupação da semana sem perguntar à recepção.",
+              "aceite": "Dado que Bia tem 8 faixas de 45 min disponíveis na terça e 5 cortes reservados, incluindo o corte das 18h, quando a gestão abre a ocupação da semana, então vê 5 ocupados e 3 livres para Bia na terça, e o dia lotado aparece com zero livres.",
+              "recorteMinimo": true,
+              "regra": "Ocupação conta reservas confirmadas sobre faixas disponíveis; cancelamento, bloqueio e folga não contam como reserva."
+            }
+          ]
+        },
+        {
+          "id": "decidir",
+          "titulo": "Fechar ou manter o turno",
+          "resultado": "A gestão fecha um turno sem reserva ou mantém o turno aberto quando há procura; o fechamento vale para autoatendimento e recepção.",
+          "stories": [
+            {
+              "id": "fechar-turno",
+              "titulo": "Fechar um turno ocioso sem perder reserva",
+              "descricao": "Como gestão, quero fechar um turno sem reserva sem colocar em risco os atendimentos já marcados.",
+              "aceite": "Dado que Bia tem um corte das 18h às 18h45 na terça e nenhuma reserva depois das 18h45, quando a gestão fecha o turno após as 18h45, então os horários seguintes deixam de aparecer para autoatendimento e recepção e o corte das 18h continua na agenda; se houver qualquer reserva nesse turno, o fechamento é recusado e a gestão vê qual reserva impede.",
+              "recorteMinimo": true,
+              "regra": "Fechamento de turno só é aceito quando não há reserva confirmada no intervalo; atendimentos já marcados permanecem."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Protótipo interativo do Studio Flora: compare a regra de agenda por início idêntico com a regra de intervalo [início, fim).">
+<title>Studio Flora — uma agenda só</title>
+<style>
+  :root {
+    --creme: #F7F1E5;
+    --papel: #FFFDF8;
+    --tinta: #1F2A24;
+    --texto-medio: #46524B;
+    --texto-suave: #5A645D;
+    --verde: #1E4D3B;
+    --verde-escuro: #16382C;
+    --verde-claro: #EAF1EA;
+    --terracota: #A8432B;
+    --terracota-escuro: #9C3B22;
+    --terracota-claro: #FBEAE4;
+    --borda: #DED2BF;
+    --borda-suave: #EAE0D0;
+    --fonte-titulo: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --fonte-texto: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 8% -8%, #FDF6E9 0%, rgba(253, 246, 233, 0) 62%),
+      var(--creme);
+    color: var(--tinta);
+    font-family: var(--fonte-texto);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  button, input { font: inherit; }
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--tinta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .pular {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 20;
+    background: var(--verde);
+    color: #fff;
+    padding: .65rem 1rem;
+    border-radius: 0 0 10px 0;
+    font-weight: 700;
+  }
+  .pular:focus { left: 0; }
+
+  .envelope {
+    width: min(1080px, calc(100% - 2.5rem));
+    margin-inline: auto;
+  }
+
+  .topo {
+    border-bottom: 1px solid var(--borda-suave);
+    padding: .95rem 0;
+  }
+  .topo-interno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: .65rem;
+    min-width: 0;
+  }
+  .marca svg { flex: none; display: block; }
+  .marca-nome {
+    margin: 0;
+    font-family: var(--fonte-titulo);
+    font-size: 1.32rem;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--verde-escuro);
+    font-weight: 700;
+  }
+  .marca-assinatura {
+    margin: .1rem 0 0;
+    font-size: .72rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+  .selo-exemplo {
+    margin: 0;
+    flex: none;
+    font-size: .7rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--texto-medio);
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    padding: .28rem .65rem;
+    background: rgba(255, 253, 248, .65);
+  }
+
+  main { padding-bottom: .5rem; }
+
+  .abertura { padding: 1.7rem 0 .2rem; }
+  .sobrancelha {
+    margin: 0 0 .35rem;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--terracota);
+  }
+  h1, h2, h3 { font-family: var(--fonte-titulo); color: var(--verde-escuro); }
+  h1 {
+    margin: 0 0 .6rem;
+    font-size: clamp(2rem, 4.6vw, 3.1rem);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+    text-wrap: balance;
+  }
+  .linha-fina {
+    margin: 0;
+    max-width: 66ch;
+    font-size: 1.02rem;
+    color: var(--texto-medio);
+  }
+
+  .regra-painel {
+    display: grid;
+    grid-template-columns: minmax(260px, auto) minmax(0, 1fr);
+    gap: 1rem 1.5rem;
+    align-items: center;
+    margin: 1.35rem 0 .85rem;
+    padding: 1rem 1.15rem;
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+  }
+  .regra-campo {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .regra-campo legend {
+    margin-bottom: .35rem;
+    padding: 0;
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .11em;
+    text-transform: uppercase;
+    color: var(--texto-medio);
+  }
+  .segmentado {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: .45rem;
+  }
+  .segmentado input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .segmentado label {
+    display: block;
+    min-height: 44px;
+    padding: .55rem .75rem;
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    background: var(--creme);
+    cursor: pointer;
+    line-height: 1.25;
+    transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .seg-titulo { display: block; font-size: .84rem; font-weight: 750; }
+  .seg-sub { display: block; margin-top: .12rem; font-size: .72rem; opacity: .82; }
+  .segmentado input[type="radio"]:focus-visible + label {
+    outline: 3px solid var(--tinta);
+    outline-offset: 2px;
+  }
+  .segmentado input[type="radio"]:checked + label {
+    background: var(--verde);
+    border-color: var(--verde);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .segmentado input[type="radio"]:not(:checked) + label:hover { border-color: var(--verde); }
+  }
+  .regra-descricao {
+    margin: 0;
+    font-size: .9rem;
+    color: var(--texto-medio);
+  }
+  .regra-descricao code, .explicacao code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: .88em;
+    background: #EFE6D6;
+    color: var(--tinta);
+    padding: .08em .32em;
+    border-radius: 5px;
+  }
+
+  .anuncio {
+    display: flex;
+    gap: .55rem;
+    align-items: flex-start;
+    margin: 0 0 .75rem;
+    padding: .7rem .95rem;
+    background: var(--verde-claro);
+    border-left: 4px solid var(--verde);
+    border-radius: 10px;
+    color: var(--verde-escuro);
+    font-size: .9rem;
+  }
+  .anuncio::before {
+    content: "→";
+    font-weight: 800;
+    line-height: 1.45;
+  }
+
+  .alerta {
+    margin: 0 0 .75rem;
+    padding: .72rem .95rem;
+    background: var(--terracota-claro);
+    border-left: 4px solid var(--terracota);
+    border-radius: 10px;
+    color: #6E2414;
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .quadro {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+    gap: 1rem;
+    align-items: start;
+  }
+
+  .cartao {
+    min-width: 0;
+    padding: 1.05rem 1.15rem 1.15rem;
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 20px;
+    box-shadow: 0 1px 0 rgba(31, 42, 36, .04);
+  }
+  .cartao-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .75rem 1rem;
+    margin-bottom: .5rem;
+  }
+  .cartao h2 {
+    margin: 0;
+    font-size: 1.42rem;
+    line-height: 1.15;
+    font-weight: 700;
+  }
+  .cartao h2 + .nota-grade { margin-top: .3rem; }
+
+  .chave {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 44px;
+    font-size: .78rem;
+    color: var(--texto-medio);
+    cursor: pointer;
+    text-align: right;
+    line-height: 1.2;
+    max-width: 12rem;
+  }
+  .chave input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    flex: none;
+    accent-color: var(--verde);
+    cursor: pointer;
+  }
+
+  .linha-tempo {
+    position: relative;
+    margin: .35rem 0 .55rem;
+    border: 1px solid var(--borda-suave);
+    border-radius: 12px;
+    background: linear-gradient(180deg, #F5EDE0, #FBF6EC);
+    overflow: hidden;
+  }
+  .bloco {
+    position: absolute;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    gap: .25rem;
+    padding: 0 .5rem;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-size: .75rem;
+    font-weight: 750;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bloco-extra {
+    background: #EDE2D0;
+    color: #3D352A;
+    border-color: #D6C6AE;
+  }
+  .bloco-lia { background: var(--verde); color: #fff; }
+  .bloco-ana { background: var(--terracota-escuro); color: #fff; }
+  .bloco-conflito {
+    border: 2px solid #5E1D0E;
+    background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, .28) 0 4px, rgba(255, 255, 255, 0) 4px 8px);
+  }
+  .bloco-sinal {
+    display: inline-grid;
+    place-items: center;
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    border-radius: 50%;
+    background: #FFF6F0;
+    color: #6E2414;
+    font-size: .7rem;
+    font-weight: 900;
+  }
+  .marca-hora {
+    position: absolute;
+    bottom: 4px;
+    transform: translateX(-50%);
+    font-size: .68rem;
+    color: var(--texto-suave);
+    font-variant-numeric: tabular-nums;
+  }
+  .marca-hora.marca-inicio { transform: none; }
+  .marca-hora.marca-fim { transform: translateX(-100%); }
+
+  .lista-agenda {
+    list-style: none;
+    margin: .35rem 0 0;
+    padding: 0;
+  }
+  .item-agenda {
+    display: grid;
+    grid-template-columns: minmax(5.8rem, auto) minmax(0, 1fr) auto;
+    gap: .15rem .6rem;
+    align-items: baseline;
+    padding: .42rem 0;
+    border-top: 1px solid var(--borda-suave);
+    font-size: .83rem;
+  }
+  .item-agenda:first-child { border-top: 0; }
+  .item-hora {
+    font-weight: 700;
+    color: var(--tinta);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .item-quem { min-width: 0; color: var(--texto-medio); }
+  .item-quem strong { color: var(--tinta); }
+  .item-meta { color: var(--texto-suave); }
+  .item-meta::before { content: " · "; }
+  .item-selos { display: flex; flex-wrap: wrap; gap: .25rem; justify-content: flex-end; }
+  .selo {
+    display: inline-block;
+    padding: .1rem .45rem;
+    border-radius: 999px;
+    font-size: .68rem;
+    font-weight: 750;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .selo-confirmada { background: #DDEAE0; color: #17402F; }
+  .selo-ocupado { background: #EFE7D9; color: #51483C; }
+  .selo-conflito { background: #F7DDD3; color: #6E2414; }
+  .nota-grade {
+    margin: .45rem 0 0;
+    font-size: .73rem;
+    color: var(--texto-suave);
+  }
+  .vazio-agenda {
+    margin: .5rem 0 0;
+    font-size: .83rem;
+    color: var(--texto-suave);
+  }
+
+  .servico-escolhido {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: .7rem;
+    padding: .55rem .65rem;
+    border: 1px dashed #C9B9A2;
+    border-radius: 12px;
+    background: #FBF5EA;
+  }
+  .servico-icone {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--verde);
+    color: #fff;
+  }
+  .servico-rotulo {
+    display: block;
+    font-size: .66rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+    line-height: 1.2;
+  }
+  .servico-nome { display: block; font-size: .88rem; font-weight: 750; line-height: 1.3; }
+  .servico-nota {
+    margin-left: auto;
+    font-size: .7rem;
+    color: var(--texto-suave);
+    max-width: 7.5rem;
+    text-align: right;
+    line-height: 1.25;
+  }
+
+  .cliente {
+    padding: .68rem .75rem;
+    border: 1px solid var(--borda-suave);
+    border-radius: 14px;
+    background: #FFFEFA;
+  }
+  .cliente + .cliente { margin-top: .55rem; }
+  .cliente[data-situacao="conflito"] { border-color: #E4B7A7; background: #FFFAF7; }
+  .cliente[data-situacao="confirmada"] { border-color: #BFD6C6; }
+  .cliente-topo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .cliente-nome {
+    display: inline;
+    font-size: .98rem;
+    font-weight: 800;
+    color: var(--tinta);
+  }
+  .canal {
+    display: inline-block;
+    margin-left: .35rem;
+    font-size: .72rem;
+    color: var(--texto-suave);
+  }
+  .estado {
+    flex: none;
+    display: inline-block;
+    padding: .18rem .55rem;
+    border-radius: 999px;
+    background: #EFE7D9;
+    color: #51483C;
+    font-size: .69rem;
+    font-weight: 800;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .estado[data-estado="confirmada"] { background: #DDEAE0; color: #17402F; }
+  .estado[data-estado="conflito"] { background: #F7DDD3; color: #6E2414; }
+  .cliente-detalhe {
+    margin: .35rem 0 0;
+    font-size: .82rem;
+    color: var(--texto-medio);
+  }
+  .cliente-detalhe strong { color: var(--tinta); }
+
+  .alternativas {
+    margin-top: .6rem;
+    padding-top: .55rem;
+    border-top: 1px dashed #DCCFBB;
+  }
+  .alternativas-texto {
+    margin: 0 0 .45rem;
+    font-size: .8rem;
+    color: var(--texto-medio);
+  }
+  .botoes-alternativas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+  .botao-horario {
+    min-height: 40px;
+    padding: .35rem .8rem;
+    border: 1px solid var(--verde);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--verde-escuro);
+    font-weight: 800;
+    font-size: .84rem;
+    cursor: pointer;
+    transition: background-color .14s ease, color .14s ease;
+  }
+  @media (hover: hover) {
+    .botao-horario:hover { background: var(--verde-claro); }
+  }
+  .sem-alternativas .alternativas-texto { color: #6E2414; }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .85rem;
+  }
+  .botao-principal, .botao-secundario {
+    min-height: 44px;
+    padding: .55rem 1rem;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: background-color .14s ease, border-color .14s ease, color .14s ease;
+  }
+  .botao-principal {
+    flex: 1 1 12rem;
+    border: 1px solid var(--verde);
+    background: var(--verde);
+    color: #fff;
+  }
+  @media (hover: hover) {
+    .botao-principal:hover:not(:disabled) { background: var(--verde-escuro); border-color: var(--verde-escuro); }
+    .botao-secundario:hover { border-color: var(--verde); }
+  }
+  .botao-principal:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+  }
+  .botao-secundario {
+    border: 1px solid var(--borda);
+    background: transparent;
+    color: var(--texto-medio);
+  }
+  .dica {
+    margin: .55rem 0 0;
+    font-size: .73rem;
+    color: var(--texto-suave);
+    line-height: 1.4;
+  }
+
+  .explicacao {
+    margin: 1.1rem 0 0;
+    padding: .75rem 1.05rem;
+    background: var(--papel);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+  }
+  .explicacao summary {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: .9rem;
+    color: var(--verde-escuro);
+  }
+  .explicacao summary::marker { color: var(--terracota); }
+  .explicacao[open] summary { margin-bottom: .35rem; }
+  .explicacao-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: .75rem 1.5rem;
+    padding-bottom: .35rem;
+  }
+  .explicacao h3 {
+    margin: 0 0 .3rem;
+    font-size: 1.02rem;
+  }
+  .explicacao ul {
+    margin: 0;
+    padding-left: 1.05rem;
+    font-size: .82rem;
+    color: var(--texto-medio);
+  }
+  .explicacao li { margin-bottom: .25rem; }
+
+  .rodape {
+    margin: 1.4rem auto 2.4rem;
+    padding-top: .9rem;
+    border-top: 1px solid var(--borda-suave);
+    font-size: .76rem;
+    line-height: 1.55;
+    color: var(--texto-suave);
+    max-width: 78ch;
+  }
+  .rodape p { margin: 0 0 .35rem; }
+  .rodape a { text-decoration-thickness: 1px; text-underline-offset: 2px; }
+
+  @media (max-width: 860px) {
+    .quadro { grid-template-columns: minmax(0, 1fr); }
+    .regra-painel { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .envelope { width: calc(100% - 2rem); }
+    .topo-interno { align-items: flex-start; }
+    .selo-exemplo { display: none; }
+    .abertura { padding-top: 1.25rem; }
+    .cartao { padding: .9rem .85rem 1rem; border-radius: 16px; }
+    .item-agenda {
+      grid-template-columns: minmax(5.4rem, auto) minmax(0, 1fr);
+    }
+    .item-selos { grid-column: 1 / -1; justify-content: flex-start; }
+    .servico-nota { display: none; }
+    .regra-descricao { font-size: .86rem; }
+    .linha-tempo { border-radius: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <div class="envelope topo-interno">
+    <div class="marca">
+      <svg viewBox="0 0 48 48" width="38" height="38" aria-hidden="true" focusable="false">
+        <g fill="#E9C4B2" stroke="#1E4D3B" stroke-width="1.6">
+          <ellipse cx="24" cy="11" rx="5" ry="8"/>
+          <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(60 24 24)"/>
+          <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(120 24 24)"/>
+          <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(180 24 24)"/>
+          <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(240 24 24)"/>
+          <ellipse cx="24" cy="11" rx="5" ry="8" transform="rotate(300 24 24)"/>
+        </g>
+        <circle cx="24" cy="24" r="4.4" fill="#D9A441" stroke="#1E4D3B" stroke-width="1.6"/>
+      </svg>
+      <div>
+        <p class="marca-nome">Studio Flora</p>
+        <p class="marca-assinatura">cabelo com calma</p>
+      </div>
+    </div>
+    <p class="selo-exemplo">Exemplo público fictício</p>
+  </div>
+</header>
+
+<main id="conteudo" class="envelope">
+  <section class="abertura" aria-labelledby="titulo-pagina">
+    <p class="sobrancelha">Salão de bairro · uma agenda só</p>
+    <h1 id="titulo-pagina">Duas clientes, uma Bia, dezoito horas.</h1>
+    <p class="linha-fina">Quarta, 23 de dezembro. Lia e Ana querem <strong>Corte</strong> com <strong>Bia</strong> às 18h; o corte leva 45 minutos. Troque a regra e dispare os dois pedidos para comparar o antes e o depois da descoberta.</p>
+  </section>
+
+  <section class="regra-painel" aria-labelledby="regra-titulo">
+    <fieldset class="regra-campo">
+      <legend id="regra-titulo">Regra da agenda</legend>
+      <div class="segmentado">
+        <input type="radio" name="regra" id="regra-antes" value="antes" checked>
+        <label for="regra-antes">
+          <span class="seg-titulo">Antes da descoberta</span>
+          <span class="seg-sub">só bloqueia início idêntico</span>
+        </label>
+        <input type="radio" name="regra" id="regra-depois" value="depois">
+        <label for="regra-depois">
+          <span class="seg-titulo">Depois da descoberta</span>
+          <span class="seg-sub">ocupa [18h, 18h45)</span>
+        </label>
+      </div>
+    </fieldset>
+    <p id="desc-antes" class="regra-descricao">A restrição guarda só o início: duas reservas às 18h colidem, mas uma às 18h30 tem início diferente e passa. A disponibilidade também compara o início exato, então oferece 18h30 mesmo com o corte de 18h indo até 18h45.</p>
+    <p id="desc-depois" class="regra-descricao" hidden>A reserva ocupa o intervalo semiaberto <code>[18h, 18h45)</code>. Qualquer início que cruze esse intervalo é recusado; 18h45 encostado é permitido. A disponibilidade usa a mesma conta.</p>
+  </section>
+
+  <p id="anuncio" class="anuncio" role="status" aria-live="polite" aria-atomic="true">As duas querem 18h. Toque em “As duas pedem 18h” para ver quem confirma e o que a outra recebe.</p>
+  <div id="alerta" class="alerta" role="alert" hidden></div>
+
+  <div class="quadro">
+    <section class="cartao agenda" aria-labelledby="agenda-titulo">
+      <div class="cartao-cabecalho">
+        <div>
+          <p class="sobrancelha">Cadeira da Bia</p>
+          <h2 id="agenda-titulo">A noite de Bia</h2>
+        </div>
+        <label class="chave" for="lotar">
+          <input type="checkbox" id="lotar">
+          <span>Lotar o resto da noite (Duda às 19h)</span>
+        </label>
+      </div>
+      <div id="linha-tempo" class="linha-tempo" aria-hidden="true"></div>
+      <ul id="lista-agenda" class="lista-agenda" aria-label="Reservas na agenda de Bia"></ul>
+      <p class="nota-grade">Grade de inícios a cada 30 min · atendimento das 17h às 20h15.</p>
+    </section>
+
+    <section class="cartao pedidos" aria-labelledby="pedidos-titulo">
+      <div class="cartao-cabecalho">
+        <div>
+          <p class="sobrancelha">Mesmo balcão, duas portas</p>
+          <h2 id="pedidos-titulo">Os pedidos</h2>
+        </div>
+      </div>
+
+      <div class="servico-escolhido">
+        <span class="servico-icone" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+            <circle cx="6" cy="6" r="2.6"/>
+            <circle cx="6" cy="18" r="2.6"/>
+            <path d="M8.2 7.6 20 18M8.2 16.4 20 6"/>
+          </svg>
+        </span>
+        <div>
+          <span class="servico-rotulo">Serviço escolhido</span>
+          <span class="servico-nome">Corte · 45 min · R$ 80</span>
+        </div>
+        <span class="servico-nota">segue com a cliente na reescolha</span>
+      </div>
+
+      <div class="cliente" id="cartao-lia" data-situacao="aguardando">
+        <div class="cliente-topo">
+          <div><span class="cliente-nome">Lia</span><span class="canal">autoatendimento</span></div>
+          <span class="estado" id="estado-lia" data-estado="aguardando">aguardando</span>
+        </div>
+        <p class="cliente-detalhe" id="detalhe-lia">Quer Corte com Bia às 18h pelo autoatendimento.</p>
+      </div>
+
+      <div class="cliente" id="cartao-ana" data-situacao="aguardando">
+        <div class="cliente-topo">
+          <div><span class="cliente-nome">Ana</span><span class="canal">recepção</span></div>
+          <span class="estado" id="estado-ana" data-estado="aguardando">aguardando</span>
+        </div>
+        <p class="cliente-detalhe" id="detalhe-ana">Quer Corte com Bia às 18h pela recepção.</p>
+        <div id="bloco-alternativas" class="alternativas" hidden>
+          <p id="alternativas-texto" class="alternativas-texto"></p>
+          <div id="botoes-alternativas" class="botoes-alternativas"></div>
+        </div>
+      </div>
+
+      <div class="acoes">
+        <button type="button" id="btn-disputa" class="botao-principal" aria-describedby="dica">As duas pedem 18h</button>
+        <button type="button" id="btn-reiniciar" class="botao-secundario">Recomeçar</button>
+      </div>
+      <p id="dica" class="dica">Os dois canais escrevem na mesma agenda. Nesta simulação, os pedidos chegam na ordem Lia e depois Ana; no banco real, vale quem a transação confirmar primeiro.</p>
+    </section>
+  </div>
+
+  <details class="explicacao">
+    <summary>Como a regra de intervalo muda o resultado</summary>
+    <div class="explicacao-grade">
+      <div>
+        <h3>Antes da descoberta</h3>
+        <ul>
+          <li>O banco guarda <code>UNIQUE(profissional, horário_de_início)</code>.</li>
+          <li>18h ocupa só o rótulo 18h; 18h30 tem outro início e é aceito.</li>
+          <li>A grade de 30 min oferece 18h30 como livre, mesmo quando 18h30–19h15 cruza 18h–18h45.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Depois da descoberta</h3>
+        <ul>
+          <li>A reserva guarda início e fim: corte de 45 min às 18h ocupa <code>[18h, 18h45)</code>.</li>
+          <li>Sobreposição acontece quando <code>início &lt; outro.fim</code> e <code>fim &gt; outro.início</code>.</li>
+          <li>18h30 cruza 18h–18h45 e é recusado; 18h45 encosta e é aceito; 19h fica livre.</li>
+          <li>Repetir o pedido com a mesma chave devolve a reserva existente, sem duplicar.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota-grade">Na prova em SQLite, a regra é garantida no banco por gatilho de sobreposição e transação de escrita serializada; a lista de horários livres usa a mesma conta.</p>
+  </details>
+</main>
+
+<footer class="rodape envelope">
+  <p><strong>Studio Flora</strong> é um exemplo público fictício. Este protótipo é uma simulação de hipótese feita no navegador: nenhum teste com usuários foi realizado e nenhum dado é gravado. Clientes extras (Clara, Duda), recepção e autoatendimento fazem parte do cenário.</p>
+  <p>A prova concorrente em SQLite está em <a href="prova.py">prova.py</a>, com resultados em <a href="resultados-prova.json">resultados-prova.json</a>; as decisões de domínio e arquitetura estão em <a href="decisao.md">decisao.md</a>.</p>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var SERVICO = { nome: "Corte", duracao: 45, preco: "R$ 80" };
+  var JANELA_INICIO = 17 * 60;
+  var JANELA_FIM = 20 * 60 + 15;
+  var MINUTOS_JANELA = JANELA_FIM - JANELA_INICIO;
+  var SLOTS = [17 * 60, 17 * 60 + 30, 18 * 60, 18 * 60 + 30, 19 * 60, 19 * 60 + 30];
+  var PEDIDO = 18 * 60;
+
+  var radioAntes = document.getElementById("regra-antes");
+  var radioDepois = document.getElementById("regra-depois");
+  var descAntes = document.getElementById("desc-antes");
+  var descDepois = document.getElementById("desc-depois");
+  var anuncio = document.getElementById("anuncio");
+  var alerta = document.getElementById("alerta");
+  var timeline = document.getElementById("linha-tempo");
+  var listaAgenda = document.getElementById("lista-agenda");
+  var lotar = document.getElementById("lotar");
+  var cartaoLia = document.getElementById("cartao-lia");
+  var cartaoAna = document.getElementById("cartao-ana");
+  var estadoLia = document.getElementById("estado-lia");
+  var estadoAna = document.getElementById("estado-ana");
+  var detalheLia = document.getElementById("detalhe-lia");
+  var detalheAna = document.getElementById("detalhe-ana");
+  var blocoAlternativas = document.getElementById("bloco-alternativas");
+  var alternativasTexto = document.getElementById("alternativas-texto");
+  var botoesAlternativas = document.getElementById("botoes-alternativas");
+  var btnDisputa = document.getElementById("btn-disputa");
+  var btnReiniciar = document.getElementById("btn-reiniciar");
+
+  var estado = {
+    regra: "antes",
+    noiteCheia: false,
+    reservas: [],
+    lia: { situacao: "aguardando", inicio: null, fim: null },
+    ana: { situacao: "aguardando", inicio: null, fim: null, alternativas: [] },
+    fase: "inicial"
+  };
+
+  function minutosParaTexto(minutos) {
+    var horas = Math.floor(minutos / 60);
+    var resto = minutos % 60;
+    if (resto === 0) return horas + "h";
+    return horas + "h" + String(resto).padStart(2, "0");
+  }
+
+  function faixaTexto(inicio, fim) {
+    return minutosParaTexto(inicio) + "–" + minutosParaTexto(fim);
+  }
+
+  function reservasBase(noiteCheia) {
+    var base = [
+      { id: "clara", cliente: "Clara", inicio: 17 * 60, fim: 17 * 60 + 45, origem: "recepção", fixa: true }
+    ];
+    if (noiteCheia) {
+      base.push({ id: "duda", cliente: "Duda", inicio: 19 * 60, fim: 19 * 60 + 45, origem: "recepção", fixa: true });
+    }
+    return base;
+  }
+
+  function conflitaCom(regra, inicio, fim, reservas) {
+    return reservas.some(function (r) {
+      if (regra === "antes") {
+        return r.inicio === inicio;
+      }
+      return r.inicio < fim && r.fim > inicio;
+    });
+  }
+
+  function alternativasLivres(regra, reservas) {
+    return SLOTS.filter(function (slot) {
+      if (slot <= PEDIDO) return false;
+      return !conflitaCom(regra, slot, slot + SERVICO.duracao, reservas);
+    });
+  }
+
+  function sobreposicoes(reservas) {
+    var pares = [];
+    for (var i = 0; i < reservas.length; i += 1) {
+      for (var j = i + 1; j < reservas.length; j += 1) {
+        var a = reservas[i];
+        var b = reservas[j];
+        if (a.inicio < b.fim && a.fim > b.inicio) {
+          pares.push({ a: a, b: b, minutos: Math.min(a.fim, b.fim) - Math.max(a.inicio, b.inicio) });
+        }
+      }
+    }
+    return pares;
+  }
+
+  function descreverSobreposicoes(pares) {
+    return pares.map(function (par) {
+      return par.a.cliente + " (" + faixaTexto(par.a.inicio, par.a.fim) + ") e " +
+        par.b.cliente + " (" + faixaTexto(par.b.inicio, par.b.fim) + ") compartilham " +
+        par.minutos + " min";
+    }).join("; ");
+  }
+
+  function anunciar(texto) {
+    anuncio.textContent = texto;
+  }
+
+  function reiniciar(mensagem) {
+    estado.reservas = reservasBase(estado.noiteCheia);
+    estado.lia = { situacao: "aguardando", inicio: null, fim: null };
+    estado.ana = { situacao: "aguardando", inicio: null, fim: null, alternativas: [] };
+    estado.fase = "inicial";
+    render();
+    if (mensagem) anunciar(mensagem);
+  }
+
+  function disputar() {
+    if (estado.fase !== "inicial") return;
+
+    var inicio = PEDIDO;
+    var fim = inicio + SERVICO.duracao;
+
+    if (!conflitaCom(estado.regra, inicio, fim, estado.reservas)) {
+      estado.reservas.push({ id: "lia", cliente: "Lia", inicio: inicio, fim: fim, origem: "autoatendimento" });
+      estado.lia = { situacao: "confirmada", inicio: inicio, fim: fim };
+    } else {
+      estado.lia = { situacao: "conflito", inicio: null, fim: null };
+    }
+
+    if (!conflitaCom(estado.regra, inicio, fim, estado.reservas)) {
+      estado.reservas.push({ id: "ana", cliente: "Ana", inicio: inicio, fim: fim, origem: "recepção" });
+      estado.ana = { situacao: "confirmada", inicio: inicio, fim: fim, alternativas: [] };
+    } else {
+      var livres = alternativasLivres(estado.regra, estado.reservas);
+      estado.ana = { situacao: "conflito", inicio: null, fim: null, alternativas: livres };
+    }
+
+    estado.fase = "disputado";
+    var mensagem;
+    var quantidade = estado.ana.alternativas.length;
+    if (estado.lia.situacao === "confirmada" && estado.ana.situacao === "conflito") {
+      if (quantidade === 0) {
+        estado.fase = "sem_alternativas";
+        mensagem = "Lia confirmou 18h. Ana recebeu conflito e não há nenhum horário livre com Bia nesta noite.";
+      } else if (estado.regra === "antes") {
+        mensagem = "Lia confirmou 18h. Ana recebeu conflito em 18h; a regra antiga ainda mostra " +
+          (quantidade === 1 ? "1 horário como livre" : quantidade + " horários como livres") + " depois das 18h.";
+      } else {
+        mensagem = "Lia confirmou 18h. Ana recebeu conflito em 18h; a regra de intervalo oferece " +
+          (quantidade === 1 ? "1 horário realmente livre" : quantidade + " horários realmente livres") + " depois das 18h.";
+      }
+    } else if (estado.lia.situacao === "confirmada" && estado.ana.situacao === "confirmada") {
+      estado.fase = "resolvido";
+      mensagem = "Os dois pedidos foram confirmados às 18h.";
+    } else if (estado.lia.situacao === "conflito") {
+      estado.fase = "resolvido";
+      mensagem = "As 18h já estavam ocupadas; o pedido de Lia recebeu conflito.";
+    } else {
+      estado.fase = "resolvido";
+      mensagem = "Os pedidos foram processados.";
+    }
+
+    render();
+    anunciar(mensagem);
+  }
+
+  function escolherHorario(slot) {
+    if (estado.ana.situacao !== "conflito") return;
+    if (estado.ana.alternativas.indexOf(slot) === -1) return;
+
+    var fim = slot + SERVICO.duracao;
+    estado.reservas.push({ id: "ana", cliente: "Ana", inicio: slot, fim: fim, origem: "recepção" });
+    estado.ana = { situacao: "confirmada", inicio: slot, fim: fim, alternativas: [] };
+    estado.fase = "resolvido";
+    render();
+
+    var pares = sobreposicoes(estado.reservas);
+    if (pares.length > 0) {
+      anunciar("Reserva da Ana registrada às " + minutosParaTexto(slot) +
+        ", mas a agenda ficou com sobreposição: " + descreverSobreposicoes(pares) + ".");
+    } else if (estado.regra === "antes") {
+      anunciar("Pronto, Ana! Corte com Bia às " + minutosParaTexto(slot) +
+        " confirmado. Desta vez não houve sobreposição; a regra antiga ainda oferecia 18h30 como livre.");
+    } else {
+      anunciar("Pronto, Ana! Corte com Bia às " + minutosParaTexto(slot) +
+        " confirmado. O serviço escolhido foi mantido: Corte, 45 min, R$ 80.");
+    }
+  }
+
+  function criarSelo(texto, classe) {
+    var selo = document.createElement("span");
+    selo.className = "selo " + classe;
+    selo.textContent = texto;
+    return selo;
+  }
+
+  function renderAgenda() {
+    var pares = sobreposicoes(estado.reservas);
+    var idsEmConflito = {};
+    pares.forEach(function (par) {
+      idsEmConflito[par.a.id] = true;
+      idsEmConflito[par.b.id] = true;
+    });
+
+    timeline.textContent = "";
+
+    var ordenadas = estado.reservas.slice().sort(function (a, b) {
+      return a.inicio - b.inicio || a.fim - b.fim || a.cliente.localeCompare(b.cliente);
+    });
+    var finaisDasFaixas = [];
+    var comFaixa = ordenadas.map(function (reserva) {
+      var faixa = -1;
+      for (var i = 0; i < finaisDasFaixas.length; i += 1) {
+        if (finaisDasFaixas[i] <= reserva.inicio) {
+          faixa = i;
+          break;
+        }
+      }
+      if (faixa === -1) {
+        faixa = finaisDasFaixas.length;
+        finaisDasFaixas.push(reserva.fim);
+      } else {
+        finaisDasFaixas[faixa] = reserva.fim;
+      }
+      return { reserva: reserva, faixa: faixa };
+    });
+
+    var totalFaixas = Math.max(1, finaisDasFaixas.length);
+    timeline.style.height = (totalFaixas * 42 + 32) + "px";
+
+    comFaixa.forEach(function (item) {
+      var reserva = item.reserva;
+      var bloco = document.createElement("div");
+      var classes = "bloco ";
+      if (reserva.fixa) {
+        classes += "bloco-extra ";
+      } else if (reserva.id === "lia") {
+        classes += "bloco-lia ";
+      } else {
+        classes += "bloco-ana ";
+      }
+      if (idsEmConflito[reserva.id]) classes += "bloco-conflito ";
+      bloco.className = classes.trim();
+      bloco.style.left = (((reserva.inicio - JANELA_INICIO) / MINUTOS_JANELA) * 100).toFixed(3) + "%";
+      bloco.style.width = (((reserva.fim - reserva.inicio) / MINUTOS_JANELA) * 100).toFixed(3) + "%";
+      bloco.style.top = (10 + item.faixa * 42) + "px";
+
+      var nome = document.createElement("span");
+      nome.textContent = reserva.cliente;
+      bloco.appendChild(nome);
+
+      if (idsEmConflito[reserva.id]) {
+        var sinal = document.createElement("span");
+        sinal.className = "bloco-sinal";
+        sinal.setAttribute("aria-hidden", "true");
+        sinal.textContent = "!";
+        bloco.appendChild(sinal);
+      }
+      bloco.setAttribute("title", reserva.cliente + " · " + faixaTexto(reserva.inicio, reserva.fim));
+      timeline.appendChild(bloco);
+    });
+
+    [17, 18, 19, 20].forEach(function (hora) {
+      var marca = document.createElement("span");
+      marca.className = "marca-hora";
+      marca.style.left = (((hora * 60 - JANELA_INICIO) / MINUTOS_JANELA) * 100).toFixed(3) + "%";
+      if (hora === 17) marca.classList.add("marca-inicio");
+      if (hora === 20) marca.classList.add("marca-fim");
+      marca.textContent = hora + "h";
+      timeline.appendChild(marca);
+    });
+
+    listaAgenda.textContent = "";
+    ordenadas.forEach(function (reserva) {
+      var item = document.createElement("li");
+      item.className = "item-agenda";
+
+      var hora = document.createElement("span");
+      hora.className = "item-hora";
+      hora.textContent = faixaTexto(reserva.inicio, reserva.fim);
+      item.appendChild(hora);
+
+      var quem = document.createElement("span");
+      quem.className = "item-quem";
+      var forte = document.createElement("strong");
+      forte.textContent = reserva.cliente;
+      quem.appendChild(forte);
+      var meta = document.createElement("span");
+      meta.className = "item-meta";
+      meta.textContent = reserva.fixa ? "ocupado · recepção" : "Corte · " + reserva.origem;
+      quem.appendChild(meta);
+      item.appendChild(quem);
+
+      var selos = document.createElement("span");
+      selos.className = "item-selos";
+      if (reserva.fixa) {
+        selos.appendChild(criarSelo("ocupado", "selo-ocupado"));
+      } else {
+        selos.appendChild(criarSelo("confirmada", "selo-confirmada"));
+        if (idsEmConflito[reserva.id]) {
+          selos.appendChild(criarSelo("sobreposição", "selo-conflito"));
+        }
+      }
+      item.appendChild(selos);
+      listaAgenda.appendChild(item);
+    });
+
+    if (pares.length > 0) {
+      alerta.hidden = false;
+      alerta.textContent = "Agenda de Bia com sobreposição: " + descreverSobreposicoes(pares) + ".";
+    } else {
+      alerta.hidden = true;
+      alerta.textContent = "";
+    }
+  }
+
+  function renderPedidos() {
+    cartaoLia.setAttribute("data-situacao", estado.lia.situacao);
+    estadoLia.textContent = estado.lia.situacao;
+    estadoLia.setAttribute("data-estado", estado.lia.situacao);
+    if (estado.lia.situacao === "confirmada") {
+      detalheLia.textContent = "Corte com Bia · " + faixaTexto(estado.lia.inicio, estado.lia.fim) +
+        " · R$ 80. Confirmada pelo autoatendimento.";
+    } else if (estado.lia.situacao === "conflito") {
+      detalheLia.textContent = "Recebeu conflito ao pedir 18h; a agenda já estava ocupada.";
+    } else {
+      detalheLia.textContent = "Quer Corte com Bia às 18h pelo autoatendimento.";
+    }
+
+    cartaoAna.setAttribute("data-situacao", estado.ana.situacao);
+    estadoAna.textContent = estado.ana.situacao;
+    estadoAna.setAttribute("data-estado", estado.ana.situacao);
+
+    if (estado.ana.situacao === "aguardando") {
+      detalheAna.textContent = "Quer Corte com Bia às 18h pela recepção.";
+      blocoAlternativas.hidden = true;
+      blocoAlternativas.parentElement.classList.remove("sem-alternativas");
+      botoesAlternativas.textContent = "";
+    } else if (estado.ana.situacao === "conflito") {
+      blocoAlternativas.hidden = false;
+      estadoAna.textContent = "conflito";
+      estadoAna.setAttribute("data-estado", "conflito");
+
+      var semAlternativas = estado.ana.alternativas.length === 0;
+      blocoAlternativas.parentElement.classList.toggle("sem-alternativas", semAlternativas);
+      botoesAlternativas.textContent = "";
+
+      if (estado.regra === "antes") {
+        detalheAna.textContent = "As 18h já têm início ocupado por Lia. A regra antiga ainda lista horários abaixo como livres, mesmo quando cruzam a agenda.";
+        if (semAlternativas) {
+          alternativasTexto.textContent = "Nenhum início exato sobrou depois das 18h. O Corte de 45 min continua escolhido.";
+        } else {
+          alternativasTexto.textContent = "Horários que a regra antiga mostra como livres depois das 18h. Escolha um sem refazer o serviço:";
+        }
+      } else if (semAlternativas) {
+        detalheAna.textContent = "As 18h foram ocupadas por Lia (18h–18h45). Pela regra de intervalo, 17h30 cruzaria Clara (17h–17h45), 18h30 cruzaria Lia (18h–18h45) e Duda (19h–19h45), e 19h e 19h30 cruzariam Duda.";
+        alternativasTexto.textContent = "Nenhum horário livre com Bia nesta noite. O Corte de 45 min continua guardado; a recepção pode oferecer outro dia ou outra profissional.";
+      } else {
+        detalheAna.textContent = "As 18h foram ocupadas por Lia (18h–18h45). Um início às 18h30 cruzaria esse intervalo.";
+        alternativasTexto.textContent = "Horários realmente livres com Bia depois das 18h. Escolha um sem refazer o serviço:";
+      }
+
+      estado.ana.alternativas.forEach(function (slot) {
+        var botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "botao-horario";
+        botao.dataset.slot = String(slot);
+        botao.textContent = minutosParaTexto(slot);
+        botao.setAttribute("aria-label", "Escolher " + minutosParaTexto(slot) + " para Corte com Bia");
+        botoesAlternativas.appendChild(botao);
+      });
+    } else {
+      var paresAna = sobreposicoes(estado.reservas).filter(function (par) {
+        return par.a.id === "ana" || par.b.id === "ana";
+      });
+      blocoAlternativas.hidden = true;
+      botoesAlternativas.textContent = "";
+      blocoAlternativas.parentElement.classList.remove("sem-alternativas");
+
+      if (paresAna.length > 0) {
+        estadoAna.textContent = "sobreposição";
+        estadoAna.setAttribute("data-estado", "conflito");
+        detalheAna.textContent = "Corte com Bia · " + faixaTexto(estado.ana.inicio, estado.ana.fim) +
+          " · R$ 80. A regra antiga aceitou, mas este horário cruza outro atendimento.";
+      } else {
+        estadoAna.textContent = "confirmada";
+        estadoAna.setAttribute("data-estado", "confirmada");
+        detalheAna.textContent = "Corte com Bia · " + faixaTexto(estado.ana.inicio, estado.ana.fim) +
+          " · R$ 80. Confirmada pela recepção, sem trocar o serviço.";
+      }
+    }
+
+    lotar.checked = estado.noiteCheia;
+  }
+
+  function render() {
+    descAntes.hidden = estado.regra !== "antes";
+    descDepois.hidden = estado.regra !== "depois";
+
+    renderAgenda();
+    renderPedidos();
+
+    var inicial = estado.fase === "inicial";
+    btnDisputa.disabled = !inicial;
+    btnDisputa.textContent = inicial ? "As duas pedem 18h" : "Pedidos enviados";
+  }
+
+  radioAntes.addEventListener("change", function () {
+    if (!radioAntes.checked) return;
+    estado.regra = "antes";
+    reiniciar("Regra “Antes da descoberta” ativa: a agenda só bloqueia início idêntico. Cenário reiniciado.");
+  });
+
+  radioDepois.addEventListener("change", function () {
+    if (!radioDepois.checked) return;
+    estado.regra = "depois";
+    reiniciar("Regra “Depois da descoberta” ativa: a reserva ocupa [início, fim). Cenário reiniciado.");
+  });
+
+  lotar.addEventListener("change", function () {
+    estado.noiteCheia = lotar.checked;
+    if (estado.noiteCheia) {
+      reiniciar("Noite da Bia lotada: Duda ocupa 19h–19h45. Cenário reiniciado.");
+    } else {
+      reiniciar("Noite da Bia liberada: Duda saiu da agenda. Cenário reiniciado.");
+    }
+  });
+
+  btnDisputa.addEventListener("click", disputar);
+
+  btnReiniciar.addEventListener("click", function () {
+    reiniciar("Cenário reiniciado. Os dois pedidos voltaram para 18h.");
+  });
+
+  botoesAlternativas.addEventListener("click", function (evento) {
+    var botao = evento.target.closest("button[data-slot]");
+    if (!botao) return;
+    escolherHorario(Number(botao.dataset.slot));
+  });
+
+  estado.regra = radioDepois.checked ? "depois" : "antes";
+  estado.noiteCheia = lotar.checked;
+  reiniciar();
+})();
+</script>
+</body>
+</html>

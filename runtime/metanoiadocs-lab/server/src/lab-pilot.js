@@ -1,9 +1,8 @@
 // Local demonstration only. No imported accounts, access tokens or external agent providers.
 import { createHmac, randomUUID, randomBytes, timingSafeEqual } from 'node:crypto';
 import { writeFileSync } from 'node:fs';
-import { pool, defaultSpaceId, createSession } from './db.js';
-import { createTaskRow } from './tasks.js';
-import { ensureTaskPage } from './task-writes.js';
+import { pool, createSession } from './db.js';
+import { historicalWorkspace, seedPilot } from './lab-pilot-edition.js';
 import { stripKey, withKey } from './task-key.js';
 import { isPerson } from './approval.js';
 
@@ -11,12 +10,12 @@ import { isPerson } from './approval.js';
 // origin supplied by the browser. Older local demos retain their own guard.
 const workspace = process.env.ADL_WORKSPACE;
 const shellPort = Number(process.env.ADL_SHELL_PORT);
-const legacyDemo = false;
+const historical = Boolean(historicalWorkspace) && workspace === historicalWorkspace;
 if (workspace && (!/^[a-z][a-z0-9-]{0,38}$/.test(workspace) ||
     !Number.isInteger(shellPort) || shellPort < 1024 || shellPort > 65534 ||
     process.env.LAB_OBJECTS !== '1')) throw Error('Invalid local workspace');
-const database = legacyDemo ? 'adl_pilot9_audit' : 'adl_' + workspace?.replaceAll('-', '_');
-const names = workspace && !legacyDemo
+const database = historical ? 'adl_pilot9_audit' : 'adl_' + workspace?.replaceAll('-', '_');
+const names = workspace && !historical
   ? {ana: 'Design Lab local', leo: 'Revisão local', quality: 'Agente de qualidade'}
   : { ana: 'Ana', leo: 'Léo', quality: 'Agente de qualidade' };
 async function prepare(createDocRow) {
@@ -53,7 +52,7 @@ async function prepare(createDocRow) {
       ['lab-' + key, key + '@lab.invalid', name, key === 'quality' ? 'agent' : 'person'],
     );
   }
-  return null;
+  return seedPilot(workspace, names, createDocRow);
 }
 
 const validText = (s, n) => typeof s === 'string' && s.trim().length && s.length <= n && !s.includes('\0');

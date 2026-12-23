@@ -53,10 +53,10 @@ function auditRestoreOrigin(origin, fallback) {
 }
 
 function auditViewURL() {
-  return vShare(vSnapshot());
+  return storyMap.share(storyMap.snapshot());
 }
 function auditSyncView() {
-  if (isVista() && !$("#rDrawer") && !document.documentElement.classList.contains("embedded8"))
+  if (storyMap.isActive() && !$("#rDrawer") && !document.documentElement.classList.contains("embedded8"))
     history.replaceState(null, "", auditViewURL());
 }
 function auditFocusStory() {
@@ -115,7 +115,7 @@ function auditActivities(root, p) {
       if (!slot.isConnected) return;
       const rows = [...entries];
       const choice = p.source === "rounds" && Object.values(D.choices).includes(p.sourceKey);
-      if (choice) rows.push({ type: "Escolha registrada", author: "Acervo Projeto" });
+      if (choice) rows.push({ type: "Escolha registrada", author: `Acervo ${labEdition.legacyName}` });
       if (p.id === LIVE_ID) {
         for (const event of (live?.history || []).slice(0, 4)) {
           const type = event.action === "Exemplo de aceite sugerido" ? "Proposta de agente" :

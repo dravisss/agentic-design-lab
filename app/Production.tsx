@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Eye, MessageSquare } from 'lucide-react'
-import { linked, screenOf, selection, visibleRounds } from '../lib/lens.mjs'
+import { linked, screenOf, selection, visibleRounds } from '#adl/classico/lens'
 import { Thumbnail } from './Library'
 import { prefix } from './Projects'
 

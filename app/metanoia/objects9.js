@@ -71,7 +71,7 @@ async function initObjects9() {
       source: "databases",
       sourceKey: source,
       icon: "Database",
-      group: "Projeto",
+      group: labEdition.legacyName,
     });
     const target = {
       journeys: ["Passos", "steps"],
@@ -442,7 +442,7 @@ function context9() {
   return (
     $("#rDrawer")?.dataset.id ||
     kbPage()?.id ||
-    (isVista() ? V.selected || mapJourney() || "produto" : "produto")
+    (storyMap.isActive() ? storyMap.state.selected || storyMap.journeyId() || "produto" : "produto")
   );
 }
 function anchors9(p) {
@@ -760,7 +760,6 @@ function keys9(e) {
     invoke9(e.key === "@" ? context9() : null);
   }
 }
-window.addEventListener("keydown", keys9, true);
 window.addEventListener("message", (e) => {
   if (
     e.origin !== location.origin ||
@@ -806,16 +805,6 @@ setInterval(async () => {
   }
 }, 2100);
 
-let previous9;
-new MutationObserver(() => {
-  const drawer = $("#rDrawer");
-  if (drawer === previous9) return;
-  previous9 = drawer;
-  if (isVista() && $("#vPlane"))
-    requestAnimationFrame(() => {
-      if ($("#vPlane")) vLayout(false);
-    });
-}).observe(document.body, { childList: true });
 window.addEventListener(
   "keydown",
   (e) => {

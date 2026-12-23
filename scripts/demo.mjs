@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import path from 'node:path'
-import { serve } from '../lib/server.mjs'
+import { serve } from '../lib/classico/server.mjs'
 const dir = path.resolve('work/demo/.design-lab')
 if (!fs.existsSync(dir))
   execFileSync(process.execPath, [

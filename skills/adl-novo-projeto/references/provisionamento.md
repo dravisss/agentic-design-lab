@@ -24,7 +24,7 @@ Se a criação for interrompida, confira o registro e os logs antes de retomar p
 
 ## Uma versão para todos
 
-- A interface vem de `app/metanoia/`. Servidor e editor vêm do mesmo checkout irmão `metanoiadocs-lab`. Para outra instalação, defina `METANOIA_DIR` de forma uniforme para o kit inteiro. Use as dependências já instaladas do kit, do fork, Node 22, Python 3 e PostgreSQL compatível com os clusters locais.
+- A interface vem de `app/metanoia/`. Servidor e editor vêm de `runtime/metanoiadocs-lab/` na raiz do kit. No checkout de desenvolvimento, esse diretório inclui as fontes do editor. Consulte `node adl.mjs projeto verificar` para localizar o runtime em uso. Use as dependências já instaladas do kit e do runtime, Node 22.13 ou posterior, Python 3 e PostgreSQL compatível com os clusters locais.
 - A versão vigente é a das fontes locais do kit e do fork. Não buscar automaticamente a ponta de um repositório remoto. O gerenciador identifica o código do editor pelo conteúdo e reutiliza uma única compilação para todos os projetos.
 - Depois de alterar o código comum, rode `python3 scripts/metanoia.py sync` uma vez. Esse comando inicia os projetos registrados e reinicia somente serviços gerenciados desatualizados. Ao criar ou abrir um projeto o gerenciador também confere os demais ativos. Recarregue as abas antigas depois de concluir edições em curso.
 - Para validar uma versão em um único projeto ativo, use `python3 scripts/metanoia.py sync --only ID`. Durante esse ensaio, `status` pode indicar divergência nas outras instâncias até a próxima sincronização geral.

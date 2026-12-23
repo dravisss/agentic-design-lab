@@ -47,7 +47,7 @@ Configure o servidor stdio para iniciar:
 node /caminho/do/kit/adl.mjs wiki mcp "$ORIGEM"
 ```
 
-O cliente precisa executar o processo na máquina do Lab. O kit usa o SDK do checkout do MetanoiaDocs. Defina `METANOIA_DIR` quando o checkout estiver em outra pasta. As ferramentas são `adl_skills`, `adl_read_skill`, `adl_story_context`, `adl_read_source`, `adl_save_checkpoint` e `adl_request_review`. A origem de revisão permite ensaiar uma segunda sessão.
+O cliente precisa executar o processo na máquina do Lab. O conector usa o SDK do servidor em `runtime/metanoiadocs-lab/server/`. O comando `projeto verificar` mostra o runtime em uso e as dependências que faltam. As ferramentas são `adl_skills`, `adl_read_skill`, `adl_story_context`, `adl_read_source`, `adl_save_checkpoint` e `adl_request_review`. A origem de revisão permite ensaiar uma segunda sessão.
 
 Em `adl_read_source`, informe `story`, `source` e `checkpoint` para reabrir a versão guardada. Ao consultar pelo terminal, o sandbox do harness precisa permitir alcançar a porta local do projeto. Se essa origem ou o MCP estiver indisponível, informe o bloqueio e solicite acesso à instância.
 

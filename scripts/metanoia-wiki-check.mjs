@@ -5,8 +5,8 @@ import { createRequire } from 'node:module'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { execFileSync } from 'node:child_process'
-import { wikiClient } from '../lib/wiki-client.mjs'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
+import { wikiClient } from '../lib/wiki/wiki-client.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
 
 const main = process.argv[2], peer = process.argv[3]
 const root = fileURLToPath(new URL('../', import.meta.url))

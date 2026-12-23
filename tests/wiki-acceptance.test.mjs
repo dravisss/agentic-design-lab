@@ -3,11 +3,12 @@ import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { once } from 'node:events'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 import { wikiClient } from '../lib/wiki-client.mjs'
 
 test('wiki aceite --help shows the public usage without a Story link', () => {
   const cli = new URL('../adl.mjs', import.meta.url)
-  const output = execFileSync(process.execPath, [cli.pathname, 'wiki', 'aceite', '--help'], { encoding: 'utf8' })
+  const output = execFileSync(process.execPath, [fileURLToPath(cli), 'wiki', 'aceite', '--help'], { encoding: 'utf8' })
   assert.match(output, /ARQUIVO-TEXTO\|- --revisao N/)
   assert.match(output, /wiki aceite "\$LINK_DA_STORY" -/)
 })

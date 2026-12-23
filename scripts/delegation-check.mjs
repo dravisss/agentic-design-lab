@@ -7,16 +7,16 @@ import { chromium } from 'playwright-core'
 import { createRequire } from 'node:module'
 import { randomUUID } from 'node:crypto'
 import assert from 'node:assert/strict'
-import { metanoiaRuntime } from '../lib/metanoia-runtime.mjs'
-import { managerFetch } from '../lib/manager-fetch.mjs'
+import { metanoiaRuntime } from '../lib/projetos/metanoia-runtime.mjs'
+import { managerFetch } from '../lib/manager/manager-fetch.mjs'
 const D = fs.mkdtempSync('/tmp/adl-delegation-')
 process.env.ADL_HOME = D + '/h'
 delete process.env.ADL_DELEGATION
 const kit = fileURLToPath(new URL('../', import.meta.url))
-const { wikiClient } = await import('../lib/wiki-client.mjs')
+const { wikiClient } = await import('../lib/wiki/wiki-client.mjs')
 const { taskRequest, delegatedClient } =
-  await import('../lib/delegation-client.mjs')
-const { registeredProjects, home } = await import('../lib/manager-registry.mjs')
+  await import('../lib/mcp/delegation-client.mjs')
+const { registeredProjects, home } = await import('../lib/manager/manager-registry.mjs')
 const cli = (...args) =>
   execFileSync(process.execPath, [kit + 'adl.mjs', ...args], {
     encoding: 'utf8',
