@@ -49,7 +49,7 @@ module.exports = function (port, serve, cfg) {
       up === cfg.api &&
       !/^\/api\/comments\/[a-f0-9-]+(?:\/resolve)?$/.test(path) &&
       !/^\/api\/lab\/activity\/[a-zA-Z0-9_.-]+$/.test(path) &&
-      !/^\/api\/lab\/wiki\/stories\/[a-zA-Z0-9_.-]+(?:\/sources\/[a-zA-Z0-9_.-]+|\/checkpoints(?:\/[a-zA-Z0-9_.-]+\/review)?)?$/.test(path) &&
+      !/^\/api\/lab\/wiki\/stories\/[a-zA-Z0-9_.-]+(?:\/sources\/[a-zA-Z0-9_.-]+|\/memory|\/checkpoints(?:\/[a-zA-Z0-9_.-]+\/review)?)?$/.test(path) &&
       path !== "/api/search" &&
       path !== "/api/settings/transcription" &&
       !/^\/api\/lab\/(story|session|propose|decide|pages(?:\/[a-zA-Z0-9_.-]+\/(?:versions|snapshot|restore))?)$/.test(

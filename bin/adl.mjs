@@ -39,11 +39,12 @@ if (process.env.ADL_DELEGATION !== undefined && process.argv.slice(2).join(' ') 
   console.error('Esta sessão só pode usar wiki mcp --delegado. Se não houver canal, entregue uma proposta sem gravação.')
   process.exit(1)
 }
+const teamCommand = ['equipe', 'sync'].includes(process.argv[2]) ? process.argv[2] : null
 const managerArgs = process.argv[2] === 'manager' ? process.argv.slice(3) : null
 const objectArgs = process.argv[2] === 'objetos' ? process.argv.slice(3) : null
 const wikiArgs = process.argv[2] === 'wiki' ? process.argv.slice(3) : null
 const projectArgs = process.argv[2] === 'projeto' ? process.argv.slice(3) : null
-for (let i = 2; !managerArgs && !objectArgs && !wikiArgs && !projectArgs && i < process.argv.length; i++) {
+for (let i = 2; !teamCommand && !managerArgs && !objectArgs && !wikiArgs && !projectArgs && i < process.argv.length; i++) {
   const a = process.argv[i]
   if (!a.startsWith('--')) args.push(a)
   else if (
@@ -97,6 +98,8 @@ function locate(id) {
   return resolveProject(id)
 }
 const help = `Agentic Design Lab ${version ?? 'portátil sem versão registrada'} · Node 22.13+
+ adl equipe ajuda                  Colaborar por convite em um projeto compartilhado
+ adl sync ajuda                    Trabalhar offline e sincronizar alterações
  adl manager ajuda                       links estáveis, vínculos, início no login e parada segura
  adl projeto ajuda                       criar o projeto atual e gravar as primeiras fichas
  adl objetos --help                      consultar e evoluir fichas, páginas, blocos e vínculos
@@ -127,6 +130,15 @@ Acervo histórico e utilitários do kit. Para criar no Lab atual, use projeto no
 Dentro de um projeto registrado, omita o ID. Para indicar explicitamente o projeto use --project id.
 A CLI lê e escreve os arquivos mesmo com o servidor desligado.`
 async function main() {
+  if (teamCommand) {
+    const run = teamCommand === 'equipe'
+      ? (await import('../lib/equipe/cli.mjs')).equipeCli
+      : (await import('../lib/sync/cli.mjs')).syncCli
+    const result = await run(process.argv.slice(3))
+    if (typeof result === 'string') console.log(result)
+    else if (result !== undefined) print(result)
+    return
+  }
   if (managerArgs) return (await import('../lib/manager/manager.mjs')).managerCommand(managerArgs)
   if (objectArgs) return objectCommand(objectArgs)
   if (wikiArgs) return wikiCommand(wikiArgs)

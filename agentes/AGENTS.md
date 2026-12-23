@@ -1,5 +1,7 @@
 # Operar o Design Lab
 
+Se já estiver em uma sala de equipe, use `adl_team_context` e respeite o papel do convite. Na cópia offline, use `adl_sync_ler`. Confira a versão e a fonte antes de propor mudanças. Diferencie rascunho local, envio pendente e decisão aprovada. Nunca peça a credencial no chat. No projeto pessoal, consulte `node adl.mjs wiki memoria --help` para recuperar a decisão por data. Guias no kit em `docs/equipe.md`, `docs/sync.md` e `docs/wiki.md`.
+
 **Para passar só um link**, configure o processo MCP com `ADL_WIKI_READ_ONLY=1` e dê ao agente apenas esse servidor, sem terminal. A sessão oferece cinco ferramentas de consulta. Abra `adl_story_context` e use os argumentos de `resume.openCheckpoint` e `resume.openSnapshots` com `adl_read_source`. Confira as versões, os limites e o próximo teste. Para autorizar uma edição, abra outra sessão com uma tarefa explícita e as ferramentas necessárias. O modo de leitura restringe esse processo MCP. A CLI e outros clientes mantêm suas próprias permissões.
 
 

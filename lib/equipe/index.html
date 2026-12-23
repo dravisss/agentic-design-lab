@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Revisão em equipe · Design Lab</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/sala.css" />
+    <script type="module" src="/sala.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><img src="/marca.svg" width="30" height="30" alt="" />Design
+        Lab</strong
+      ><span id="identity"></span
+      ><span id="state" role="status">Conectando…</span>
+    </header>
+    <p id="message" role="alert"></p>
+    <main hidden>
+      <article>
+        <small id="project"></small>
+        <h1></h1>
+        <h2>Regra</h2>
+        <p id="rule"></p>
+        <h2>Exemplo de aceite</h2>
+        <p id="accept"></p>
+        <div id="memory" hidden></div>
+        <h2 id="docs">Fontes compartilhadas</h2>
+        <div id="sources"></div>
+        <details id="admin" hidden>
+          <summary>Gerenciar acessos</summary>
+          <form id="invite">
+            <p id="scope"></p>
+            <label
+              >Nome de quem recebe<input name="name" maxlength="80" required
+            /></label>
+            <label
+              >Permissão<select name="role">
+                <option value="designer">Sugerir e analisar</option>
+                <option value="agent">Agente · só analisar</option>
+                <option value="reader">Somente ler</option>
+              </select></label
+            >
+            <label
+              >Duração em horas<input
+                name="hours"
+                value="24"
+                min="1"
+                max="720"
+                type="number"
+                required
+            /></label>
+            <button>Criar convite</button>
+            <output hidden
+              ><label
+                >Copie este link privado agora<input
+                  id="link"
+                  readonly /></label
+            ></output>
+          </form>
+          <p>
+            Revogar impede novas consultas e envios. Cópias já baixadas podem
+            continuar no dispositivo.
+          </p>
+          <div id="invites"></div>
+        </details>
+      </article>
+      <aside>
+        <h2>Revisão em equipe</h2>
+        <form id="proposal">
+          <label
+            >Contribuir com<select name="field">
+              <option value="accept">Sugestão para o aceite</option>
+              <option value="rule">Sugestão para a regra</option>
+              <option value="analysis">Análise</option>
+            </select></label
+          >
+          <label
+            >Seu texto<textarea
+              name="text"
+              rows="4"
+              maxlength="4000"
+              required
+            ></textarea>
+          </label>
+          <p id="draft"></p>
+          <button>Enviar para revisão</button>
+        </form>
+        <div id="feed" aria-live="polite"></div>
+      </aside>
+    </main>
+  </body>
+</html>

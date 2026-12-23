@@ -424,6 +424,7 @@ function record8(id, { preview } = {}) {
   };
   if (isStory && /^adl-[a-f0-9]{16}\.localhost$/.test(location.hostname))
     bindDelegation9(panel, id);
+  if (isStory) panel.before(document.createElement('adl-story-memory'));
   bindInline9(d, p);
   if (typeof mount9 === "function") mount9();
   if (!sameRecord) {

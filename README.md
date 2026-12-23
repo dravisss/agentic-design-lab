@@ -2,7 +2,7 @@
 
 Planeje um produto digital com seu agente. No navegador, veja de onde veio uma Story, experimente uma tela e recupere o motivo de uma escolha. O conteúdo fica no seu ambiente, com uma base por projeto.
 
-**[Baixar o kit](https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.9/agentic-design-lab-0.1.0-beta.9.zip)** · [Guia de instalação](docs/instalar.md) · [Apresentação interativa](https://dravisss.github.io/agentic-design-lab/)
+**[Baixar o kit](https://github.com/dravisss/agentic-design-lab/releases/download/v0.1.0-beta.10/agentic-design-lab-0.1.0-beta.10.zip)** · [Guia de instalação](docs/instalar.md) · [Apresentação interativa](https://dravisss.github.io/agentic-design-lab/)
 
 ## Experimente em um projeto novo
 
@@ -12,7 +12,9 @@ Planeje um produto digital com seu agente. No navegador, veja de onde veio uma S
 
 > Use o kit em [caminho da pasta agentes]. Crie um projeto para uma biblioteca de ferramentas do bairro. Uma moradora quer reservar uma furadeira e saber até quando pode buscar. A equipe precisa liberar reservas abandonadas. Quero revisar a visão, os papéis, os Jobs e o percurso de retirada no Story Map. Inclua um protótipo clicável da confirmação e registre o que ainda precisa ser testado. Devolva os links.
 
-Se o seu agente usa apenas MCP, configure [a criação de uma base nova](docs/mcp-bootstrap.md). Para continuar um projeto, configure [o modo pessoal ou delegado](docs/delegacao.md). O link identifica a Story. O cliente precisa ter acesso ao ADL na mesma máquina.
+Se o seu agente usa apenas MCP, configure [a criação de uma base nova](docs/mcp-bootstrap.md). Para continuar um projeto, configure [o modo pessoal ou delegado](docs/delegacao.md). O link identifica a Story. No modo pessoal, o cliente acessa o ADL na mesma máquina.
+
+Para trabalhar em computadores diferentes, [abra uma sala de equipe](docs/equipe.md) em um servidor com o projeto. Escolha quais Stories e fontes compartilhar. A equipe pode acompanhar propostas ao vivo e [levar uma cópia para trabalhar sem rede](docs/sync.md). A sincronização é manual. Veja também como [consultar decisões por data](docs/wiki.md).
 
 ## Escolha a próxima tarefa
 

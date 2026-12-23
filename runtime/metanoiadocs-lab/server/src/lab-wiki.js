@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { registerMemory, readMemory } from './lab-wiki-memory.js';
 import * as Y from 'yjs';
 import { docToMarkdown } from './blocks.js';
 
@@ -154,12 +155,14 @@ export async function registerLabWiki(app, { pool, savePages, getHub, logAuditCh
 
   app.get(path, endpoint(async (req, res) => {
     const { rows: [state] } = await pool.query('SELECT revision,pages FROM lab_tree');
-    const { story, topics, sources } = await storyGraph(pool, state, req.params.id);
+    const graph = await storyGraph(pool, state, req.params.id);
+    const { story, topics, sources } = graph;
     const { rows: [last] } = await pool.query(latestForStory, [story.id]);
     res.json({
       project: process.env.ADL_WORKSPACE, revision: state.revision,
       story: { ...pageView(story), accept: story.accept ??
         story.properties9?.find((p) => p.id === 'accept')?.value ?? '' },
+      memory: await readMemory(pool, state, graph, req.user, req.query),
       work: plannedWork(story, topics),
       topics: topics.map((p) => pageView(p)),
       sources: sources.map((p) => pageView(p)),
@@ -192,6 +195,10 @@ export async function registerLabWiki(app, { pool, savePages, getHub, logAuditCh
       await db.query('ROLLBACK');
       throw error;
     } finally { db.release(); }
+  });
+
+  await registerMemory(app, path + '/memory', {
+    pool, transaction, endpoint, storyGraph, getHub, capture,
   });
 
   const saveCheckpoint = async (req, db, state) => {

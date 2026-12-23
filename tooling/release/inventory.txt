@@ -71,6 +71,7 @@ app/metanoia/kb.js
 app/metanoia/lab.css
 app/metanoia/live.css
 app/metanoia/live.js
+app/metanoia/memory.js
 app/metanoia/model.js
 app/metanoia/objects9.css
 app/metanoia/objects9.js
@@ -156,6 +157,7 @@ dist/zip.cjs
 docs/comecar-adl.md
 docs/comparacao.png
 docs/delegacao.md
+docs/equipe.md
 docs/harnesses.md
 docs/instalacao.md
 docs/instalar-mac.md
@@ -170,6 +172,7 @@ docs/portfolio.png
 docs/protocol.md
 docs/recuperacao.md
 docs/release-adl.md
+docs/sync.md
 docs/wiki.md
 docs/workflow.md
 exemplos/studio-flora/README.md
@@ -203,6 +206,16 @@ lib/classico/server.mjs
 lib/classico/shared.mjs
 lib/compile.mjs
 lib/delegation-client.mjs
+lib/equipe/cli.mjs
+lib/equipe/client.mjs
+lib/equipe/index.html
+lib/equipe/mcp.mjs
+lib/equipe/memory.mjs
+lib/equipe/review-source.mjs
+lib/equipe/room.mjs
+lib/equipe/sala.css
+lib/equipe/sala.js
+lib/equipe/server.mjs
 lib/extract.mjs
 lib/focus.mjs
 lib/initial-plan.mjs
@@ -225,6 +238,7 @@ lib/mcp-bootstrap.mjs
 lib/mcp/delegation-client.mjs
 lib/mcp/mcp-bootstrap.mjs
 lib/mcp/wiki-mcp.mjs
+lib/mcp/wiki-memory.mjs
 lib/metanoia-runtime.mjs
 lib/objects.mjs
 lib/objetos/objects.mjs
@@ -237,6 +251,13 @@ lib/restyle.mjs
 lib/round.mjs
 lib/server.mjs
 lib/shared.mjs
+lib/sync/cli.mjs
+lib/sync/local.html
+lib/sync/local.js
+lib/sync/local.mjs
+lib/sync/mcp.mjs
+lib/sync/sources.mjs
+lib/sync/store.mjs
 lib/wiki-cli.mjs
 lib/wiki-client.mjs
 lib/wiki-discovery.mjs
@@ -244,6 +265,7 @@ lib/wiki-mcp.mjs
 lib/wiki/wiki-cli.mjs
 lib/wiki/wiki-client.mjs
 lib/wiki/wiki-discovery.mjs
+lib/wiki/wiki-memory.mjs
 package-lock.json
 package.json
 runtime/metanoia-seed.mjs
@@ -306,6 +328,7 @@ runtime/metanoiadocs-lab/server/src/lab-delegation.js
 runtime/metanoiadocs-lab/server/src/lab-pages.js
 runtime/metanoiadocs-lab/server/src/lab-pilot-edition.js
 runtime/metanoiadocs-lab/server/src/lab-pilot.js
+runtime/metanoiadocs-lab/server/src/lab-wiki-memory.js
 runtime/metanoiadocs-lab/server/src/lab-wiki.js
 runtime/metanoiadocs-lab/server/src/mcp-http.js
 runtime/metanoiadocs-lab/server/src/mcp-tools.js
@@ -467,6 +490,7 @@ templates/starter/tokens.json
 tests/browser.mjs
 tests/core.test.mjs
 tests/discovery.test.mjs
+tests/equipe.test.mjs
 tests/focus.test.mjs
 tests/initial-plan.test.mjs
 tests/inventory.test.mjs
@@ -479,8 +503,10 @@ tests/registry.test.mjs
 tests/scale-browser.mjs
 tests/scale-fixture.mjs
 tests/scale.test.mjs
+tests/sync.test.mjs
 tests/wiki-acceptance.test.mjs
 tests/wiki-connector.test.mjs
+tests/wiki-memory.test.mjs
 tooling/build.mjs
 tooling/release/audit.py
 tooling/release/build.mjs

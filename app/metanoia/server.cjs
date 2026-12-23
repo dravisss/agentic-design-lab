@@ -45,6 +45,7 @@ for (const f of [
   "app.js",
   "canvas.js",
   "shell-entry.js",
+  "memory.js",
 ])
   add(
     f,

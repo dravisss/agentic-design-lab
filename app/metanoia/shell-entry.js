@@ -1,3 +1,4 @@
+import './memory.js'
 // Module scripts start after the shell and its record handlers are installed.
 import * as storyMap from './vista.js'
 

@@ -213,3 +213,23 @@ mcpTest('entrada por origem mantém o catálogo anterior de ferramentas', async 
     'adl_update_acceptance',
   ])
 })
+
+mcpTest('MCP oculta checkpoint, resumo e revisão quando falta acesso à página', async t => {
+  process.env.ADL_WIKI_SOURCES = 'proof'
+  t.after(() => { delete process.env.ADL_WIKI_SOURCES })
+  const topic = { id: 'reservado' }
+  const sources = [{ id: 'proof' }]
+  const checkpoint = { id: 'wiki-' + randomUUID(), topic, sources, result: 'confidencial' }
+  const { call } = await connect(t, {
+    instance: () => ({ project: 'original' }),
+    context: async () => ({ story: { id: story }, work: { topic }, topics: [topic], sources, checkpoint }),
+    source: async (_, id) => ({ checkpoint: id === checkpoint.id ? checkpoint : undefined, markdown: 'confidencial' }),
+    review: async () => { throw Error('Não deve chegar ao serviço.') },
+  }, 'legacy')
+  const result = await call('adl_story_context', { story })
+  assert.deepEqual(result.sources, sources)
+  assert.doesNotMatch(JSON.stringify(result), /reservado|confidencial/)
+  for (const source of [checkpoint.id, 'wiki-' + randomUUID()])
+    assert.match(await call('adl_read_source', { story, source }, true), /fora do escopo/)
+  assert.match(await call('adl_request_review', { story, checkpoint: checkpoint.id }, true), /fora do escopo/)
+})

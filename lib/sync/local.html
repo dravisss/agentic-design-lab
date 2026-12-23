@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cópia local · Agentic Design Lab</title>
+    <link rel="icon" href="trajeto.svg" />
+    <style>
+      :root {
+        --ink: #10392f;
+        --muted: #48635a;
+        --line: #d8ded4;
+        --paper: #faf9f2;
+        --green: #e5eee4;
+        --white: #fffef9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--paper);
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        margin: 0;
+        color: var(--ink);
+      }
+      header {
+        border-bottom: 1px solid var(--line);
+      }
+      header div,
+      main {
+        max-width: 1090px;
+        padding: 0 28px;
+        margin: auto;
+      }
+      header div,
+      .row,
+      summary {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      header div {
+        height: 68px;
+        font-size: 19px;
+        letter-spacing: -0.04em;
+      }
+      header span {
+        margin-left: auto;
+        font-size: 14px;
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      main {
+        padding-block: 42px 80px;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0 0 0.6em;
+      }
+      h1,
+      h2 {
+        font:
+          normal clamp(32px, 5vw, 55px)/1.07 Georgia,
+          serif;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 29px;
+      }
+      h3 {
+        font-size: 16px;
+      }
+      section {
+        margin-top: 26px;
+        padding-top: 25px;
+        border-top: 1px solid var(--line);
+      }
+      small,
+      .muted {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      small {
+        display: block;
+        margin-bottom: 8px;
+      }
+      #project {
+        font-size: 13px;
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+      }
+      #layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 46px;
+      }
+      #layout > * {
+        min-width: 0;
+      }
+      body,
+      pre {
+        overflow-wrap: anywhere;
+      }
+      pre,
+      .text {
+        white-space: pre-wrap;
+        font: inherit;
+      }
+      input,
+      select,
+      textarea,
+      button {
+        font: inherit;
+        color: inherit;
+        max-width: 100%;
+        background: var(--white);
+        border: 1px solid #adbfb2;
+        padding: 9px 12px;
+        border-radius: 7px;
+      }
+      input,
+      textarea {
+        width: 100%;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 115px;
+      }
+      button {
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: 620;
+      }
+      button:hover {
+        background: var(--green);
+      }
+      .primary {
+        background: var(--ink);
+        color: white;
+        border-color: var(--ink);
+      }
+      .primary:hover {
+        background: #245948;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: default;
+      }
+      :focus-visible {
+        outline: 3px solid #38775b;
+        outline-offset: 3px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 650;
+        padding: 10px 0;
+        flex-wrap: nowrap;
+      }
+      summary:before {
+        content: '＋';
+        color: var(--muted);
+      }
+      details[open] > summary:before {
+        content: '−';
+      }
+      details + details,
+      article + article {
+        border-top: 1px solid var(--line);
+      }
+      article {
+        padding: 14px 0;
+      }
+      .status {
+        background: var(--green);
+        padding: 4px 9px;
+        border-radius: 6px;
+        font-size: 13px;
+        font-weight: 630;
+      }
+      .warning {
+        background: #fae5ce;
+        color: #773b13;
+      }
+      .error {
+        color: #912e17;
+      }
+      a {
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 14px;
+        text-underline-offset: 4px;
+      }
+      #shortcuts {
+        gap: 16px;
+      }
+      select {
+        text-overflow: ellipsis;
+      }
+      label {
+        display: block;
+        font-size: 14px;
+        font-weight: 650;
+        margin-bottom: 8px;
+      }
+      #feedback {
+        margin-top: 12px;
+      }
+      #target,
+      #field,
+      #to {
+        width: 100%;
+        margin: 0 0 12px;
+      }
+      #draft {
+        display: block;
+        margin-bottom: 10px;
+      }
+      #queue article > small {
+        margin-top: 6px;
+      }
+      #offline {
+        font-size: 14px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 800px) {
+        #layout {
+          grid-template-columns: 1fr;
+          gap: 0;
+        }
+        main,
+        header div {
+          padding-inline: 18px;
+        }
+        main {
+          padding-top: 24px;
+        }
+        header div {
+          height: 54px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        #field {
+          margin-left: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <img width="31" height="31" src="trajeto.svg" alt="" /><b>Design Lab</b
+        ><span>Cópia local</span>
+      </div>
+    </header>
+    <main>
+      <p id="project"></p>
+      <h1 id="title">Abrindo a cópia…</h1>
+      <p class="muted" id="meta"></p>
+      <div class="row" id="shortcuts">
+        <a href="#queue">Contribuições</a><a href="#synchronize">Sincronização</a
+        ><a href="#sources">Fontes</a>
+      </div>
+      <div id="layout">
+        <div>
+          <section id="story">
+            <h2>Versão da equipe</h2>
+            <h3>Regra</h3>
+            <p class="text" id="rule"></p>
+            <h3>Exemplo de aceite</h3>
+            <p class="text" id="accept"></p>
+          </section>
+          <section id="memory" hidden></section>
+          <section id="editor">
+            <div class="row"><h2>Sugerir uma mudança</h2></div>
+            <label for="target">Onde sugerir</label
+            ><select id="target"></select>
+            <label for="field">Tipo da contribuição</label>
+            <select id="field" aria-label="Tipo da contribuição">
+              <option value="accept">Aceite</option>
+              <option value="rule">Regra</option>
+              <option value="analysis">Análise</option>
+            </select>
+            <div id="relation" hidden>
+              <label for="to">Destino do vínculo</label
+              ><select id="to"></select>
+            </div>
+            <div id="file" hidden>
+              <label for="filename">Título do anexo</label
+              ><input id="filename" maxlength="360" placeholder="Exploração de horários" />
+            </div>
+            <div id="document" hidden>
+              <button id="prefill">Usar texto atual como ponto de partida</button
+              ><small>A proposta contém o texto completo para substituir a versão atual.</small>
+            </div>
+            <label for="draft" id="label">Sua proposta</label>
+            <textarea
+              id="draft"
+              maxlength="4000"
+              placeholder="Escreva o que deve mudar e por quê."
+            ></textarea>
+            <div class="row">
+              <button id="save">Guardar sugestão</button
+              ><button id="cancel" hidden>Fechar edição</button
+              ><span id="saved" class="muted" role="status"></span>
+            </div>
+          </section>
+          <section>
+            <h2>Suas contribuições</h2>
+            <div id="queue"></div>
+          </section>
+        </div>
+        <aside>
+          <section id="synchronize">
+            <h2>Sincronização</h2>
+            <p id="status"></p>
+            <p id="offline" class="muted">
+              Você pode fechar a aba e continuar depois. Envie as sugestões quando estiver online. A
+              equipe decide o que incorporar.
+            </p>
+            <div id="access">
+              <label for="invite">Convite da equipe</label
+              ><input
+                type="password"
+                id="invite"
+                autocomplete="off"
+                placeholder="Cole o convite para reconectar"
+              /><small>O convite não fica salvo na cópia.</small>
+            </div>
+            <div class="row">
+              <button id="refresh">Atualizar</button
+              ><button class="primary" id="send">Enviar para revisão</button>
+            </div>
+            <p id="feedback" role="status"></p>
+          </section>
+          <section>
+            <h2>Fontes disponíveis</h2>
+            <div id="sources"></div>
+          </section>
+          <section>
+            <h2>Relações</h2>
+            <div id="links"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+    <script src="/local.js"></script>
+  </body>
+</html>
