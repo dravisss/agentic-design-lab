@@ -85,9 +85,8 @@ header i {
   padding-left: 0;
 }
 .mark {
-  font: 32px Sans;
-  color: #c0522e;
-  line-height: 1;
+  flex: none;
+  display: block;
 }
 .project {
   font-size: 14px;

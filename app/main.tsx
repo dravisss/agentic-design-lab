@@ -1018,7 +1018,7 @@ function App() {
               title={prefix ? 'Todos os projetos' : 'Produto'}
               onClick={() => (prefix ? location.assign('/') : navigate(0))}
             >
-              <span>✳</span>Design Lab
+              <img width="28" height="28" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiBmaWxsPSIjMTAzOTJmIiBjb2xvcj0iIzEwMzkyZiI+PHRpdGxlPkFnZW50aWMgRGVzaWduIExhYjwvdGl0bGU+PHBhdGggZD0iTTM2IDIwNyAxMDMgNjJRMTI4IDkgMTUzIDYyTDIxMyAxOTFRMjIyIDIxMSAxOTggMjExSDE2NlExMzAgMjExIDEzMCAxNTUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48Y2lyY2xlIGN4PSIzNiIgY3k9IjIwNyIgcj0iMjgiLz48Y2lyY2xlIGN4PSIxMzAiIGN5PSIxNTAiIHI9IjI5IiBmaWxsPSIjY2M0ODIzIi8+PC9zdmc+" />Design Lab
             </button>
             <ProjectSwitcher name={p.name} />
           </div>

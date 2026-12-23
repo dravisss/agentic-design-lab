@@ -53,6 +53,7 @@ for (const f of [
         : "text/html",
   );
 add("story-status.js", "story-status.cjs", "text/javascript");
+for (const file of ["trajeto.svg", "favicon.svg"]) add(file, file, "image/svg+xml");
 add("common.css", "common.css", "text/css");
 for (const n of ["newsreader", "dm-sans"])
   add(n + ".woff2", "../../dist/web/" + n + ".woff2", "font/woff2");

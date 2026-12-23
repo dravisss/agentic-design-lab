@@ -10,7 +10,8 @@ body.vMode {
   font-size: 17px;
 }
 .vMode header .mark {
-  font-size: 27px;
+  width: 25px;
+  height: 25px;
 }
 .vMode header nav {
   background: transparent;

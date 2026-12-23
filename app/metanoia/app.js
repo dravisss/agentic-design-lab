@@ -292,7 +292,7 @@ function header() {
   document.title = section[mode] + " · " + P.name + " · Design Lab";
   $("header").innerHTML =
     '<div class="headleft">' +
-    b("home", '<span class="mark">✳</span>Design Lab', "logo") +
+    b("home", '<img class="mark" src="trajeto.svg" alt="" width="28" height="28">Design Lab', "logo") +
     projectPicker() +
     "</div><nav>" +
     [
