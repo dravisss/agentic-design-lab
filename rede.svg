@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 318" stroke="#c8dbc2" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" fill="none">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle r="1.1" cx="3" cy="3" fill="#477061" stroke="none"/></pattern>
+<g id="node"><circle r="5" fill="#eab596" stroke="#163e33" stroke-width="2"/></g></defs>
+<rect width="1040" height="318" fill="url(#grid)" stroke="none"/>
+<path d="M169 160C241 160 225 66 286 66H355C413 66 374 134 421 134M169 160C240 160 221 248 279 248H355C421 248 372 193 421 193M619 134C661 134 633 66 690 66H763C834 66 796 160 866 160M619 193C668 193 632 248 690 248H755C838 248 802 160 866 160"/>
+<path d="M168 160H867M275 65C275 -8 769 -8 769 65M275 249C275 325 769 325 769 249" stroke="#eea576" stroke-dasharray="5 8"/>
+<g transform="translate(42 108)" stroke-width="2.5"><rect width="126" height="88" rx="9" fill="#234f40"/><path d="M0 20H126M12 10h2m7 0h2m7 0h2M42 73Q64 43 86 73"/><circle cx="64" cy="44" r="10" fill="#edaa86"/></g>
+<g transform="translate(868 108)" stroke-width="2.5"><rect width="126" height="88" rx="9" fill="#234f40"/><path d="M0 20H126M12 10h2m7 0h2m7 0h2M30 42l13 12-13 12m24 0h20" stroke="#edaa86"/></g>
+<g fill="#f9f6eb" stroke="none" text-anchor="middle" font-size="21" font-family="Arial"><text x="105" y="227">Pessoas</text><text x="931" y="227">Agentes</text><g font-size="16" fill="#c5decb"><text x="105" y="251">Navegador</text><text x="931" y="251">CLI ou MCP</text></g></g>
+<g fill="#1e4b3c"><rect x="228" y="40" width="150" height="51" rx="25"/><rect x="228" y="223" width="150" height="51" rx="25"/><rect x="662" y="40" width="150" height="51" rx="25"/><rect x="662" y="223" width="150" height="51" rx="25"/></g>
+<g text-anchor="middle" fill="#fff8e8" stroke="none" font-family="Arial" font-size="19"><text x="303" y="73">Necessidade</text><text x="303" y="255">Jornada</text><text x="737" y="73">Protótipo</text><text x="737" y="255">Teste</text></g>
+<g transform="rotate(-4 520 160)"><rect x="411" y="101" width="218" height="119" rx="10" fill="#83aa87"/></g>
+<rect x="411" y="101" width="218" height="119" rx="10" fill="#fcf6e8"/>
+<g fill="#153e33" stroke="none" text-anchor="middle"><text x="520" y="132" font-family="Arial" font-size="14" letter-spacing="2">STORY</text><text x="520" y="165" font-family="Georgia" font-size="23">Reservar às 18h</text><text x="520" y="196" font-family="Arial" font-size="17">Regra + aceite</text></g>
+<use href="#node" x="168" y="160"/><use href="#node" x="411" y="160"/><use href="#node" x="630" y="160"/><use href="#node" x="868" y="160"/></svg>
