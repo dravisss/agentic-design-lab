@@ -17,40 +17,67 @@ copy.addEventListener('click', async () => {
 })
 
 const steps = [
- ['prototipo','Protótipo','A tela já existe.','Monte uma tela para a Lia escolher o horário do corte e confirmar a reserva.','O agente guarda uma tela interativa na Biblioteca. Quando você experimenta a confirmação, surge a dúvida sobre a última vaga.', 'Voltar ao problema','Protótipo com três horários na Biblioteca do Lab'],
- ['visao','Visão','Qual é a promessa do app?','Antes de mudar a tela, escreva o problema que estamos tentando resolver.','A visão explica por que o salão quer substituir as mensagens de ida e volta. A cliente precisa sair de casa sabendo que vai ser atendida.', 'Ouvir os dois lados','Visão do produto com problema, proposta e primeira entrega'],
- ['jobs','Necessidades','O que cada pessoa precisa?','Separe o que a cliente quer resolver do que a equipe do salão precisa garantir.','Cada cartão descreve um objetivo, chamado de Job. A cliente quer encaixar o corte na rotina. A equipe precisa evitar dois atendimentos no mesmo horário.', 'Montar o percurso','Galeria de Jobs ligados aos papéis de cliente e equipe'],
- ['mapa','Story Map','O que entregamos primeiro?','Mostre o caminho mais curto para marcar um corte. O que dá para deixar para depois?','O agente organiza a jornada em passos. Cada ficha é uma Story, uma pequena parte do software que você consegue testar. Filtrar pelo fim do dia pode esperar.', 'Ver as conexões','Mapa com três passos e duas linhas de Stories'],
- ['camadas','Camadas','O que pode ficar para depois?','Mostre em camadas o que precisamos testar agora e o que pode esperar.','Cada coluna é um passo da cliente. A camada de cima reúne as três Stories do primeiro ensaio. A de baixo mostra os complementos. E se oferecer uma nova vaga for essencial para a reserva funcionar?', 'Escrever a regra','Canvas com três passos e duas camadas de Stories, primeiro ensaio e complementos'],
- ['regra','Story','E se as duas tocarem juntas?','Abra a Story da reserva e escreva um exemplo que o agente de código consiga testar.','A ficha mostra o critério de aceite. Só uma cliente recebe a confirmação. A outra deve poder escolher as 19h sem preencher tudo de novo.', 'Conferir a decisão','Story aberta com regra e exemplo de aceite junto ao mapa'],
- ['decisao','Decisão','O que a gente já sabe?','Teste dois pedidos ao mesmo tempo e registre na Story o resultado e o que ainda falta.','A página ligada à Story guarda a escolha técnica, o resultado do teste e a pergunta em aberto. A próxima mudança começa de volta na tela, com a cliente que perdeu a vaga.', 'Voltar ao protótipo','Decisão sobre concorrência com evidência e próximo teste']
+ ['prototipo','Protótipo','A tela ofereceu uma vaga impossível.','Simule duas clientes tentando marcar o mesmo corte às 18h. O que a segunda vê?','Lia ficou com a vaga. Ana recebeu três opções, incluindo 18h30. A tela sabia que o início estava ocupado, mas ainda ignorava a duração do corte.','Voltar à visão','Protótipo na Biblioteca do ADL com a sugestão de 18h30 para Ana.'],
+ ['visao','Visão','O salão tinha duas portas de entrada.','E se alguém pedir um encaixe pelo telefone enquanto a Lia usa o app?','A primeira visão prometia marcar um corte sem trocar mensagens. Ao incluir o balcão, a promessa mudou. A cliente só pode confiar na confirmação se todos consultarem e atualizarem a mesma agenda.','Conhecer os papéis','Visão revisada do Studio Flora com o problema operacional e as consequências para o negócio.'],
+ ['jobs','Papéis e Jobs','Quem precisa decidir o quê?','Separe o que a cliente quer resolver do que a recepção, a profissional e a gestão precisam decidir.','A recepção precisa encaixar Ana. Bia precisa saber se tem tempo para atendê-la. A gestora quer decidir se mantém um turno. Cada objetivo virou um Job ligado ao papel de quem toma a decisão.','Seguir a recepção','Quatro cartões de Jobs com necessidades e hipóteses por papel.'],
+ ['balcao','Jornadas','O balcão entrou no mapa.','Siga o pedido da Ana pela recepção, enquanto a Lia confirma pelo app.','A jornada da recepção revelou outra forma de criar o mesmo conflito. Mesmo que o app esconda as 18h30, o balcão também precisa conferir se o corte inteiro cabe.','Comparar os mapas','Canvas do atendimento no balcão com consulta da agenda e tentativa de encaixe.'],
+ ['mapa','Story Map','Perder a vaga mudou a primeira entrega.','Compare o primeiro mapa com o revisado. O que a Ana consegue fazer depois da recusa?','Escolher outra vaga era um complemento. Passou para a primeira entrega junto com a confirmação. Agora Ana pode tentar de novo sem perder o serviço e a profissional que escolheu.','Ver as entregas','Story Map revisado com a nova tentativa na primeira entrega.'],
+ ['camadas','Camadas','O que podia esperar?','Separe as entregas pelo risco que precisamos testar primeiro.','A primeira versão reúne seis Stories de duas jornadas para testar a agenda compartilhada. A segunda cobre cancelamentos e dias lotados. A terceira ajuda Bia e a gestão a decidir sobre encaixes e turnos.','Abrir a Story','Camadas do canvas com as três releases da jornada selecionada.'],
+ ['regra','Story','Quando uma reserva vale?','Escreva um exemplo de aceite para duas pessoas confirmando a mesma vaga.','Só uma pode receber a confirmação. A outra precisa ver a disponibilidade atualizada. A Story liga esse resultado à regra que o agente deve respeitar ao gravar a reserva.','Conferir a decisão','Ficha da Story de confirmação aberta sobre o canvas, com a regra de disponibilidade.'],
+ ['decisao','Decisão','A mudança chegou ao banco.','Mostre onde a primeira regra falhou e como testar a correção.','Dois pedidos com inícios diferentes podem ocupar a mesma profissional. A decisão registrada compara os intervalos na hora de gravar. Voltamos ao protótipo para retirar das opções os horários que não cabem.','Testar os horários','Decisão de arquitetura sobre reservas por intervalo ligada à Story.']
 ]
-const q = s=>document.querySelector(s)
-function picture(el,key) {
- el.src='flora/'+key+'.jpg?v=canvas3'
- el.alt=steps.find(a=>a[0]===key)?.[6]||'Reserva das 18h confirmada no protótipo'
+const q=s=>document.querySelector(s)
+const extras={confirmado:'Protótipo revisado com 19h e 19h30 disponíveis para Ana.',inicial:'Primeiro mapa com a escolha de outra vaga fora do recorte mínimo.'}
+function picture(el,key){
+ el.src='flora/'+key+'.jpg?v=flora4'
+ el.alt=extras[key]||steps.find(a=>a[0]===key)[6]
 }
 document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
  document.querySelectorAll('.switch button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)))
  picture(q('#heroimg'),b.dataset.shot)
- q('#hint').textContent=['Leia da esquerda para a direita. A primeira linha mostra o que já dá para testar.','Compare as três Stories do primeiro ensaio com os complementos de cada passo.','Confira a regra e o exemplo de aceite sem perder a jornada de vista.'][i]
+ q('#hint').textContent=['Cada coluna é um passo da cliente. As linhas mostram em qual versão o salão pretende entregar cada parte.','Cada camada mostra o que entra em uma entrega. Abra uma Story para ver a regra e o exemplo de aceite.','A Story abre ao lado do mapa. Dá para conferir a regra sem perder o percurso.'][i]
 })
-let current=0,confirmed=false
+let current=0,alternate=false
+const compare={
+ prototipo:['confirmado','Antes · 18h30 aparece livre','Depois · A primeira opção é 19h','Ver a correção','Ver a falha'],
+ mapa:['inicial','Mapa revisado · A nova tentativa entrou na primeira entrega','Mapa inicial · Tentar de novo era opcional','Ver mapa inicial','Ver mapa revisado']
+}
+function display(){
+ const key=steps[current][0],c=compare[key]
+ picture(q('#screen'),alternate?c[0]:key)
+ q('#caption').textContent=c?c[alternate?2:1]:'Captura do ADL · Studio Flora'
+ q('#compare').hidden=!c
+ if(c)q('#compare').textContent=c[alternate?4:3]+' ↔'
+}
 function show(i,scroll){
- current=i;confirmed=false
+ current=i;alternate=false
  const [key,,heading,prompt,result,next]=steps[i]
  Array.from(q('.trail').children).forEach((b,n)=>b.setAttribute('aria-pressed',String(i===n)))
- q('#lesson').innerHTML='<h3>'+heading+'</h3><p class="tag">Você pede ao agente</p><blockquote>“'+prompt+'”</blockquote><p class="tag">No Lab</p><p>'+result+'</p>'
+ q('#lesson').innerHTML='<h3>'+heading+'</h3><p class="tag">Você pede ao agente</p><blockquote>“'+prompt+'”</blockquote><p class="tag">O que mudou</p><p>'+result+'</p>'
  q('#next').textContent=next+' →'
- q('#compare').hidden=!!i
- q('#compare').textContent='Ver confirmação ↗'
- picture(q('#screen'),key)
- if(scroll&&innerWidth<900)q('.scene').scrollIntoView({block:'start'})
+ display()
+ if(scroll&&innerWidth<=900)q('.scene').scrollIntoView({block:'start'})
 }
 steps.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[1];b.onclick=()=>show(i,true);q('.trail').append(b)})
-q('#next').onclick=()=>show((current+1)%steps.length,true)
-q('#compare').onclick=()=>{confirmed=!confirmed;picture(q('#screen'),confirmed?'confirmado':'prototipo');q('#compare').textContent=confirmed?'Ver horários ↩':'Ver confirmação ↗'}
+q('#next').onclick=()=>{if(current===steps.length-1){q('#teste').scrollIntoView();q('.times button').focus({preventScroll:true})}else show(current+1,true)}
+q('#compare').onclick=()=>{
+ alternate=!alternate
+ display()
+ const explaining=q('#lesson p:last-child')
+ if(current===0)explaining.textContent=alternate?'O app passou a conferir a duração do corte. Como os horários começam a cada meia hora, a primeira opção para Ana agora é 19h.':steps[0][4]
+ else explaining.textContent=alternate?'O primeiro mapa tratava a confirmação como o fim do percurso. Se a vaga sumisse, Ana poderia ficar sem saber se precisava começar tudo de novo.':steps[current][4]
+}
 show(0,false)
+const times=document.querySelectorAll('.times button')
+function choose(i){
+ times.forEach((b,n)=>b.setAttribute('aria-pressed',String(n===i)))
+ q('#ana').setAttribute('transform','translate('+(150+60*i)+' 0)')
+ q('#ana text').textContent=['Ana · 18h30 – 19h15','Ana · 18h45 – 19h30','Ana · 19h – 19h45'][i]
+ q('#clash').style.display=i?'none':''
+ q('#ana rect').setAttribute('fill',i?'#c9dfbf':'#f8d8bf')
+ q('#verdict').textContent=['Não cabe. Às 18h30, ainda faltam 15 minutos para Bia terminar o corte de Lia.','Cabe no limite. O corte termina às 18h45. A regra aceita esse início, mas a grade de meia em meia hora do app só oferece 19h.','Cabe na agenda e na grade do app. Bia tem 15 minutos livres entre os dois cortes.'][i]
+}
+times.forEach((b,i)=>b.onclick=()=>choose(i));choose(0)
 const dialog=q('dialog')
 document.querySelectorAll('[data-zoom]').forEach(b=>b.onclick=()=>{
  const img=b.querySelector('img'),full=dialog.querySelector('img')
