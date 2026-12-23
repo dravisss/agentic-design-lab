@@ -122,3 +122,25 @@ footer{border-top:1px solid var(--rule)}
   .logo{font-size:16px}
   .route button{font-size:12px}
 }
+.walk{padding-block:clamp(45px,6vw,95px)}
+.walk h2{font-size:clamp(38px,4.5vw,70px);line-height:1.05}
+.sub{max-width:68ch;margin:14px 0 38px;color:var(--muted)}
+.walkgrid{display:grid;grid-template-columns: .8fr 1.2fr;gap:5%;align-items:start}
+.stages button{display:flex;width:100%;gap:20px;padding:15px 18px;border-bottom:1px solid #c8d4c4;align-items:center;text-align:left;font-weight:680;line-height:1.35}
+.stages button span:first-child{font:24px var(--display);color:var(--rust)}
+.stages button:hover{background:#dfe8dc}
+.stages button[aria-pressed=true]{background:var(--ink);color:white;border-radius:9px}
+.stages button[aria-pressed=true] span:first-child{color:#ffd6aa}
+.stages small{display:block;font-size:14px;font-weight:430;opacity:.86;margin-top:3px}
+.sample{background:var(--paper);padding:clamp(22px,3.2vw,50px);border-radius:15px;border:1px solid var(--rule)}
+.sample h3{font:480 clamp(30px,2.9vw,44px)/1.07 var(--display);letter-spacing:-.035em;margin-bottom:16px}
+.output{background:white;border:1px solid var(--rule);border-radius:10px;padding:22px;margin-top:24px}
+.output .smallcaps{color:var(--rust);margin-bottom:6px}
+.output p+.smallcaps{margin-top:18px}
+.output .action{margin-top:16px}
+#lesson{scroll-margin-top:25px}
+.chain div+div{border-top:1px solid var(--rule);margin-top:24px;padding-top:24px}
+.chain strong{font-size:20px}
+.chain p{margin-top:6px;color:var(--muted)}
+.install{border-top:1px solid var(--rule)}
+@media(max-width:880px){.walkgrid{grid-template-columns:1fr;gap:22px}.stages button{padding:11px 12px;gap:13px}.stages small{display:none}.sample{font-size:16px}.output{padding:16px}.sub{margin-bottom:22px}}

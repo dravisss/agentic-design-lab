@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Agentic Design Lab · v0.1 para macOS</title>
-  <meta name="description" content="Planeje produtos com agentes de IA. Explore um exemplo interativo de jornada, Stories e decisões no Agentic Design Lab para macOS.">
+  <meta name="description" content="Desenhe produtos digitais e desenvolva software com IA. Veja como transformar uma ideia em jornadas, protótipos e tarefas que seu agente de código pode implementar e testar.">
   <link rel="stylesheet" href="estilo.css">
   <script src="exemplo.js" defer></script>
 </head>
@@ -21,7 +21,7 @@
     <a href="#inicio" class="logo"><svg aria-hidden="true"><use href="#mark"/></svg>Agentic Design Lab</a>
     <nav aria-label="Nesta página">
       <a href="#exemplo">Exemplo</a>
-      <a href="#metodo">Método</a>
+      <a href="#metodo">Como funciona</a>
       <a href="#instalar">Instalação <span aria-hidden="true">↓</span></a>
     </nav>
   </div>
@@ -30,9 +30,9 @@
   <div class="wrap intro">
     <section class="lead">
       <p class="kicker"><span class="dot"></span> v0.1 beta · macOS</p>
-      <h1>Desenhe o produto.<br>Guarde <em>o porquê.</em></h1>
-      <p>Planeje produtos digitais com agentes de IA. No Design Lab, cada tarefa fica ligada à necessidade que a motivou e às decisões que você tomou pelo caminho.</p>
-      <a class="action" href="#instalar">Começar no Mac <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <h1>Da ideia ao código,<br><em>com IA.</em></h1>
+      <p>O Agentic Design Lab é um espaço para desenhar produtos digitais e desenvolver software com IA. Você experimenta as telas, define as regras e dá ao seu agente de código exemplos concretos do que implementar e testar.</p>
+      <a class="action" href="#metodo">Ver como funciona <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </section>
     <figure id="exemplo">
       <div class="preview">
@@ -73,40 +73,37 @@
           </article>
         </div>
       </div>
-      <figcaption>Exemplo fictício e interativo. Escolha um passo para ler a Story.</figcaption>
+      <figcaption>Explore o exemplo fictício. Clique em um passo para ver o que o software precisa fazer.</figcaption>
     </figure>
   </div>
 
   <section class="method" id="metodo">
-    <div class="wrap split">
-      <div>
-        <p class="kicker">O método</p>
-        <h2>Por onde começar?</h2>
-        <p>Entre pela pergunta que você tem hoje. Quando uma descoberta mudar o plano, volte ao ponto que precisa rever.</p>
-        <a class="textlink" href="../docs/workflow.md">Explorar os métodos do kit <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-      <div class="questions">
-        <details open>
-          <summary>Quem precisa disso?</summary>
-          <p>Peça ao agente para registrar a visão do produto e mapear quem o usa. Na biblioteca do bairro, um morador precisa conseguir uma ferramenta a tempo de terminar um reparo. É esse o objetivo, ou <i>Job</i>, que orienta a jornada.</p>
-        </details>
-        <details>
-          <summary>O que entregar primeiro?</summary>
-          <p>No Story Map, acompanhe os passos da jornada. Em cada passo, uma Story descreve algo que a pessoa precisa conseguir fazer. Selecione o conjunto mínimo para testar o percurso e confira as conexões em Camadas.</p>
-        </details>
-        <details>
-          <summary>Como testar uma solução?</summary>
-          <p>Compare referências, experimente protótipos e registre a decisão junto das evidências. Na biblioteca, ainda falta testar se a furadeira volta a ficar disponível às 16h quando ninguém aparece.</p>
-        </details>
-        <details>
-          <summary>Como outro agente continua?</summary>
-          <p>Registre o resultado, os limites e o próximo teste na memória da Story. Em outro cliente conectado ao Lab, o agente usa o link para recuperar esse contexto. No modo delegado, você escolhe o que ele pode ler e autoriza a escrita por tempo limitado.</p>
-          <a class="textlink" href="../docs/delegacao.md">Configurar o acesso do agente <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        </details>
+    <div class="wrap walk">
+      <p class="kicker">Um produto em seis etapas</p>
+      <h2>Como uma ideia vira software?</h2>
+      <p class="sub">Imagine que você vai criar um app de empréstimos para o bairro. Acompanhe uma decisão do começo ao fim ou escolha a etapa em que seu projeto está.</p>
+      <div class="walkgrid">
+        <div class="stages" role="group" aria-label="Etapas do desenvolvimento"></div>
+        <div class="sample">
+          <div id="lesson" aria-live="polite"></div>
+          <button id="advance" class="textlink"></button>
+        </div>
       </div>
     </div>
   </section>
-
+  <section class="wrap split bridge">
+    <div>
+      <p class="kicker">O Lab e seu agente</p>
+      <h2>O que acontece quando você pede uma mudança?</h2>
+      <p>Você conversa com o agente que já usa para programar. O Lab guarda no seu Mac o que vocês aprenderam sobre o produto.</p>
+      <a class="textlink" href="../docs/workflow.md">Conhecer os métodos do kit ↗</a>
+    </div>
+    <div class="chain">
+      <div><strong>Você escolhe o que mudar</strong><p>“Quero testar reservas de três horas. Onde isso afeta o produto?” Compartilhe o link da Story com o agente conectado ao Lab.</p></div>
+      <div><strong>O agente consulta o projeto</strong><p>Com o terminal (CLI) ou o conector para agentes (MCP), ele lê a regra, o protótipo e a decisão das duas horas. As skills do kit orientam a pesquisa, o design e a arquitetura.</p></div>
+      <div><strong>Vocês conferem a entrega</strong><p>Com acesso ao repositório, o agente altera o código e roda os testes. Você avalia a experiência e pede que ele registre no Lab o resultado e o que falta verificar.</p><a class="textlink" href="../docs/delegacao.md">Configurar acesso e permissões ↗</a></div>
+    </div>
+  </section>
   <section class="wrap split install" id="instalar">
     <div>
       <p class="kicker">Instalação local · macOS</p>
