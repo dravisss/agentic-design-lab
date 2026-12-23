@@ -29,7 +29,7 @@ const resources = [
 const q=s=>document.querySelector(s)
 const extras={confirmado:'Versão revisada do protótipo.',inicial:'Recorte inicial do Story Map.'}
 function picture(el,key){
- el.src='flora/'+key+'.jpg?v=canvas5b'
+ el.src='flora/'+key+'.jpg?v=trajeto1'
  el.alt=extras[key]||resources.find(a=>a[0]===key)[5]
 }
 document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
