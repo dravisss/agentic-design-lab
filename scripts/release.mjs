@@ -116,6 +116,8 @@ try {
     'Desinstalar.command',
     'lib/delegation-client.mjs',
     'lib/manager-server.mjs',
+    'instalar.sh',
+    'docs/instalar.md',
     'docs/instalar-mac.md',
     'site/index.html',
     'runtime/metanoiadocs-lab/server/src/lab-delegation.js',

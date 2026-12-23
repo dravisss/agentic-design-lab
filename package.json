@@ -1,6 +1,6 @@
 {
   "name": "agentic-design-lab",
-  "version": "0.1.0-beta.4",
+  "version": "0.1.0-beta.5",
   "license": "MIT",
   "type": "module",
   "description": "Laboratório local de design e prototipagem para agentes e pessoas",
@@ -29,6 +29,7 @@
     "GEMINI.md",
     "scripts/metanoia.py",
     "scripts/metanoia-seed.mjs",
+    "instalar.sh",
     "Instalar.command",
     "Desinstalar.command",
     "site"
@@ -42,6 +43,7 @@
     "test:browser": "node tests/browser.mjs && node tests/scale-browser.mjs",
     "check": "tsc --noEmit",
     "release": "node scripts/release.mjs",
+    "install:kit": "bash ./instalar.sh",
     "install:mac": "bash ./Instalar.command",
     "test:delegation": "node scripts/delegation-check.mjs"
   },

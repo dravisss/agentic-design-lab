@@ -3,4 +3,4 @@
 <path d="M70 112Q70 133 131 154M270 112Q270 133 209 154M70 219Q70 192 131 170M270 219Q270 192 209 170"/>
 <g fill="#234d40"><rect x="9" y="82" width="122" height="33" rx="16"/><rect x="209" y="82" width="122" height="33" rx="16"/><rect x="9" y="208" width="122" height="33" rx="16"/><rect x="209" y="208" width="122" height="33" rx="16"/></g>
 <g fill="#fcf6e8" stroke="none"><text x="70" y="20" font-size="17">Pessoas</text><text x="270" y="20" font-size="17">Agentes</text><text x="70" y="39">Navegador</text><text x="270" y="39">CLI ou MCP</text><text x="70" y="104">Necessidade</text><text x="270" y="104">Protótipo</text><text x="70" y="230">Jornada</text><text x="270" y="230">Teste</text>
-<rect x="88" y="132" width="164" height="59" rx="8"/><g fill="#10392f"><text x="170" y="153" font-size="11" letter-spacing="1">STORY</text><text x="170" y="176" font-size="18" font-family="Georgia">Garantir a vaga</text></g></g></svg>
+<rect x="88" y="132" width="164" height="59" rx="8"/><g fill="#10392f"><text x="170" y="153" font-size="11" letter-spacing="1">STORY</text><text x="170" y="176" font-size="18" font-family="Georgia">Funcionalidade</text></g></g></svg>

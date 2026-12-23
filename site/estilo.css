@@ -9,7 +9,7 @@ a,button,summary{touch-action:manipulation}
 button,summary{cursor:pointer}
 button{font:inherit;background:none;border:0;padding:0;color:inherit}
 :focus-visible{outline:3px solid #2466bd;outline-offset:5px;border-radius:4px}
-svg:not(.drill){width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .icons{position:absolute;overflow:hidden;left:-300px}
 .skip{position:absolute;left:-200vw;padding:12px;background:#fff}
 .skip:focus{left:16px;top:12px;z-index:3}
@@ -20,7 +20,7 @@ header{border-bottom:1px solid var(--rule)}
 .bar{min-height:80px}
 .logo,.project{gap:10px;font-weight:750;letter-spacing:-.035em}
 .logo{font-size:21px;text-decoration:none}
-.logo svg:not(.drill){width:29px;height:29px;color:#d3501b}
+.logo svg{width:29px;height:29px;color:#d3501b}
 nav{gap:clamp(24px,3vw,48px)}
 nav a,footer a{font-size:15px;font-weight:620;text-decoration:none}
 nav a:hover,footer a:hover{text-decoration:underline}
@@ -34,10 +34,10 @@ img{display:block;width:100%}
 figure,.story,.hero>*{min-width:0}
 .kicker,.tag{font-weight:740;font-size:12px;letter-spacing:.11em;text-transform:uppercase;color:var(--rust);margin-bottom:20px}
 .dot{display:inline-block;width:8px;height:8px;background:currentColor;border-radius:100%;margin-right:6px}
-.hero,.casehead,.scene,.logic,.split{display:grid;align-items:center;gap:5%}
+.hero,.casehead,.scene,.split{display:grid;align-items:center;gap:5%}
 .hero{grid-template-columns:40% 55%;padding-block:clamp(54px,6vw,100px)}
 .thread{width:62%;margin:8px 0 19px}
-.lead p:not(.kicker),.logic p:not(.kicker),.split p,.cols p,#lesson p:not(.tag){color:var(--muted);margin-top:14px;text-wrap:pretty}
+.lead p:not(.kicker),.split p,.cols p,#lesson p:not(.tag){color:var(--muted);margin-top:14px;text-wrap:pretty}
 .lead .thread+p{font-size:clamp(18px,1.4vw,21px);color:var(--ink);font-weight:560}
 .action,.textlink,#copiar{font-weight:670;font-size:16px;display:inline-flex;align-items:center;gap:10px}
 .action{background:var(--ink);color:white;padding:14px 21px;margin-top:26px;text-decoration:none;border-radius:9px}
@@ -57,16 +57,16 @@ button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--ink);
 .shot span{position:absolute;right:12px;bottom:12px;background:var(--ink);color:white;width:35px;height:35px;line-height:35px;font-size:24px;border-radius:50%}
 figcaption{font-size:14px;color:var(--muted);margin-top:18px;text-align:center}
 #hint{min-height:3em;max-width:58ch;margin-inline:auto}
-.case,#equipe,.logic,.install{padding-block:clamp(60px,7vw,105px)}
+.case,#equipe,.install{padding-block:clamp(60px,7vw,105px)}
 .case{background:var(--light);border-block:1px solid var(--rule)}
-.casehead,.logic,.split{grid-template-columns:41% 54%}
+.casehead,.split{grid-template-columns:41% 54%}
 .casehead>p,.sub{font-size:clamp(18px,1.5vw,22px);color:var(--muted);max-width:54ch;text-wrap:pretty}
 .trail{margin:42px 0 38px;padding-block:12px;justify-content:space-between;border-block:1px solid #c6d4c3}
 .scene{grid-template-columns:33% 62%;scroll-margin-top:20px;align-items:start}
 .tag{margin:24px 0 8px;font-size:11px}
 blockquote{font-size:clamp(23px,1.9vw,30px);letter-spacing:-.023em;line-height:1.26}
 #compare{margin-left:12px;color:var(--rust);text-decoration:underline;font-weight:650}
-.logic figure{max-width:590px;justify-self:center}
+
 #equipe{background:#10392f;color:var(--paper)}
 #equipe em,#equipe .kicker{color:#ffc19a}
 #equipe .sub,.cols p,.note{color:#d0e0d3}
@@ -89,25 +89,25 @@ dialog img.native{max-height:none;max-width:none;width:1280px;cursor:zoom-out}
 @media(max-width:1100px){.wrap{width:92%}.trail button{padding:8px 10px}.scene{grid-template-columns:37% 60%;gap:3%}.hero{grid-template-columns:42% 54%;gap:4%}.hero h1{font-size:4.85vw}}
 @media(max-width:900px){
 .wrap{width:min(90%,670px)}
-.hero,.casehead,.scene,.logic,.split,.cols{grid-template-columns:1fr;gap:30px}
+.hero,.casehead,.scene,.split,.cols{grid-template-columns:1fr;gap:30px}
 .hero h1{font-size:clamp(37px,10.2vw,69px)}
 .thread{max-width:255px}
 .bar{min-height:68px}
 nav a:not(:last-child){display:none}
 .logo{font-size:18px;gap:5px}
 .trail{margin:25px 0;justify-content:flex-start}
-.logic figure{justify-self:start}
+
 .casehead br{display:none}
 
 .graph{overflow:auto;margin:22px 0}
-.graph img{min-width:650px}
+.graph img{min-width:0}
 }
 @media(max-width:560px){
 body{font-size:16px}
-.hero,.case,#equipe,.logic,.install{padding-block:44px}
+.hero,.case,#equipe,.install{padding-block:44px}
 .hero{gap:40px}
 .logo{font-size:16px}
-.logo svg:not(.drill){width:21px}
+.logo svg{width:21px}
 .bar nav a{font-size:13px}
 .switch button,.trail button{font-size:13px;padding:7px 9px}
 .kicker{font-size:10.5px}
@@ -119,7 +119,7 @@ footer .bar{flex-direction:column;padding:20px 0;gap:12px}
 .graph img{min-width:0}
 }
 .hero h1{text-wrap:initial;font-size:clamp(38px,4.7vw,68px)}
-.logic figure{width:100%}
+
 @media(max-width:900px){.hero h1{font-size:clamp(35px,10.6vw,70px)}}
 img{height:auto}
 #heroimg{aspect-ratio:1080/610;object-fit:contain}
@@ -136,25 +136,29 @@ body:has(dialog[open]){overflow:hidden}
 .showcase .shot span{right:48%;bottom:6%}
 .showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{right:12px;bottom:12px}
 .shot:focus-visible span,.shot:hover span{background:#ae441d}
-.experiment{box-sizing:border-box;padding:clamp(18px,3vw,40px);width:100%;background:linear-gradient(145deg,#fffefa,#f1f4e9);border:1px solid #cad5c2;border-radius:16px}
-.clock-title,.times,.example-link{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.clock-title{flex-wrap:wrap}
-.clock-title span,.example-link span{font-size:14px;color:var(--muted)}
-.times{margin:24px 0;gap:6px}
-.times button{flex:1;padding:10px 0;border:1px solid #b5c5b3;border-radius:8px;color:var(--ink);min-height:44px;font-weight:650}
-.times button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
-.drill{width:100%;display:block}
-#verdict{min-height:5em;text-align:left;font-size:16px;border-top:1px solid var(--rule);padding-top:16px}
-.example-link{margin:20px 0;padding:13px 17px;border:1px solid #73917c;border-radius:9px;text-decoration:none;font-weight:670}
-.example-link:hover,.times button[aria-pressed=false]:hover{background:#e8ede2}
-.scene figcaption{margin-top:10px}
-#screen{aspect-ratio:1.53}
-.trail button{padding-inline:clamp(8px,1vw,15px)}
-@media(max-width:1060px){.trail{display:grid;grid-template-columns:repeat(4,1fr)}}
-@media(max-width:560px){.trail{grid-template-columns:repeat(2,1fr)}.clock-title h3{font-size:27px}.times button{font-size:15px}.drill{width:106%;margin-inline:-3%}.scene figcaption span{display:block}.scene .shot span{bottom:4px}}
-.casefoot{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 20px;padding-top:20px;border-top:1px solid #c6d4c3;margin-top:32px;color:var(--muted);font-size:15px}
-.casefoot a{margin:0;min-height:44px}
 .showcase .shot span{left:10px;bottom:10px;right:auto}
 .showcase:has([data-shot="regra"][aria-pressed="true"]) .shot span{left:10px;right:auto}
 #screen{background:var(--paper)}
 @media(min-width:901px){.scene .story{padding-bottom:16px}}
+.actions,.casefoot{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:26px}
+.actions a,.lead .actions .action{margin:0;min-height:44px}
+.hero h1{font-size:clamp(36px,4.15vw,61px)}
+#lesson blockquote{font-size:clamp(20px,1.55vw,24px);line-height:1.36}
+.casefoot{justify-content:space-between;border-top:1px solid #c6d4c3;padding-top:32px;margin-top:38px}
+.casefoot p{max-width:68ch;font-size:16px;color:var(--muted);margin-top:9px}
+.casefoot h3{font-size:27px}
+.casefoot a,.guide{margin:0;min-height:44px}
+.guide{display:inline-flex;align-items:center;color:#fff3d9;font-size:16px;margin-top:26px}
+#equipe .sub{max-width:76ch}
+#equipe .graph{overflow:visible}
+.install .kicker{color:var(--rust)}
+.install blockquote{font-size:clamp(21px,1.8vw,28px);line-height:1.36}
+.setup{max-width:760px;padding-block:64px}
+.setup h1{font-size:clamp(40px,6vw,68px)}
+.setup h2{font-size:32px;margin:36px 0 12px}
+.setup p,.setup li{margin-top:14px;line-height:1.55}
+.setup code{overflow-wrap:anywhere}
+.setup pre{background:var(--light);padding:18px;white-space:pre-wrap;border-radius:8px}
+@media(max-width:900px){.hero h1{font-size:clamp(31px,9.2vw,64px)}.actions{margin-top:20px}.casefoot{margin-top:22px;padding-top:24px}}
+@media(max-width:560px){.actions{gap:4px 14px}.actions a{font-size:15px}.actions .action{padding:12px 16px}.graph img{max-height:440px}.scene figcaption span{display:block}.scene .shot span{bottom:4px}.casefoot{margin-top:16px}}
+@media(max-width:360px){.actions a{font-size:14px}.actions .action{padding-inline:12px}}

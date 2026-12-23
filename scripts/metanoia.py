@@ -5,6 +5,13 @@ import tempfile, zipfile
 from pathlib import Path
 from urllib.request import urlopen
 
+# A CLI também pode ser iniciada pelo agente fora do shell do instalador.
+if sys.platform.startswith('linux') and not shutil.which('pg_ctl'):
+    bins = [p.parent for p in Path('/usr/lib/postgresql').glob('*/bin/pg_ctl') if p.parent.parent.name.isdigit()]
+    if bins:
+        pg_bin = max(bins, key=lambda p: int(p.parent.name))
+        os.environ['PATH'] = str(pg_bin) + os.pathsep + os.environ.get('PATH', '')
+
 ROOT = Path(__file__).resolve().parents[1]
 SHELL = ROOT / 'app/metanoia'
 BUNDLE = ROOT / 'runtime/metanoiadocs-lab'
