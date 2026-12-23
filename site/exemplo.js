@@ -27,7 +27,7 @@ const steps = [
 ]
 const q = s=>document.querySelector(s)
 function picture(el,key) {
- el.src='flora/'+key+'.jpg?v=canvas2'
+ el.src='flora/'+key+'.jpg?v=canvas3'
  el.alt=steps.find(a=>a[0]===key)?.[6]||'Reserva das 18h confirmada no protótipo'
 }
 document.querySelectorAll('.switch button').forEach((b,i)=>b.onclick=()=>{
